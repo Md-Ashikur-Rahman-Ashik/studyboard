@@ -58,7 +58,7 @@ export type RenderEnvironment = {
 const defaultCreateCanvas = () => {
   if (typeof document === "undefined") {
     throw new Error(
-      "Excalidraw: creating a canvas needs a `document`, and this " +
+      "StudyBoard: creating a canvas needs a `document`, and this " +
         "environment has none. Pass `createCanvas` in the export's " +
         "`config.environment` (e.g. backed by `@napi-rs/canvas`), or, if the " +
         "canvas was only needed to measure text, set a provider via " +
@@ -70,7 +70,7 @@ const defaultCreateCanvas = () => {
 const defaultCreateImage = () => {
   if (typeof Image === "undefined") {
     throw new Error(
-      "Excalidraw: decoding an image needs a global `Image`, and this " +
+      "StudyBoard: decoding an image needs a global `Image`, and this " +
         "environment has none. Pass `createImage` in the export's " +
         "`config.environment` (e.g. `@napi-rs/canvas`'s `Image`).",
     );
@@ -80,7 +80,7 @@ const defaultCreateImage = () => {
 const defaultCreatePath = (svgPath: string) => {
   if (typeof Path2D === "undefined") {
     throw new Error(
-      "Excalidraw: rendering a freedraw element needs a `Path2D` " +
+      "StudyBoard: rendering a freedraw element needs a `Path2D` " +
         "implementation, and this environment has no global one. Pass " +
         "`createPath` in the render environment (e.g. `@napi-rs/canvas`'s " +
         "`Path2D`) or assign `globalThis.Path2D`.",

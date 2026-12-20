@@ -3,9 +3,9 @@ import {
   pointRotateRads,
   type GlobalPoint,
   type Radians,
-} from "@excalidraw/math";
+} from "@studyboard/math";
 
-import type { EllipseArc, ExcalidrawEllipseElement } from "./types";
+import type { EllipseArc, StudyBoardEllipseElement } from "./types";
 
 const FULL_TURN = Math.PI * 2;
 // a sweep this close to a full turn would draw as a slit in the ellipse
@@ -21,7 +21,7 @@ export const DEFAULT_ELLIPSE_ARC_START = ((Math.PI * 3) / 2) as Radians;
  * The arc that an ellipse draws: all of the ellipse, from the default start,
  * when it has none set.
  */
-export const getEllipseArc = (element: ExcalidrawEllipseElement): EllipseArc =>
+export const getEllipseArc = (element: StudyBoardEllipseElement): EllipseArc =>
   element.arc ?? {
     start: DEFAULT_ELLIPSE_ARC_START,
     sweep: FULL_TURN as Radians,
@@ -32,7 +32,7 @@ export const getEllipseArc = (element: ExcalidrawEllipseElement): EllipseArc =>
  * see `EllipseArc`), where the element's rotation has it.
  */
 export const getEllipseArcPoint = (
-  element: ExcalidrawEllipseElement,
+  element: StudyBoardEllipseElement,
   angle: number,
 ): GlobalPoint => {
   const rx = element.width / 2;

@@ -6,8 +6,8 @@ import { configDefaults, defineConfig } from "vitest/config";
 export default defineConfig({
   resolve: {
     // resolve workspace packages (linked through node_modules) to their
-    // sources: see the "excalidraw-source" condition in their `exports`
-    conditions: ["excalidraw-source"],
+    // sources: see the "studyboard-source" condition in their `exports`
+    conditions: ["studyboard-source"],
   },
   //@ts-ignore
   test: {

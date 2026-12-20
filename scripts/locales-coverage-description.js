@@ -165,7 +165,7 @@ const languages = {
   "th-TH": "ภาษาไทย",
 };
 
-const PERCENTAGES_PATH = "packages/excalidraw/locales/percentages.json";
+const PERCENTAGES_PATH = "packages/studyboard/locales/percentages.json";
 // production = what's on master (the editor filters languages by
 // master's percentages.json)
 const PRODUCTION_REF = process.env.PRODUCTION_REF || "origin/master";
@@ -208,7 +208,7 @@ const printRow = (id, locale, coverage) => {
     result += `[${boldIf(
       language,
       isOver,
-    )}](https://crowdin.com/translate/excalidraw/10/${crowdinMap[locale]}) | `;
+    )}](https://crowdin.com/translate/studyboard/10/${crowdinMap[locale]}) | `;
   } else {
     result += `${boldIf(language, isOver)} | `;
   }
@@ -257,7 +257,7 @@ const printProductionDiff = () => {
 };
 
 console.info(
-  `Each language must be at least **${THRESSHOLD}%** translated in order to appear on Excalidraw. Join us on [Crowdin](https://crowdin.com/project/excalidraw) and help us translate your own language. **Can't find yours yet?** Open an [issue](https://github.com/excalidraw/excalidraw/issues/new) and we'll add it to the list.`,
+  `Each language must be at least **${THRESSHOLD}%** translated in order to appear on StudyBoard. Help us translate your own language. **Can't find yours yet?** Open an issue and we'll add it to the list.`,
 );
 console.info("\n\r");
 printProductionDiff();

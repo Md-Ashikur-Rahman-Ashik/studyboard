@@ -3,16 +3,16 @@
  *
  * for instance, a cubic bezier curve is specified by its four control points and
  * an ellipse is defined by its center, angle, semi major axis and semi minor axis
- * (but in semi-width and semi-height so it's more relevant to Excalidraw)
+ * (but in semi-width and semi-height so it's more relevant to StudyBoard)
  *
  * the idea with pure shapes is so that we can provide collision and other geoemtric methods not depending on
- * the specifics of roughjs or elements in Excalidraw; instead, we can focus on the pure shapes themselves
+ * the specifics of roughjs or elements in StudyBoard; instead, we can focus on the pure shapes themselves
  *
- * also included in this file are methods for converting an Excalidraw element or a Drawable from roughjs
+ * also included in this file are methods for converting an StudyBoard element or a Drawable from roughjs
  * to pure shapes
  */
 
-import { invariant } from "@excalidraw/common";
+import { invariant } from "@studyboard/common";
 import {
   curve,
   lineSegment,
@@ -32,26 +32,26 @@ import {
   type GlobalPoint,
   type LocalPoint,
   pointsOnBezierCurves,
-} from "@excalidraw/math";
+} from "@studyboard/math";
 
-import type { Curve, LineSegment, Polygon, Radians } from "@excalidraw/math";
+import type { Curve, LineSegment, Polygon, Radians } from "@studyboard/math";
 
-import type { Drawable, Op } from "@excalidraw/sloppy";
+import type { Drawable, Op } from "@studyboard/sloppy";
 
 import type {
-  ExcalidrawBindableElement,
-  ExcalidrawDiamondElement,
-  ExcalidrawEllipseElement,
-  ExcalidrawEmbeddableElement,
-  ExcalidrawFrameLikeElement,
-  ExcalidrawFreeDrawElement,
-  ExcalidrawIframeElement,
-  ExcalidrawImageElement,
-  ExcalidrawLinearElement,
-  ExcalidrawRectangleElement,
-  ExcalidrawSelectionElement,
-  ExcalidrawStickyNoteElement,
-  ExcalidrawTextElement,
+  StudyBoardBindableElement,
+  StudyBoardDiamondElement,
+  StudyBoardEllipseElement,
+  StudyBoardEmbeddableElement,
+  StudyBoardFrameLikeElement,
+  StudyBoardFreeDrawElement,
+  StudyBoardIframeElement,
+  StudyBoardImageElement,
+  StudyBoardLinearElement,
+  StudyBoardRectangleElement,
+  StudyBoardSelectionElement,
+  StudyBoardStickyNoteElement,
+  StudyBoardTextElement,
 } from "./types";
 
 // a polyline (made up term here) is a line consisting of other line segments
@@ -101,15 +101,15 @@ export type GeometricShape<Point extends GlobalPoint | LocalPoint> =
     };
 
 type RectangularElement =
-  | ExcalidrawRectangleElement
-  | ExcalidrawStickyNoteElement
-  | ExcalidrawDiamondElement
-  | ExcalidrawFrameLikeElement
-  | ExcalidrawEmbeddableElement
-  | ExcalidrawImageElement
-  | ExcalidrawIframeElement
-  | ExcalidrawTextElement
-  | ExcalidrawSelectionElement;
+  | StudyBoardRectangleElement
+  | StudyBoardStickyNoteElement
+  | StudyBoardDiamondElement
+  | StudyBoardFrameLikeElement
+  | StudyBoardEmbeddableElement
+  | StudyBoardImageElement
+  | StudyBoardIframeElement
+  | StudyBoardTextElement
+  | StudyBoardSelectionElement;
 
 // polygon
 export const getPolygonShape = <Point extends GlobalPoint | LocalPoint>(
@@ -148,7 +148,7 @@ export const getPolygonShape = <Point extends GlobalPoint | LocalPoint>(
 
 // ellipse
 export const getEllipseShape = <Point extends GlobalPoint | LocalPoint>(
-  element: ExcalidrawEllipseElement,
+  element: StudyBoardEllipseElement,
 ): GeometricShape<Point> => {
   const { width, height, angle, x, y } = element;
 
@@ -232,7 +232,7 @@ const polylineFromPoints = <Point extends GlobalPoint | LocalPoint>(
 };
 
 export const getFreedrawShape = <Point extends GlobalPoint | LocalPoint>(
-  element: ExcalidrawFreeDrawElement,
+  element: StudyBoardFreeDrawElement,
   center: Point,
   isClosed: boolean = false,
 ): GeometricShape<Point> => {
@@ -263,7 +263,7 @@ export const getFreedrawShape = <Point extends GlobalPoint | LocalPoint>(
 };
 
 export const getClosedCurveShape = <Point extends GlobalPoint | LocalPoint>(
-  element: ExcalidrawLinearElement,
+  element: StudyBoardLinearElement,
   roughShape: Drawable,
   startingPoint: Point = pointFrom<Point>(0, 0),
   angleInRadian: Radians,
@@ -331,7 +331,7 @@ export const getClosedCurveShape = <Point extends GlobalPoint | LocalPoint>(
 export const segmentIntersectRectangleElement = <
   Point extends LocalPoint | GlobalPoint,
 >(
-  element: ExcalidrawBindableElement,
+  element: StudyBoardBindableElement,
   segment: LineSegment<Point>,
   gap: number = 0,
 ): Point[] => {

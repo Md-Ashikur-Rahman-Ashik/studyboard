@@ -8,7 +8,7 @@ import type { RenderEnvironment } from "./renderEnvironment";
 import type { Scene } from "./Scene";
 
 import type { BoundingBox } from "./bounds";
-import type { ExcalidrawElement, NonDeletedExcalidrawElement } from "./types";
+import type { StudyBoardElement, NonDeletedStudyBoardElement } from "./types";
 import type { ElementsState } from "./types";
 
 export interface Alignment {
@@ -17,7 +17,7 @@ export interface Alignment {
 }
 
 export const alignElements = (
-  selectedElements: NonDeletedExcalidrawElement[],
+  selectedElements: NonDeletedStudyBoardElement[],
   alignment: Alignment,
   scene: Scene,
   appState: Readonly<
@@ -25,7 +25,7 @@ export const alignElements = (
   >,
   /** measures the labels of the bound arrows the alignment moves */
   renderEnvironment?: RenderEnvironment,
-): NonDeletedExcalidrawElement[] => {
+): NonDeletedStudyBoardElement[] => {
   const groups = getSelectedElementsByGroup(
     selectedElements,
     scene.getNonDeletedElementsMap(),
@@ -57,7 +57,7 @@ export const alignElements = (
 };
 
 const calculateTranslation = (
-  group: readonly ExcalidrawElement[],
+  group: readonly StudyBoardElement[],
   selectionBoundingBox: BoundingBox,
   { axis, position }: Alignment,
 ): { x: number; y: number } => {

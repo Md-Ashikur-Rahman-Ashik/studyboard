@@ -13,13 +13,13 @@ import {
   getFontString,
   getUpdatedTimestamp,
   getLineHeight,
-} from "@excalidraw/common";
+} from "@studyboard/common";
 
-import type { FontFamily } from "@excalidraw/common";
+import type { FontFamily } from "@studyboard/common";
 
-import type { Radians } from "@excalidraw/math";
+import type { Radians } from "@studyboard/math";
 
-import type { MarkOptional, Merge } from "@excalidraw/common/utility-types";
+import type { MarkOptional, Merge } from "@studyboard/common/utility-types";
 
 import {
   getElementAbsoluteCoords,
@@ -40,31 +40,31 @@ import { isLineElement } from "./typeChecks";
 import type { RenderEnvironment } from "./renderEnvironment";
 
 import type {
-  ExcalidrawElement,
-  ExcalidrawImageElement,
-  ExcalidrawTextElement,
-  ExcalidrawLinearElement,
-  ExcalidrawGenericElement,
+  StudyBoardElement,
+  StudyBoardImageElement,
+  StudyBoardTextElement,
+  StudyBoardLinearElement,
+  StudyBoardGenericElement,
   NonDeleted,
   TextAlign,
   VerticalAlign,
   Arrowhead,
-  ExcalidrawEllipseElement,
-  ExcalidrawFreeDrawElement,
-  ExcalidrawTextContainer,
-  ExcalidrawFrameElement,
-  ExcalidrawEmbeddableElement,
-  ExcalidrawMagicFrameElement,
-  ExcalidrawIframeElement,
+  StudyBoardEllipseElement,
+  StudyBoardFreeDrawElement,
+  StudyBoardTextContainer,
+  StudyBoardFrameElement,
+  StudyBoardEmbeddableElement,
+  StudyBoardMagicFrameElement,
+  StudyBoardIframeElement,
   ElementsMap,
-  ExcalidrawArrowElement,
-  ExcalidrawElbowArrowElement,
-  ExcalidrawLineElement,
-  ExcalidrawStickyNoteElement,
+  StudyBoardArrowElement,
+  StudyBoardElbowArrowElement,
+  StudyBoardLineElement,
+  StudyBoardStickyNoteElement,
 } from "./types";
 
 export type ElementConstructorOpts = MarkOptional<
-  Omit<ExcalidrawGenericElement, "id" | "type" | "isDeleted" | "updated">,
+  Omit<StudyBoardGenericElement, "id" | "type" | "isDeleted" | "updated">,
   | "width"
   | "height"
   | "angle"
@@ -89,7 +89,7 @@ export type ElementConstructorOpts = MarkOptional<
   | "created"
 >;
 
-const _newElementBase = <T extends ExcalidrawElement>(
+const _newElementBase = <T extends StudyBoardElement>(
   type: T["type"],
   {
     x,
@@ -112,7 +112,7 @@ const _newElementBase = <T extends ExcalidrawElement>(
     link = null,
     locked = DEFAULT_ELEMENT_PROPS.locked,
     ...rest
-  }: ElementConstructorOpts & Omit<Partial<ExcalidrawGenericElement>, "type">,
+  }: ElementConstructorOpts & Omit<Partial<StudyBoardGenericElement>, "type">,
 ) => {
   // NOTE (mtolmacs): This is a temporary check to detect extremely large
   // element position or sizing
@@ -140,7 +140,7 @@ const _newElementBase = <T extends ExcalidrawElement>(
 
   // assign type to guard against excess properties
   const element: Merge<
-    ExcalidrawGenericElement,
+    StudyBoardGenericElement,
     { type: T["type"]; isDeleted: false }
   > = {
     id: rest.id || randomId(),
@@ -180,16 +180,16 @@ export const newElement = ({
   arc,
   ...opts
 }: {
-  type: ExcalidrawGenericElement["type"];
+  type: StudyBoardGenericElement["type"];
   /** for an ellipse: the part of it to draw */
-  arc?: ExcalidrawEllipseElement["arc"];
-} & ElementConstructorOpts): NonDeleted<ExcalidrawGenericElement> => {
-  const element = _newElementBase<ExcalidrawGenericElement>(opts.type, opts);
+  arc?: StudyBoardEllipseElement["arc"];
+} & ElementConstructorOpts): NonDeleted<StudyBoardGenericElement> => {
+  const element = _newElementBase<StudyBoardGenericElement>(opts.type, opts);
   return (
     element.type === "ellipse"
       ? { ...element, arc: normalizeEllipseArc(arc) }
       : element
-  ) as NonDeleted<ExcalidrawGenericElement>;
+  ) as NonDeleted<StudyBoardGenericElement>;
 };
 
 /**
@@ -197,10 +197,10 @@ export const newElement = ({
  * Applied by the constructor and by every normalization pass. Returns the
  * same object when nothing needs fixing.
  */
-export const normalizeStickyNoteStyle = <T extends ExcalidrawStickyNoteElement>(
+export const normalizeStickyNoteStyle = <T extends StudyBoardStickyNoteElement>(
   element: T,
 ): T => {
-  return newElementWith(element as ExcalidrawStickyNoteElement, {
+  return newElementWith(element as StudyBoardStickyNoteElement, {
     backgroundColor: normalizeStickyNoteBackgroundColor(
       element.backgroundColor,
     ),
@@ -217,7 +217,7 @@ export const normalizeStickyNoteStyle = <T extends ExcalidrawStickyNoteElement>(
  * action post-passes enforce this.
  */
 export const normalizeStickyNoteGeometry = <
-  T extends ExcalidrawStickyNoteElement,
+  T extends StudyBoardStickyNoteElement,
 >(
   element: T,
 ): T => {
@@ -227,7 +227,7 @@ export const normalizeStickyNoteGeometry = <
     STICKY_NOTE_MIN_SIZE,
   );
 
-  return newElementWith(element as ExcalidrawStickyNoteElement, {
+  return newElementWith(element as StudyBoardStickyNoteElement, {
     width,
     height: Math.max(element.height, baseHeight),
     baseHeight,
@@ -235,7 +235,7 @@ export const normalizeStickyNoteGeometry = <
 };
 
 /** all sticky note invariants (style + finalized geometry) */
-export const normalizeStickyNote = <T extends ExcalidrawStickyNoteElement>(
+export const normalizeStickyNote = <T extends StudyBoardStickyNoteElement>(
   element: T,
 ): T => {
   return normalizeStickyNoteGeometry(normalizeStickyNoteStyle(element));
@@ -246,8 +246,8 @@ export const newStickyNoteElement = (
     type: "stickynote";
     baseHeight?: number;
   } & ElementConstructorOpts,
-): NonDeleted<ExcalidrawStickyNoteElement> => {
-  const base = _newElementBase<ExcalidrawStickyNoteElement>("stickynote", opts);
+): NonDeleted<StudyBoardStickyNoteElement> => {
+  const base = _newElementBase<StudyBoardStickyNoteElement>("stickynote", opts);
 
   // no size inflation here (see `normalizeStickyNoteGeometry`)
   return normalizeStickyNoteStyle({
@@ -260,17 +260,17 @@ export const newEmbeddableElement = (
   opts: {
     type: "embeddable";
   } & ElementConstructorOpts,
-): NonDeleted<ExcalidrawEmbeddableElement> => {
-  return _newElementBase<ExcalidrawEmbeddableElement>("embeddable", opts);
+): NonDeleted<StudyBoardEmbeddableElement> => {
+  return _newElementBase<StudyBoardEmbeddableElement>("embeddable", opts);
 };
 
 export const newIframeElement = (
   opts: {
     type: "iframe";
   } & ElementConstructorOpts,
-): NonDeleted<ExcalidrawIframeElement> => {
+): NonDeleted<StudyBoardIframeElement> => {
   return {
-    ..._newElementBase<ExcalidrawIframeElement>("iframe", opts),
+    ..._newElementBase<StudyBoardIframeElement>("iframe", opts),
   };
 };
 
@@ -278,10 +278,10 @@ export const newFrameElement = (
   opts: {
     name?: string;
   } & ElementConstructorOpts,
-): NonDeleted<ExcalidrawFrameElement> => {
+): NonDeleted<StudyBoardFrameElement> => {
   const frameElement = newElementWith(
     {
-      ..._newElementBase<ExcalidrawFrameElement>("frame", opts),
+      ..._newElementBase<StudyBoardFrameElement>("frame", opts),
       type: "frame",
       name: opts?.name || null,
     },
@@ -295,10 +295,10 @@ export const newMagicFrameElement = (
   opts: {
     name?: string;
   } & ElementConstructorOpts,
-): NonDeleted<ExcalidrawMagicFrameElement> => {
+): NonDeleted<StudyBoardMagicFrameElement> => {
   const frameElement = newElementWith(
     {
-      ..._newElementBase<ExcalidrawMagicFrameElement>("magicframe", opts),
+      ..._newElementBase<StudyBoardMagicFrameElement>("magicframe", opts),
       type: "magicframe",
       name: opts?.name || null,
     },
@@ -315,8 +315,8 @@ export const newMagicFrameElement = (
  * `adjustXYWithRotation` in `getAdjustedDimensions`.
  */
 export const getTextAnchorRatios = (opts: {
-  textAlign: ExcalidrawTextElement["textAlign"];
-  verticalAlign: ExcalidrawTextElement["verticalAlign"];
+  textAlign: StudyBoardTextElement["textAlign"];
+  verticalAlign: StudyBoardTextElement["verticalAlign"];
 }) => ({
   x: opts.textAlign === "center" ? 0.5 : opts.textAlign === "right" ? 1 : 0,
   y:
@@ -330,8 +330,8 @@ export const getTextAnchorRatios = (opts: {
 /** computes element x/y offset based on textAlign/verticalAlign */
 const getTextElementPositionOffsets = (
   opts: {
-    textAlign: ExcalidrawTextElement["textAlign"];
-    verticalAlign: ExcalidrawTextElement["verticalAlign"];
+    textAlign: StudyBoardTextElement["textAlign"];
+    verticalAlign: StudyBoardTextElement["verticalAlign"];
   },
   metrics: {
     width: number;
@@ -354,14 +354,14 @@ export const newTextElement = (
     fontFamily?: FontFamily;
     textAlign?: TextAlign;
     verticalAlign?: VerticalAlign;
-    containerId?: ExcalidrawTextContainer["id"] | null;
-    lineHeight?: ExcalidrawTextElement["lineHeight"];
-    autoResize?: ExcalidrawTextElement["autoResize"];
-    labelPosition?: ExcalidrawTextElement["labelPosition"];
-    baseFontSize?: ExcalidrawTextElement["baseFontSize"];
+    containerId?: StudyBoardTextContainer["id"] | null;
+    lineHeight?: StudyBoardTextElement["lineHeight"];
+    autoResize?: StudyBoardTextElement["autoResize"];
+    labelPosition?: StudyBoardTextElement["labelPosition"];
+    baseFontSize?: StudyBoardTextElement["baseFontSize"];
     renderEnvironment?: RenderEnvironment;
   } & ElementConstructorOpts,
-): NonDeleted<ExcalidrawTextElement> => {
+): NonDeleted<StudyBoardTextElement> => {
   const fontFamily = opts.fontFamily || DEFAULT_FONT_FAMILY;
   const fontSize = opts.fontSize || DEFAULT_FONT_SIZE;
   const lineHeight = opts.lineHeight || getLineHeight(fontFamily);
@@ -379,8 +379,8 @@ export const newTextElement = (
     metrics,
   );
 
-  const textElementProps: NonDeleted<ExcalidrawTextElement> = {
-    ..._newElementBase<ExcalidrawTextElement>("text", opts),
+  const textElementProps: NonDeleted<StudyBoardTextElement> = {
+    ..._newElementBase<StudyBoardTextElement>("text", opts),
     text,
     fontSize,
     baseFontSize: opts.baseFontSize ?? null,
@@ -398,7 +398,7 @@ export const newTextElement = (
     labelPosition: opts.labelPosition ?? null,
   };
 
-  const textElement: NonDeleted<ExcalidrawTextElement> = newElementWith(
+  const textElement: NonDeleted<StudyBoardTextElement> = newElementWith(
     textElementProps,
     {},
   );
@@ -407,7 +407,7 @@ export const newTextElement = (
 };
 
 const getAdjustedDimensions = (
-  element: ExcalidrawTextElement,
+  element: StudyBoardTextElement,
   elementsMap: ElementsMap,
   nextText: string,
   /** the width the text is to take regardless of its content */
@@ -550,8 +550,8 @@ const adjustXYWithRotation = (
 };
 
 export const refreshTextDimensions = (
-  textElement: ExcalidrawTextElement,
-  container: ExcalidrawTextContainer | null,
+  textElement: StudyBoardTextElement,
+  container: StudyBoardTextContainer | null,
   elementsMap: ElementsMap,
   text = textElement.text,
   /**
@@ -614,14 +614,14 @@ export const refreshTextDimensions = (
 export const newFreeDrawElement = (
   opts: {
     type: "freedraw";
-    points?: ExcalidrawFreeDrawElement["points"];
+    points?: StudyBoardFreeDrawElement["points"];
     simulatePressure: boolean;
-    strokeOptions?: ExcalidrawFreeDrawElement["strokeOptions"];
-    pressures?: ExcalidrawFreeDrawElement["pressures"];
+    strokeOptions?: StudyBoardFreeDrawElement["strokeOptions"];
+    pressures?: StudyBoardFreeDrawElement["pressures"];
   } & ElementConstructorOpts,
-): NonDeleted<ExcalidrawFreeDrawElement> => {
+): NonDeleted<StudyBoardFreeDrawElement> => {
   return {
-    ..._newElementBase<ExcalidrawFreeDrawElement>(opts.type, opts),
+    ..._newElementBase<StudyBoardFreeDrawElement>(opts.type, opts),
     points: opts.points || [],
     pressures: opts.pressures || [],
     simulatePressure: opts.simulatePressure,
@@ -634,13 +634,13 @@ export const newFreeDrawElement = (
 
 export const newLinearElement = (
   opts: {
-    type: ExcalidrawLinearElement["type"];
-    points?: ExcalidrawLinearElement["points"];
-    polygon?: ExcalidrawLineElement["polygon"];
+    type: StudyBoardLinearElement["type"];
+    points?: StudyBoardLinearElement["points"];
+    polygon?: StudyBoardLineElement["polygon"];
   } & ElementConstructorOpts,
-): NonDeleted<ExcalidrawLinearElement> => {
+): NonDeleted<StudyBoardLinearElement> => {
   const element = {
-    ..._newElementBase<ExcalidrawLinearElement>(opts.type, opts),
+    ..._newElementBase<StudyBoardLinearElement>(opts.type, opts),
     points: opts.points || [],
 
     startBinding: null,
@@ -650,7 +650,7 @@ export const newLinearElement = (
   };
 
   if (isLineElement(element)) {
-    const lineElement: NonDeleted<ExcalidrawLineElement> = {
+    const lineElement: NonDeleted<StudyBoardLineElement> = {
       ...element,
       polygon: opts.polygon ?? false,
     };
@@ -663,19 +663,19 @@ export const newLinearElement = (
 
 export const newArrowElement = <T extends boolean>(
   opts: {
-    type: ExcalidrawArrowElement["type"];
+    type: StudyBoardArrowElement["type"];
     startArrowhead?: Arrowhead | null;
     endArrowhead?: Arrowhead | null;
-    points?: ExcalidrawArrowElement["points"];
+    points?: StudyBoardArrowElement["points"];
     elbowed?: T;
-    fixedSegments?: ExcalidrawElbowArrowElement["fixedSegments"] | null;
+    fixedSegments?: StudyBoardElbowArrowElement["fixedSegments"] | null;
   } & ElementConstructorOpts,
 ): T extends true
-  ? NonDeleted<ExcalidrawElbowArrowElement>
-  : NonDeleted<ExcalidrawArrowElement> => {
+  ? NonDeleted<StudyBoardElbowArrowElement>
+  : NonDeleted<StudyBoardArrowElement> => {
   if (opts.elbowed) {
     return {
-      ..._newElementBase<ExcalidrawElbowArrowElement>(opts.type, opts),
+      ..._newElementBase<StudyBoardElbowArrowElement>(opts.type, opts),
       points: opts.points || [],
       startBinding: null,
       endBinding: null,
@@ -685,11 +685,11 @@ export const newArrowElement = <T extends boolean>(
       fixedSegments: opts.fixedSegments || [],
       startIsSpecial: false,
       endIsSpecial: false,
-    } as NonDeleted<ExcalidrawElbowArrowElement>;
+    } as NonDeleted<StudyBoardElbowArrowElement>;
   }
 
   return {
-    ..._newElementBase<ExcalidrawArrowElement>(opts.type, opts),
+    ..._newElementBase<StudyBoardArrowElement>(opts.type, opts),
     points: opts.points || [],
     startBinding: null,
     endBinding: null,
@@ -697,21 +697,21 @@ export const newArrowElement = <T extends boolean>(
     endArrowhead: opts.endArrowhead || null,
     elbowed: false,
   } as T extends true
-    ? NonDeleted<ExcalidrawElbowArrowElement>
-    : NonDeleted<ExcalidrawArrowElement>;
+    ? NonDeleted<StudyBoardElbowArrowElement>
+    : NonDeleted<StudyBoardArrowElement>;
 };
 
 export const newImageElement = (
   opts: {
-    type: ExcalidrawImageElement["type"];
-    status?: ExcalidrawImageElement["status"];
-    fileId?: ExcalidrawImageElement["fileId"];
-    scale?: ExcalidrawImageElement["scale"];
-    crop?: ExcalidrawImageElement["crop"];
+    type: StudyBoardImageElement["type"];
+    status?: StudyBoardImageElement["status"];
+    fileId?: StudyBoardImageElement["fileId"];
+    scale?: StudyBoardImageElement["scale"];
+    crop?: StudyBoardImageElement["crop"];
   } & ElementConstructorOpts,
-): NonDeleted<ExcalidrawImageElement> => {
+): NonDeleted<StudyBoardImageElement> => {
   return {
-    ..._newElementBase<ExcalidrawImageElement>("image", opts),
+    ..._newElementBase<StudyBoardImageElement>("image", opts),
     // in the future we'll support changing stroke color for some SVG elements,
     // and `transparent` will likely mean "use original colors of the image"
     strokeColor: "transparent",

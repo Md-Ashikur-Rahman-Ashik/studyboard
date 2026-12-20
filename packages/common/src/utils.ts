@@ -1,6 +1,6 @@
-import { average } from "@excalidraw/math";
+import { average } from "@studyboard/math";
 
-import type { GlobalCoord } from "@excalidraw/math";
+import type { GlobalCoord } from "@studyboard/math";
 
 import {
   DEFAULT_VERSION,
@@ -358,7 +358,7 @@ const RE_RTL_CHECK = new RegExp(`^[^${RS_LTR_CHARS}]*[${RS_RTL_CHARS}]`);
  * Checks whether first directional character is RTL. Meaning whether it starts
  *  with RTL characters, or indeterminate (numbers etc.) characters followed by
  *  RTL.
- * See https://github.com/excalidraw/excalidraw/pull/1722#discussion_r436340171
+ * See 
  */
 export const isRTL = (text: string) => RE_RTL_CHECK.test(text);
 
@@ -1302,7 +1302,8 @@ type FEATURE_FLAGS = {
   COMPLEX_BINDINGS: boolean;
 };
 
-const FEATURE_FLAGS_STORAGE_KEY = "excalidraw-feature-flags";
+const FEATURE_FLAGS_STORAGE_KEY = "studyboard-feature-flags";
+const LEGACY_FEATURE_FLAGS_STORAGE_KEY = "excalidraw-feature-flags";
 const DEFAULT_FEATURE_FLAGS: FEATURE_FLAGS = {
   COMPLEX_BINDINGS: false,
 };
@@ -1313,7 +1314,17 @@ export const getFeatureFlag = <F extends keyof FEATURE_FLAGS>(
 ): FEATURE_FLAGS[F] => {
   if (!featureFlags) {
     try {
-      const serializedFlags = localStorage.getItem(FEATURE_FLAGS_STORAGE_KEY);
+      let serializedFlags = localStorage.getItem(FEATURE_FLAGS_STORAGE_KEY);
+      if (!serializedFlags) {
+        const legacyFlags = localStorage.getItem(
+          LEGACY_FEATURE_FLAGS_STORAGE_KEY,
+        );
+        if (legacyFlags) {
+          localStorage.setItem(FEATURE_FLAGS_STORAGE_KEY, legacyFlags);
+          localStorage.removeItem(LEGACY_FEATURE_FLAGS_STORAGE_KEY);
+          serializedFlags = legacyFlags;
+        }
+      }
       if (serializedFlags) {
         const flags = JSON.parse(serializedFlags);
         featureFlags = flags ?? DEFAULT_FEATURE_FLAGS;

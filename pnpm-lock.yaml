@@ -14,15 +14,15 @@ importers:
       '@babel/preset-env':
         specifier: 7.26.9
         version: 7.26.9(@babel/core@7.26.9(supports-color@9.4.0))(supports-color@9.4.0)
-      '@excalidraw/common':
-        specifier: workspace:*
-        version: link:packages/common
       '@excalidraw/eslint-config':
         specifier: 1.0.3
         version: 1.0.3(@typescript-eslint/eslint-plugin@5.62.0(@typescript-eslint/parser@5.62.0(eslint@7.32.0(supports-color@9.4.0))(supports-color@9.4.0)(typescript@5.9.3))(eslint@7.32.0(supports-color@9.4.0))(supports-color@9.4.0)(typescript@5.9.3))(@typescript-eslint/parser@5.62.0(eslint@7.32.0(supports-color@9.4.0))(supports-color@9.4.0)(typescript@5.9.3))(eslint-config-prettier@8.5.0(eslint@7.32.0(supports-color@9.4.0)))(eslint-plugin-prettier@3.3.1(eslint-config-prettier@8.5.0(eslint@7.32.0(supports-color@9.4.0)))(eslint@7.32.0(supports-color@9.4.0))(prettier@2.6.2))(eslint@7.32.0(supports-color@9.4.0))(prettier@2.6.2)
       '@excalidraw/prettier-config':
         specifier: 1.0.2
         version: 1.0.2
+      '@studyboard/common':
+        specifier: workspace:*
+        version: link:packages/common
       '@testing-library/dom':
         specifier: 10.4.0
         version: 10.4.0
@@ -159,144 +159,12 @@ importers:
         specifier: 4.0.0
         version: 4.0.0
 
-  scripts/examples/with-nextjs:
-    dependencies:
-      '@excalidraw/excalidraw':
-        specifier: workspace:*
-        version: link:../../../packages/excalidraw
-      next:
-        specifier: '14.1'
-        version: 14.1.4(@babel/core@7.26.9(supports-color@9.4.0))(babel-plugin-macros@3.1.0)(react-dom@19.0.0(react@19.0.0))(react@19.0.0)(sass@1.85.1)
-      react:
-        specifier: 19.0.0
-        version: 19.0.0
-      react-dom:
-        specifier: 19.0.0
-        version: 19.0.0(react@19.0.0)
-    devDependencies:
-      '@types/node':
-        specifier: ^20
-        version: 20.17.22
-      '@types/react':
-        specifier: 19.0.10
-        version: 19.0.10
-      '@types/react-dom':
-        specifier: 19.0.4
-        version: 19.0.4(@types/react@19.0.10)
-      path2d-polyfill:
-        specifier: 2.0.1
-        version: 2.0.1
-      typescript:
-        specifier: ^5
-        version: 5.9.3
-
-  scripts/examples/with-script-in-browser:
-    dependencies:
-      '@excalidraw/excalidraw':
-        specifier: workspace:*
-        version: link:../../../packages/excalidraw
-      browser-fs-access:
-        specifier: 0.38.0
-        version: 0.38.0
-      nanoid:
-        specifier: 3.3.8
-        version: 3.3.8
-      react:
-        specifier: 19.0.0
-        version: 19.0.0
-      react-dom:
-        specifier: 19.0.0
-        version: 19.0.0(react@19.0.0)
-    devDependencies:
-      typescript:
-        specifier: ^5
-        version: 5.9.3
-      vite:
-        specifier: 5.4.21
-        version: 5.4.21(@types/node@22.13.10)(sass@1.85.1)(terser@5.39.0)
-
-  excalidraw-app:
-    dependencies:
-      '@excalidraw/common':
-        specifier: workspace:*
-        version: link:../packages/common
-      '@excalidraw/element':
-        specifier: workspace:*
-        version: link:../packages/element
-      '@excalidraw/excalidraw':
-        specifier: workspace:*
-        version: link:../packages/excalidraw
-      '@excalidraw/history':
-        specifier: workspace:*
-        version: link:../packages/history
-      '@excalidraw/math':
-        specifier: workspace:*
-        version: link:../packages/math
-      '@excalidraw/random-username':
-        specifier: 1.3.1
-        version: 1.3.1
-      '@sentry/browser':
-        specifier: 9.0.1
-        version: 9.0.1
-      callsites:
-        specifier: 4.2.0
-        version: 4.2.0
-      clsx:
-        specifier: 1.1.1
-        version: 1.1.1
-      firebase:
-        specifier: 11.3.1
-        version: 11.3.1
-      i18next-browser-languagedetector:
-        specifier: 6.1.4
-        version: 6.1.4
-      idb-keyval:
-        specifier: 6.0.3
-        version: 6.0.3
-      jotai:
-        specifier: 2.11.0
-        version: 2.11.0(@types/react@19.0.10)(react@19.0.0)
-      lodash.throttle:
-        specifier: 4.1.1
-        version: 4.1.1
-      nanoid:
-        specifier: 3.3.8
-        version: 3.3.8
-      react:
-        specifier: 19.0.0
-        version: 19.0.0
-      react-dom:
-        specifier: 19.0.0
-        version: 19.0.0(react@19.0.0)
-      socket.io-client:
-        specifier: 4.7.2
-        version: 4.7.2(supports-color@9.4.0)
-      uqr:
-        specifier: 0.1.2
-        version: 0.1.2
-      vite-plugin-html:
-        specifier: 3.2.2
-        version: 3.2.2(vite@5.4.21(@types/node@22.13.10)(sass@1.85.1)(terser@5.39.0))
-    devDependencies:
-      cross-env:
-        specifier: 7.0.3
-        version: 7.0.3
-      vite:
-        specifier: 5.4.21
-        version: 5.4.21(@types/node@22.13.10)(sass@1.85.1)(terser@5.39.0)
-      vite-plugin-sitemap:
-        specifier: 0.7.1
-        version: 0.7.1
-      workbox-window:
-        specifier: 7.3.0
-        version: 7.3.0
-
   packages/common:
     dependencies:
       '@braintree/sanitize-url':
         specifier: 6.0.2
         version: 6.0.2
-      '@excalidraw/math':
+      '@studyboard/math':
         specifier: workspace:*
         version: link:../math
       es6-promise-pool:
@@ -315,16 +183,16 @@ importers:
 
   packages/element:
     dependencies:
-      '@excalidraw/common':
+      '@studyboard/common':
         specifier: workspace:*
         version: link:../common
-      '@excalidraw/fractional-indexing':
+      '@studyboard/fractional-indexing':
         specifier: workspace:*
         version: link:../fractional-indexing
-      '@excalidraw/math':
+      '@studyboard/math':
         specifier: workspace:*
         version: link:../math
-      '@excalidraw/sloppy':
+      '@studyboard/sloppy':
         specifier: workspace:*
         version: link:../sloppy
       lodash.throttle:
@@ -334,7 +202,7 @@ importers:
         specifier: 1.2.0
         version: 1.2.0
     devDependencies:
-      '@excalidraw/laser-pointer':
+      '@studyboard/laser-pointer':
         specifier: workspace:*
         version: link:../laser-pointer
       '@testing-library/dom':
@@ -350,7 +218,39 @@ importers:
         specifier: 19.0.0
         version: 19.0.0(react@19.0.0)
 
-  packages/excalidraw:
+  packages/fractional-indexing:
+    devDependencies:
+      prettier:
+        specifier: ^2.6.0
+        version: 2.8.8
+      typescript:
+        specifier: 5.9.3
+        version: 5.9.3
+
+  packages/history:
+    dependencies:
+      '@studyboard/common':
+        specifier: workspace:*
+        version: link:../common
+      '@studyboard/element':
+        specifier: workspace:*
+        version: link:../element
+
+  packages/laser-pointer: {}
+
+  packages/math: {}
+
+  packages/sloppy:
+    dependencies:
+      '@studyboard/math':
+        specifier: workspace:*
+        version: link:../math
+    devDependencies:
+      roughjs:
+        specifier: 4.6.4
+        version: 4.6.4
+
+  packages/studyboard:
     dependencies:
       '@braintree/sanitize-url':
         specifier: 6.0.2
@@ -367,33 +267,33 @@ importers:
       '@codemirror/view':
         specifier: ^6.0.0
         version: 6.39.16
-      '@excalidraw/common':
-        specifier: workspace:*
-        version: link:../common
-      '@excalidraw/element':
-        specifier: workspace:*
-        version: link:../element
-      '@excalidraw/fractional-indexing':
-        specifier: workspace:*
-        version: link:../fractional-indexing
-      '@excalidraw/history':
-        specifier: workspace:*
-        version: link:../history
-      '@excalidraw/laser-pointer':
-        specifier: workspace:*
-        version: link:../laser-pointer
-      '@excalidraw/math':
-        specifier: workspace:*
-        version: link:../math
       '@excalidraw/mermaid-to-excalidraw':
         specifier: 3.6.0
         version: 3.6.0
-      '@excalidraw/sloppy':
-        specifier: workspace:*
-        version: link:../sloppy
       '@lezer/highlight':
         specifier: ^1.0.0
         version: 1.2.3
+      '@studyboard/common':
+        specifier: workspace:*
+        version: link:../common
+      '@studyboard/element':
+        specifier: workspace:*
+        version: link:../element
+      '@studyboard/fractional-indexing':
+        specifier: workspace:*
+        version: link:../fractional-indexing
+      '@studyboard/history':
+        specifier: workspace:*
+        version: link:../history
+      '@studyboard/laser-pointer':
+        specifier: workspace:*
+        version: link:../laser-pointer
+      '@studyboard/math':
+        specifier: workspace:*
+        version: link:../math
+      '@studyboard/sloppy':
+        specifier: workspace:*
+        version: link:../sloppy
       browser-fs-access:
         specifier: 0.38.0
         version: 0.38.0
@@ -528,44 +428,12 @@ importers:
         specifier: 5.9.3
         version: 5.9.3
 
-  packages/fractional-indexing:
-    devDependencies:
-      prettier:
-        specifier: ^2.6.0
-        version: 2.8.8
-      typescript:
-        specifier: 5.9.3
-        version: 5.9.3
-
-  packages/history:
-    dependencies:
-      '@excalidraw/common':
-        specifier: workspace:*
-        version: link:../common
-      '@excalidraw/element':
-        specifier: workspace:*
-        version: link:../element
-
-  packages/laser-pointer: {}
-
-  packages/math: {}
-
-  packages/sloppy:
-    dependencies:
-      '@excalidraw/math':
-        specifier: workspace:*
-        version: link:../math
-    devDependencies:
-      roughjs:
-        specifier: 4.6.4
-        version: 4.6.4
-
   packages/utils:
     dependencies:
       '@braintree/sanitize-url':
         specifier: 6.0.2
         version: 6.0.2
-      '@excalidraw/laser-pointer':
+      '@studyboard/laser-pointer':
         specifier: workspace:*
         version: link:../laser-pointer
       browser-fs-access:
@@ -587,21 +455,21 @@ importers:
         specifier: 1.0.0
         version: 1.0.0
     devDependencies:
-      '@excalidraw/common':
+      '@studyboard/common':
         specifier: workspace:*
         version: link:../common
-      '@excalidraw/element':
+      '@studyboard/element':
         specifier: workspace:*
         version: link:../element
-      '@excalidraw/excalidraw':
-        specifier: workspace:*
-        version: link:../excalidraw
-      '@excalidraw/math':
+      '@studyboard/math':
         specifier: workspace:*
         version: link:../math
-      '@excalidraw/sloppy':
+      '@studyboard/sloppy':
         specifier: workspace:*
         version: link:../sloppy
+      '@studyboard/studyboard':
+        specifier: workspace:*
+        version: link:../studyboard
       cross-env:
         specifier: 7.0.3
         version: 7.0.3
@@ -614,6 +482,129 @@ importers:
       which:
         specifier: 4.0.0
         version: 4.0.0
+
+  scripts/examples/with-nextjs:
+    dependencies:
+      '@studyboard/studyboard':
+        specifier: workspace:*
+        version: link:../../../packages/studyboard
+      next:
+        specifier: '14.1'
+        version: 14.1.4(@babel/core@7.26.9(supports-color@9.4.0))(babel-plugin-macros@3.1.0)(react-dom@19.0.0(react@19.0.0))(react@19.0.0)(sass@1.85.1)
+      react:
+        specifier: 19.0.0
+        version: 19.0.0
+      react-dom:
+        specifier: 19.0.0
+        version: 19.0.0(react@19.0.0)
+    devDependencies:
+      '@types/node':
+        specifier: ^20
+        version: 20.17.22
+      '@types/react':
+        specifier: 19.0.10
+        version: 19.0.10
+      '@types/react-dom':
+        specifier: 19.0.4
+        version: 19.0.4(@types/react@19.0.10)
+      path2d-polyfill:
+        specifier: 2.0.1
+        version: 2.0.1
+      typescript:
+        specifier: ^5
+        version: 5.9.3
+
+  scripts/examples/with-script-in-browser:
+    dependencies:
+      '@studyboard/studyboard':
+        specifier: workspace:*
+        version: link:../../../packages/studyboard
+      browser-fs-access:
+        specifier: 0.38.0
+        version: 0.38.0
+      nanoid:
+        specifier: 3.3.8
+        version: 3.3.8
+      react:
+        specifier: 19.0.0
+        version: 19.0.0
+      react-dom:
+        specifier: 19.0.0
+        version: 19.0.0(react@19.0.0)
+    devDependencies:
+      typescript:
+        specifier: ^5
+        version: 5.9.3
+      vite:
+        specifier: 5.4.21
+        version: 5.4.21(@types/node@22.13.10)(sass@1.85.1)(terser@5.39.0)
+
+  studyboard-app:
+    dependencies:
+      '@excalidraw/random-username':
+        specifier: 1.3.1
+        version: 1.3.1
+      '@studyboard/common':
+        specifier: workspace:*
+        version: link:../packages/common
+      '@studyboard/element':
+        specifier: workspace:*
+        version: link:../packages/element
+      '@studyboard/history':
+        specifier: workspace:*
+        version: link:../packages/history
+      '@studyboard/math':
+        specifier: workspace:*
+        version: link:../packages/math
+      '@studyboard/studyboard':
+        specifier: workspace:*
+        version: link:../packages/studyboard
+      clsx:
+        specifier: 1.1.1
+        version: 1.1.1
+      firebase:
+        specifier: 11.3.1
+        version: 11.3.1
+      i18next-browser-languagedetector:
+        specifier: 6.1.4
+        version: 6.1.4
+      idb-keyval:
+        specifier: 6.0.3
+        version: 6.0.3
+      jotai:
+        specifier: 2.11.0
+        version: 2.11.0(@types/react@19.0.10)(react@19.0.0)
+      lodash.throttle:
+        specifier: 4.1.1
+        version: 4.1.1
+      nanoid:
+        specifier: 3.3.8
+        version: 3.3.8
+      react:
+        specifier: 19.0.0
+        version: 19.0.0
+      react-dom:
+        specifier: 19.0.0
+        version: 19.0.0(react@19.0.0)
+      socket.io-client:
+        specifier: 4.7.2
+        version: 4.7.2(supports-color@9.4.0)
+      uqr:
+        specifier: 0.1.2
+        version: 0.1.2
+      vite-plugin-html:
+        specifier: 3.2.2
+        version: 3.2.2(vite@5.4.21(@types/node@22.13.10)(sass@1.85.1)(terser@5.39.0))
+    devDependencies:
+      cross-env:
+        specifier: 7.0.3
+        version: 7.0.3
+      vite:
+        specifier: 5.4.21
+        version: 5.4.21(@types/node@22.13.10)(sass@1.85.1)(terser@5.39.0)
+      workbox-window:
+        specifier: 7.3.0
+        version: 7.3.0
 
 packages:
 
@@ -2963,30 +2954,6 @@ packages:
   '@rushstack/eslint-patch@1.10.5':
     resolution: {integrity: sha512-kkKUDVlII2DQiKy7UstOR1ErJP8kUKAQ4oa+SQtM0K+lPdmmjj0YnnxBgtTVYH7mUKtbsxeFC9y0AmK7Yb78/A==}
 
-  '@sentry-internal/browser-utils@9.0.1':
-    resolution: {integrity: sha512-/2karfYpQFtnkFrWxQgi/DuOf83OGhIdJcEmRDYDZKvj3mGHQ6n7fzIFD8fc0hPupBA/xi2kHVu7DX7scx5Fbw==}
-    engines: {node: '>=18'}
-
-  '@sentry-internal/feedback@9.0.1':
-    resolution: {integrity: sha512-U43WMmhTXx9+wtXaJRnfoFfHz2Zv9fIEWDinYZQ03yGhjnAj3033Ca+mH+wMM0SQjF0KhGLG8Os4B/OGoQzB2g==}
-    engines: {node: '>=18'}
-
-  '@sentry-internal/replay-canvas@9.0.1':
-    resolution: {integrity: sha512-7PBCkqNZQjbAunQmfSRkMKqviQ+jOqB/dy0nvL/T7EaahoD7VzVCGAbL29cLkPmpP3a9dzYk7ALrUqKLApwhRg==}
-    engines: {node: '>=18'}
-
-  '@sentry-internal/replay@9.0.1':
-    resolution: {integrity: sha512-QzHClQWOgTEjOiBaCoQMytTSyZUKo/F2SYnzeWF30qNHtOKZSXEUugOeF3Ph0wc47NdH/4qPjYZgbNEYARf2qw==}
-    engines: {node: '>=18'}
-
-  '@sentry/browser@9.0.1':
-    resolution: {integrity: sha512-alI1r1NyIARjzEm5493QuOPhiT2W1gelGDV30B1oL5cKo1arjqRLHp8Ny5odlTnyDTFC4EIx5Z69J+iyhW0CvQ==}
-    engines: {node: '>=18'}
-
-  '@sentry/core@9.0.1':
-    resolution: {integrity: sha512-RQ3B3NfF+BdmQz1c+vj4OBO+kxvxSsYMcmCDxSEZ7YrS/6Er1kMy0fwfxmdZJMdM1LlzXmO0XWF2g1IO9CzKyQ==}
-    engines: {node: '>=18'}
-
   '@sinclair/typebox@0.27.8':
     resolution: {integrity: sha512-+Fj43pSMwJs4KRrH/938Uf+uAELIgVBmQzg/q1YG10djyfA3TnrU8N8XzqCh/okZdszqBQTZf96idMfE5lnwTA==}
 
@@ -3672,10 +3639,6 @@ packages:
   callsites@3.1.0:
     resolution: {integrity: sha512-P8BjAsXvZS+VIDUI11hHCQEv74YT67YUi5JJFNWIqL235sBmjX4+qx9Muvls5ivyNENctx46xQLQ3aTuE7ssaQ==}
     engines: {node: '>=6'}
-
-  callsites@4.2.0:
-    resolution: {integrity: sha512-kfzR4zzQtAE9PC7CzZsjl3aBNbXWuXiSeOCdLcPpBfGW8YuCqQHcRPFDbr/BPVmd3EEPVpuFzLyuT/cUhPr4OQ==}
-    engines: {node: '>=12.20'}
 
   camel-case@4.1.2:
     resolution: {integrity: sha512-gxGWBrTT1JuMx6R+o5PTXMmUnhnVzLQ9SNutD4YqKtI6ap897t3tKECYla6gCWEkplXnlNybEkZg9GEGxKFCgw==}
@@ -6405,9 +6368,6 @@ packages:
     peerDependenciesMeta:
       '@vite-pwa/assets-generator':
         optional: true
-
-  vite-plugin-sitemap@0.7.1:
-    resolution: {integrity: sha512-4NRTkiWytLuAmcikckrLcLl9iYA20+5v6l8XshcOrzxH1WR8H0O3S6sTQYfjMrE8su/LG6Y0cTodvOdcOIxaLw==}
 
   vite-plugin-svgr@4.2.0:
     resolution: {integrity: sha512-SC7+FfVtNQk7So0XMjrrtLAbEC8qjFPifyD7+fs/E6aaNdVde6umlVVh0QuwDLdOMu7vp5RiGFsB70nj5yo0XA==}
@@ -9245,34 +9205,6 @@ snapshots:
 
   '@rushstack/eslint-patch@1.10.5': {}
 
-  '@sentry-internal/browser-utils@9.0.1':
-    dependencies:
-      '@sentry/core': 9.0.1
-
-  '@sentry-internal/feedback@9.0.1':
-    dependencies:
-      '@sentry/core': 9.0.1
-
-  '@sentry-internal/replay-canvas@9.0.1':
-    dependencies:
-      '@sentry-internal/replay': 9.0.1
-      '@sentry/core': 9.0.1
-
-  '@sentry-internal/replay@9.0.1':
-    dependencies:
-      '@sentry-internal/browser-utils': 9.0.1
-      '@sentry/core': 9.0.1
-
-  '@sentry/browser@9.0.1':
-    dependencies:
-      '@sentry-internal/browser-utils': 9.0.1
-      '@sentry-internal/feedback': 9.0.1
-      '@sentry-internal/replay': 9.0.1
-      '@sentry-internal/replay-canvas': 9.0.1
-      '@sentry/core': 9.0.1
-
-  '@sentry/core@9.0.1': {}
-
   '@sinclair/typebox@0.27.8': {}
 
   '@sitespeed.io/tracium@0.3.3(supports-color@9.4.0)':
@@ -10120,8 +10052,6 @@ snapshots:
       get-intrinsic: 1.3.0
 
   callsites@3.1.0: {}
-
-  callsites@4.2.0: {}
 
   camel-case@4.1.2:
     dependencies:
@@ -12181,7 +12111,7 @@ snapshots:
 
   postcss@8.4.31:
     dependencies:
-      nanoid: 3.3.9
+      nanoid: 3.3.8
       picocolors: 1.1.1
       source-map-js: 1.2.1
 
@@ -13238,8 +13168,6 @@ snapshots:
       workbox-window: 7.3.0
     transitivePeerDependencies:
       - supports-color
-
-  vite-plugin-sitemap@0.7.1: {}
 
   vite-plugin-svgr@4.2.0(rollup@2.79.2)(supports-color@9.4.0)(typescript@5.9.3)(vite@5.4.21(@types/node@22.13.10)(sass@1.85.1)(terser@5.39.0)):
     dependencies:

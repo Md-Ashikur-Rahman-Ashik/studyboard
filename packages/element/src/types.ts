@@ -1,4 +1,4 @@
-import type { GlobalPoint, LocalPoint, Radians } from "@excalidraw/math";
+import type { GlobalPoint, LocalPoint, Radians } from "@studyboard/math";
 
 import type {
   FillStyle,
@@ -15,16 +15,16 @@ import type {
   THEME,
   VERTICAL_ALIGN,
   Zoom,
-} from "@excalidraw/common";
+} from "@studyboard/common";
 
 import type {
   MakeBrand,
   MarkNonNullable,
   Merge,
   ValueOf,
-} from "@excalidraw/common/utility-types";
+} from "@studyboard/common/utility-types";
 
-import type { Drawable } from "@excalidraw/sloppy";
+import type { Drawable } from "@studyboard/sloppy";
 
 import type { LinearElementEditor } from "./linearElementEditor";
 import type { RenderEnvironment } from "./renderEnvironment";
@@ -49,11 +49,11 @@ export type VerticalAlign = typeof VERTICAL_ALIGN[VerticalAlignKeys];
 export type FractionalIndex = string & { _brand: "franctionalIndex" };
 
 export type BoundElement = Readonly<{
-  id: ExcalidrawLinearElement["id"];
+  id: StudyBoardLinearElement["id"];
   type: "arrow" | "text";
 }>;
 
-type _ExcalidrawElementBase = Readonly<{
+type _StudyBoardElementBase = Readonly<{
   id: string;
   x: number;
   y: number;
@@ -102,15 +102,15 @@ type _ExcalidrawElementBase = Readonly<{
   customData?: Record<string, any>;
 }>;
 
-export type ExcalidrawSelectionElement = _ExcalidrawElementBase & {
+export type StudyBoardSelectionElement = _StudyBoardElementBase & {
   type: "selection";
 };
 
-export type ExcalidrawRectangleElement = _ExcalidrawElementBase & {
+export type StudyBoardRectangleElement = _StudyBoardElementBase & {
   type: "rectangle";
 };
 
-export type ExcalidrawStickyNoteElement = _ExcalidrawElementBase &
+export type StudyBoardStickyNoteElement = _StudyBoardElementBase &
   Readonly<{
     type: "stickynote";
     /**
@@ -120,7 +120,7 @@ export type ExcalidrawStickyNoteElement = _ExcalidrawElementBase &
     baseHeight: number;
   }>;
 
-export type ExcalidrawDiamondElement = _ExcalidrawElementBase & {
+export type StudyBoardDiamondElement = _StudyBoardElementBase & {
   type: "diamond";
 };
 
@@ -140,7 +140,7 @@ export type EllipseArc = Readonly<{
   sweep: Radians;
 }>;
 
-export type ExcalidrawEllipseElement = _ExcalidrawElementBase &
+export type StudyBoardEllipseElement = _StudyBoardElementBase &
   Readonly<{
     type: "ellipse";
     /**
@@ -151,11 +151,11 @@ export type ExcalidrawEllipseElement = _ExcalidrawElementBase &
   }>;
 
 /** an ellipse of which only a wedge is drawn: its arc sweeps less than 2π */
-export type ExcalidrawEllipseArcElement = ExcalidrawEllipseElement & {
+export type StudyBoardEllipseArcElement = StudyBoardEllipseElement & {
   arc: EllipseArc;
 };
 
-export type ExcalidrawEmbeddableElement = _ExcalidrawElementBase &
+export type StudyBoardEmbeddableElement = _StudyBoardElementBase &
   Readonly<{
     type: "embeddable";
   }>;
@@ -171,16 +171,16 @@ export type MagicGenerationData =
       code: "ERR_GENERATION_INTERRUPTED" | string;
     };
 
-export type ExcalidrawIframeElement = _ExcalidrawElementBase &
+export type StudyBoardIframeElement = _StudyBoardElementBase &
   Readonly<{
     type: "iframe";
     // TODO move later to AI-specific frame
     customData?: { generationData?: MagicGenerationData };
   }>;
 
-export type ExcalidrawIframeLikeElement =
-  | ExcalidrawIframeElement
-  | ExcalidrawEmbeddableElement;
+export type StudyBoardIframeLikeElement =
+  | StudyBoardIframeElement
+  | StudyBoardEmbeddableElement;
 
 export type IframeData = {
   intrinsicSize: { w: number; h: number };
@@ -200,7 +200,7 @@ export type ImageCrop = {
   naturalHeight: number;
 };
 
-export type ExcalidrawImageElement = _ExcalidrawElementBase &
+export type StudyBoardImageElement = _StudyBoardElementBase &
   Readonly<{
     type: "image";
     fileId: FileId | null;
@@ -212,87 +212,87 @@ export type ExcalidrawImageElement = _ExcalidrawElementBase &
     crop: ImageCrop | null;
   }>;
 
-export type InitializedExcalidrawImageElement = MarkNonNullable<
-  ExcalidrawImageElement,
+export type InitializedStudyBoardImageElement = MarkNonNullable<
+  StudyBoardImageElement,
   "fileId"
 >;
 
-export type ExcalidrawFrameElement = _ExcalidrawElementBase & {
+export type StudyBoardFrameElement = _StudyBoardElementBase & {
   type: "frame";
   name: string | null;
 };
 
-export type ExcalidrawMagicFrameElement = _ExcalidrawElementBase & {
+export type StudyBoardMagicFrameElement = _StudyBoardElementBase & {
   type: "magicframe";
   name: string | null;
 };
 
-export type ExcalidrawFrameLikeElement =
-  | ExcalidrawFrameElement
-  | ExcalidrawMagicFrameElement;
+export type StudyBoardFrameLikeElement =
+  | StudyBoardFrameElement
+  | StudyBoardMagicFrameElement;
 
 /**
  * These are elements that don't have any additional properties.
  */
-export type ExcalidrawGenericElement =
-  | ExcalidrawSelectionElement
-  | ExcalidrawRectangleElement
-  | ExcalidrawDiamondElement
-  | ExcalidrawEllipseElement;
+export type StudyBoardGenericElement =
+  | StudyBoardSelectionElement
+  | StudyBoardRectangleElement
+  | StudyBoardDiamondElement
+  | StudyBoardEllipseElement;
 
-export type ExcalidrawFlowchartNodeElement =
-  | ExcalidrawRectangleElement
-  | ExcalidrawStickyNoteElement
-  | ExcalidrawDiamondElement
-  | ExcalidrawEllipseElement;
+export type StudyBoardFlowchartNodeElement =
+  | StudyBoardRectangleElement
+  | StudyBoardStickyNoteElement
+  | StudyBoardDiamondElement
+  | StudyBoardEllipseElement;
 
-export type ExcalidrawRectanguloidElement =
-  | ExcalidrawRectangleElement
-  | ExcalidrawStickyNoteElement
-  | ExcalidrawImageElement
-  | ExcalidrawTextElement
-  | ExcalidrawFreeDrawElement
-  | ExcalidrawIframeLikeElement
-  | ExcalidrawFrameLikeElement
-  | ExcalidrawEmbeddableElement
-  | ExcalidrawSelectionElement;
+export type StudyBoardRectanguloidElement =
+  | StudyBoardRectangleElement
+  | StudyBoardStickyNoteElement
+  | StudyBoardImageElement
+  | StudyBoardTextElement
+  | StudyBoardFreeDrawElement
+  | StudyBoardIframeLikeElement
+  | StudyBoardFrameLikeElement
+  | StudyBoardEmbeddableElement
+  | StudyBoardSelectionElement;
 
 /**
- * ExcalidrawElement should be JSON serializable and (eventually) contain
- * no computed data. The list of all ExcalidrawElements should be shareable
+ * StudyBoardElement should be JSON serializable and (eventually) contain
+ * no computed data. The list of all StudyBoardElements should be shareable
  * between peers and contain no state local to the peer.
  */
-export type ExcalidrawElement =
-  | ExcalidrawGenericElement
-  | ExcalidrawStickyNoteElement
-  | ExcalidrawTextElement
-  | ExcalidrawLinearElement
-  | ExcalidrawArrowElement
-  | ExcalidrawFreeDrawElement
-  | ExcalidrawImageElement
-  | ExcalidrawFrameElement
-  | ExcalidrawMagicFrameElement
-  | ExcalidrawIframeElement
-  | ExcalidrawEmbeddableElement;
+export type StudyBoardElement =
+  | StudyBoardGenericElement
+  | StudyBoardStickyNoteElement
+  | StudyBoardTextElement
+  | StudyBoardLinearElement
+  | StudyBoardArrowElement
+  | StudyBoardFreeDrawElement
+  | StudyBoardImageElement
+  | StudyBoardFrameElement
+  | StudyBoardMagicFrameElement
+  | StudyBoardIframeElement
+  | StudyBoardEmbeddableElement;
 
-export type ExcalidrawNonSelectionElement = Exclude<
-  ExcalidrawElement,
-  ExcalidrawSelectionElement
+export type StudyBoardNonSelectionElement = Exclude<
+  StudyBoardElement,
+  StudyBoardSelectionElement
 >;
 
-export type Ordered<TElement extends ExcalidrawElement> = TElement & {
+export type Ordered<TElement extends StudyBoardElement> = TElement & {
   index: FractionalIndex;
 };
 
-export type OrderedExcalidrawElement = Ordered<ExcalidrawElement>;
+export type OrderedStudyBoardElement = Ordered<StudyBoardElement>;
 
-export type NonDeleted<TElement extends ExcalidrawElement> = TElement & {
+export type NonDeleted<TElement extends StudyBoardElement> = TElement & {
   isDeleted: false;
 };
 
-export type NonDeletedExcalidrawElement = NonDeleted<ExcalidrawElement>;
+export type NonDeletedStudyBoardElement = NonDeleted<StudyBoardElement>;
 
-export type ExcalidrawTextElement = _ExcalidrawElementBase &
+export type StudyBoardTextElement = _StudyBoardElementBase &
   Readonly<{
     type: "text";
     fontSize: number;
@@ -309,7 +309,7 @@ export type ExcalidrawTextElement = _ExcalidrawElementBase &
     text: string;
     textAlign: TextAlign;
     verticalAlign: VerticalAlign;
-    containerId: ExcalidrawTextContainer["id"] | null;
+    containerId: StudyBoardTextContainer["id"] | null;
     originalText: string;
     /**
      * If `true` the width will fit the text. If `false`, the text will
@@ -332,35 +332,35 @@ export type ExcalidrawTextElement = _ExcalidrawElementBase &
     labelPosition?: number | null;
   }>;
 
-export type ExcalidrawBindableElement =
-  | ExcalidrawRectangleElement
-  | ExcalidrawStickyNoteElement
-  | ExcalidrawDiamondElement
-  | ExcalidrawEllipseElement
-  | ExcalidrawTextElement
-  | ExcalidrawImageElement
-  | ExcalidrawIframeElement
-  | ExcalidrawEmbeddableElement
-  | ExcalidrawFrameElement
-  | ExcalidrawMagicFrameElement;
+export type StudyBoardBindableElement =
+  | StudyBoardRectangleElement
+  | StudyBoardStickyNoteElement
+  | StudyBoardDiamondElement
+  | StudyBoardEllipseElement
+  | StudyBoardTextElement
+  | StudyBoardImageElement
+  | StudyBoardIframeElement
+  | StudyBoardEmbeddableElement
+  | StudyBoardFrameElement
+  | StudyBoardMagicFrameElement;
 
-export type ExcalidrawTextContainer =
-  | ExcalidrawRectangleElement
-  | ExcalidrawStickyNoteElement
-  | ExcalidrawDiamondElement
-  | ExcalidrawEllipseElement
-  | ExcalidrawArrowElement;
+export type StudyBoardTextContainer =
+  | StudyBoardRectangleElement
+  | StudyBoardStickyNoteElement
+  | StudyBoardDiamondElement
+  | StudyBoardEllipseElement
+  | StudyBoardArrowElement;
 
-export type ExcalidrawTextElementWithContainer = {
-  containerId: ExcalidrawTextContainer["id"];
-} & ExcalidrawTextElement;
+export type StudyBoardTextElementWithContainer = {
+  containerId: StudyBoardTextContainer["id"];
+} & StudyBoardTextElement;
 
 export type FixedPoint = [number, number];
 
 export type BindMode = "inside" | "orbit" | "skip";
 
 export type FixedPointBinding = {
-  elementId: ExcalidrawBindableElement["id"];
+  elementId: StudyBoardBindableElement["id"];
 
   // Represents the fixed point binding information in form of a vertical and
   // horizontal ratio (i.e. a percentage value in the 0.0-1.0 range). This ratio
@@ -408,7 +408,7 @@ export type Arrowhead =
 
 export type AnyArrowhead = Arrowhead | ArrowheadLegacy;
 
-export type ExcalidrawLinearElement = _ExcalidrawElementBase &
+export type StudyBoardLinearElement = _StudyBoardElementBase &
   Readonly<{
     type: "line" | "arrow";
     points: readonly LocalPoint[];
@@ -418,7 +418,7 @@ export type ExcalidrawLinearElement = _ExcalidrawElementBase &
     endArrowhead: Arrowhead | null;
   }>;
 
-export type ExcalidrawLineElement = ExcalidrawLinearElement &
+export type StudyBoardLineElement = StudyBoardLinearElement &
   Readonly<{
     type: "line";
     polygon: boolean;
@@ -430,14 +430,14 @@ export type FixedSegment = {
   index: Index;
 };
 
-export type ExcalidrawArrowElement = ExcalidrawLinearElement &
+export type StudyBoardArrowElement = StudyBoardLinearElement &
   Readonly<{
     type: "arrow";
     elbowed: boolean;
   }>;
 
-export type ExcalidrawElbowArrowElement = Merge<
-  ExcalidrawArrowElement,
+export type StudyBoardElbowArrowElement = Merge<
+  StudyBoardArrowElement,
   {
     elbowed: true;
     fixedSegments: readonly FixedSegment[] | null;
@@ -469,7 +469,7 @@ export type StrokeOptions = Readonly<{
   streamline: number;
 }>;
 
-export type ExcalidrawFreeDrawElement = _ExcalidrawElementBase &
+export type StudyBoardFreeDrawElement = _StudyBoardElementBase &
   Readonly<{
     type: "freedraw";
     points: readonly LocalPoint[];
@@ -480,32 +480,32 @@ export type ExcalidrawFreeDrawElement = _ExcalidrawElementBase &
 
 export type FileId = string & { _brand: "FileId" };
 
-export type ExcalidrawElementType = ExcalidrawElement["type"];
+export type StudyBoardElementType = StudyBoardElement["type"];
 
 /**
- * Map of excalidraw elements.
+ * Map of studyboard elements.
  * Unspecified whether deleted or non-deleted.
  * Can be a subset of Scene elements.
  */
-export type ElementsMap = Map<ExcalidrawElement["id"], ExcalidrawElement>;
+export type ElementsMap = Map<StudyBoardElement["id"], StudyBoardElement>;
 
 /**
  * Map of non-deleted elements.
  * Can be a subset of Scene elements.
  */
 export type NonDeletedElementsMap = Map<
-  ExcalidrawElement["id"],
-  NonDeletedExcalidrawElement
+  StudyBoardElement["id"],
+  NonDeletedStudyBoardElement
 > &
   MakeBrand<"NonDeletedElementsMap">;
 
 /**
- * Map of all excalidraw Scene elements, including deleted.
+ * Map of all studyboard Scene elements, including deleted.
  * Not a subset. Use this type when you need access to current Scene elements.
  */
 export type SceneElementsMap = Map<
-  ExcalidrawElement["id"],
-  Ordered<ExcalidrawElement>
+  StudyBoardElement["id"],
+  Ordered<StudyBoardElement>
 > &
   MakeBrand<"SceneElementsMap">;
 
@@ -514,32 +514,32 @@ export type SceneElementsMap = Map<
  * Not a subset. Use this type when you need access to current Scene elements.
  */
 export type NonDeletedSceneElementsMap = Map<
-  ExcalidrawElement["id"],
-  Ordered<NonDeletedExcalidrawElement>
+  StudyBoardElement["id"],
+  Ordered<NonDeletedStudyBoardElement>
 > &
   MakeBrand<"NonDeletedSceneElementsMap">;
 
 export type ElementsMapOrArray =
-  | readonly ExcalidrawElement[]
+  | readonly StudyBoardElement[]
   | Readonly<ElementsMap>;
 
 export type NonDeletedElementsMapOrArray =
-  | readonly NonDeletedExcalidrawElement[]
+  | readonly NonDeletedStudyBoardElement[]
   | Readonly<NonDeletedElementsMap | NonDeletedSceneElementsMap>;
 
-export type ExcalidrawLinearElementSubType =
+export type StudyBoardLinearElementSubType =
   | "line"
   | "sharpArrow"
   | "curvedArrow"
   | "elbowArrow";
 
 export type ConvertibleGenericTypes = "rectangle" | "diamond" | "ellipse";
-export type ConvertibleLinearTypes = ExcalidrawLinearElementSubType;
+export type ConvertibleLinearTypes = StudyBoardLinearElementSubType;
 export type ConvertibleTypes = ConvertibleGenericTypes | ConvertibleLinearTypes;
 
 // -----------------------------------------------------------------------------
 // Editor-adjacent types that element code operates on (re-exported from
-// `@excalidraw/excalidraw/types` and `@excalidraw/excalidraw/scene/types`)
+// `@studyboard/studyboard/types` and `@studyboard/studyboard/scene/types`)
 // -----------------------------------------------------------------------------
 
 export type DataURL = string & { _brand: "DataURL" };
@@ -572,7 +572,7 @@ export type BinaryFileData = {
 
 export type BinaryFileMetadata = Omit<BinaryFileData, "dataURL">;
 
-export type BinaryFiles = Record<ExcalidrawElement["id"], BinaryFileData>;
+export type BinaryFiles = Record<StudyBoardElement["id"], BinaryFileData>;
 
 export type ToolType =
   | "selection"
@@ -595,7 +595,7 @@ export type ToolType =
   | "autoshape"
   | "bucketfill";
 
-export type ElementOrToolType = ExcalidrawElementType | ToolType | "custom";
+export type ElementOrToolType = StudyBoardElementType | ToolType | "custom";
 
 export type BoxSelectionMode = "contain" | "overlap";
 
@@ -612,11 +612,11 @@ export type FrameNameBounds = {
 };
 
 export type EmbedsValidationStatus = Map<
-  ExcalidrawIframeLikeElement["id"],
+  StudyBoardIframeLikeElement["id"],
   boolean
 >;
 
-export type PendingExcalidrawElements = NonDeletedExcalidrawElement[];
+export type PendingStudyBoardElements = NonDeletedStudyBoardElement[];
 
 export type Offsets = Partial<{
   top: number;
@@ -662,19 +662,19 @@ export type ActiveTool =
 
 /**
  * The part of the editor state that element code reads. The editor's
- * `AppState` (`@excalidraw/excalidraw/types`) extends it.
+ * `AppState` (`@studyboard/studyboard/types`) extends it.
  */
 export interface ElementsState {
   /**
    * for a newly created element
    * - set on pointer down, updated during pointer move, used on pointer up
    */
-  newElement: NonDeleted<ExcalidrawNonSelectionElement> | null;
+  newElement: NonDeleted<StudyBoardNonSelectionElement> | null;
   /**
    * multiElement is for multi-point linear element that's created by clicking as opposed to dragging
    * - when set and present, the editor will handle linear element creation logic accordingly
    */
-  multiElement: NonDeleted<ExcalidrawLinearElement> | null;
+  multiElement: NonDeleted<StudyBoardLinearElement> | null;
   /**
    * tracking current arrow binding editor state (takes into account
    * `bindingPreference` and keyboard modifiers (ctrl/alt)
@@ -685,7 +685,7 @@ export interface ElementsState {
    * dragged or otherwise its endpoint being close to said element.
    */
   suggestedBinding: {
-    element: NonDeleted<ExcalidrawBindableElement>;
+    element: NonDeleted<StudyBoardBindableElement>;
     midPoint?: GlobalPoint;
     /**
      * The endpoint binds inside the element where it is (elbow arrows with
@@ -693,7 +693,7 @@ export interface ElementsState {
      */
     inside?: boolean;
   } | null;
-  frameToHighlight: NonDeleted<ExcalidrawFrameLikeElement> | null;
+  frameToHighlight: NonDeleted<StudyBoardFrameLikeElement> | null;
   frameRendering: {
     enabled: boolean;
     name: boolean;
@@ -703,7 +703,7 @@ export interface ElementsState {
   /**
    * set when a new text is created or when an existing text is being edited
    */
-  editingTextElement: ExcalidrawTextElement | null;
+  editingTextElement: StudyBoardTextElement | null;
   activeTool: {
     /**
      * indicates a previous tool we should revert back to if we deselect the
@@ -716,9 +716,9 @@ export interface ElementsState {
   } & ActiveTool;
   currentItemStrokeColor: string;
   currentItemBackgroundColor: string;
-  currentItemFillStyle: ExcalidrawElement["fillStyle"];
+  currentItemFillStyle: StudyBoardElement["fillStyle"];
   currentItemStrokeWidthKey: StrokeWidthKey;
-  currentItemStrokeStyle: ExcalidrawElement["strokeStyle"];
+  currentItemStrokeStyle: StudyBoardElement["strokeStyle"];
   currentItemRoughness: number;
   currentItemOpacity: number;
   currentItemStartArrowhead: Arrowhead | null;
@@ -742,7 +742,7 @@ export interface ElementsState {
   offsetTop: number;
   offsetLeft: number;
   selectedLinearElement: LinearElementEditor | null;
-  croppingElementId: ExcalidrawElement["id"] | null;
+  croppingElementId: StudyBoardElement["id"] | null;
   // Stores the current bind mode which is detemined at various points during
   // a drag operation (like pointer position vs bindable element) but needed
   // globally for calculating the binding strategy
@@ -758,7 +758,7 @@ export interface ElementsState {
    * decoupled from newElement, dragging selection only creates selectionElement
    * - set on pointer down, updated during pointer move
    */
-  selectionElement: NonDeletedExcalidrawElement | null;
+  selectionElement: NonDeletedStudyBoardElement | null;
   /** the open dialog, if any (`AppState` narrows this to its dialogs) */
   openDialog: { name: string } | null;
 }
@@ -787,7 +787,7 @@ export type GenerateLinkForSelection = (
 ) => string;
 
 /** elements as they were when the pointer went down, keyed by id */
-export type OriginalElementsMap = Map<string, NonDeleted<ExcalidrawElement>>;
+export type OriginalElementsMap = Map<string, NonDeleted<StudyBoardElement>>;
 
 /** Supported visual changes. Geometry, content, bindings and styles are not overridable. */
 export type ElementRenderOverride = Readonly<{
@@ -797,19 +797,19 @@ export type ElementRenderOverride = Readonly<{
   offset?: Readonly<{ x: number; y: number }>;
 }>;
 
-/** see {@link ExcalidrawImperativeAPI.setElementRenderOverrides} for details */
+/** see {@link StudyBoardImperativeAPI.setElementRenderOverrides} for details */
 export type ElementRenderOverrides = ReadonlyMap<
-  ExcalidrawElement["id"],
+  StudyBoardElement["id"],
   ElementRenderOverride
 >;
 
 /** The translation part of a snapshot: only the entries that carry an offset. */
 export type ElementRenderOffsets = ReadonlyMap<
-  ExcalidrawElement["id"],
+  StudyBoardElement["id"],
   NonNullable<ElementRenderOverride["offset"]>
 >;
 
-export type ElementsPendingErasure = Set<ExcalidrawElement["id"]>;
+export type ElementsPendingErasure = Set<StudyBoardElement["id"]>;
 
 export type RenderableElementsMap = NonDeletedElementsMap &
   MakeBrand<"RenderableElementsMap">;
@@ -830,10 +830,10 @@ export type StaticCanvasRenderConfig = {
    */
   renderEnvironment?: RenderEnvironment;
   /** export only: clips everything drawn to this frame (square corners) */
-  clipToFrame?: ExcalidrawFrameLikeElement | null;
+  clipToFrame?: StudyBoardFrameLikeElement | null;
   /** Shared only by the tiles of a single PNG export. */
   exportTile?: {
-    shapes: Map<ExcalidrawElement, ElementShape>;
+    shapes: Map<StudyBoardElement, ElementShape>;
     /** Where the tile being drawn is in the export, in pixels. */
     x: number;
     y: number;
@@ -842,7 +842,7 @@ export type StaticCanvasRenderConfig = {
      * opacity), for tiles to copy. Positioned in the export, in pixels.
      */
     copies: Map<
-      ExcalidrawElement,
+      StudyBoardElement,
       { canvas: HTMLCanvasElement; x: number; y: number }
     >;
   };
@@ -858,7 +858,7 @@ export type StaticCanvasRenderConfig = {
   isExporting: boolean;
   embedsValidationStatus: EmbedsValidationStatus;
   elementsPendingErasure: ElementsPendingErasure;
-  pendingFlowchartNodes: PendingExcalidrawElements | null;
+  pendingFlowchartNodes: PendingStudyBoardElements | null;
   theme: ElementsState["theme"];
   elementRenderOverrides?: ElementRenderOverrides;
   /**
@@ -873,7 +873,7 @@ export type StaticCanvasRenderConfig = {
       elements: ElementsMap,
     ): {
       offsets: ElementRenderOffsets;
-      elements: ReadonlyMap<ExcalidrawElement["id"], ExcalidrawElement>;
+      elements: ReadonlyMap<StudyBoardElement["id"], StudyBoardElement>;
     };
   };
   /**

@@ -1,8 +1,8 @@
-import { Emitter } from "@excalidraw/common";
+import { Emitter } from "@studyboard/common";
 
-import type { RenderEnvironment } from "@excalidraw/element";
+import type { RenderEnvironment } from "@studyboard/element";
 
-import type { SceneElementsMap } from "@excalidraw/element/types";
+import type { SceneElementsMap } from "@studyboard/element/types";
 
 import { StoreChange, StoreDelta, type Store } from "./store";
 import { CaptureUpdateAction } from "./captureUpdate";

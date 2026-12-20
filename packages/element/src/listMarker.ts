@@ -1,4 +1,4 @@
-import { arrayToMap } from "@excalidraw/common";
+import { arrayToMap } from "@studyboard/common";
 
 import { refreshTextDimensions } from "./newElement";
 import { redrawTextBoundingBox } from "./textElement";
@@ -7,7 +7,7 @@ import { isBoundToContainer, isTextElement } from "./typeChecks";
 
 import type { RenderEnvironment } from "./renderEnvironment";
 import type { Scene } from "./Scene";
-import type { ExcalidrawElement, ExcalidrawTextElement } from "./types";
+import type { StudyBoardElement, StudyBoardTextElement } from "./types";
 
 /**
  * A list marker a text starts with: `1.`, `1)`, `(1)`, `[1]`, `a.`, `a)`,
@@ -189,7 +189,7 @@ const renumberListMarker = (
 
 /** a list marker advanced by duplication, to go back and forth */
 export type ListMarkerAdvance = {
-  elementId: ExcalidrawTextElement["id"];
+  elementId: StudyBoardTextElement["id"];
   prevOriginalText: string;
   nextOriginalText: string;
   /**
@@ -202,8 +202,8 @@ export type ListMarkerAdvance = {
 };
 
 const setText = (
-  element: ExcalidrawTextElement,
-  container: ExcalidrawElement | null,
+  element: StudyBoardTextElement,
+  container: StudyBoardElement | null,
   originalText: string,
   scene: Scene,
   renderEnvironment: RenderEnvironment | undefined,
@@ -240,7 +240,7 @@ const setText = (
  * is duplicated.
  */
 export const advanceDuplicatedListMarkers = (
-  duplicatedElements: readonly ExcalidrawElement[],
+  duplicatedElements: readonly StudyBoardElement[],
   scene: Scene,
   /** measures the re-numbered texts */
   renderEnvironment?: RenderEnvironment,
@@ -252,8 +252,8 @@ export const advanceDuplicatedListMarkers = (
   const itemsByStyle = new Map<
     string,
     {
-      element: ExcalidrawTextElement;
-      container: ExcalidrawElement | null;
+      element: StudyBoardTextElement;
+      container: StudyBoardElement | null;
       marker: ListMarker;
     }[]
   >();

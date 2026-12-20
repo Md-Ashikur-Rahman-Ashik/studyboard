@@ -1,26 +1,26 @@
 import React from "react";
 
-import type * as TExcalidraw from "@excalidraw/excalidraw";
-import type { ExcalidrawImperativeAPI } from "@excalidraw/excalidraw/types";
+import type * as TStudyBoard from "@studyboard/studyboard";
+import type { StudyBoardImperativeAPI } from "@studyboard/studyboard/types";
 
 import CustomFooter from "./CustomFooter";
 
 const MobileFooter = ({
-  excalidrawAPI,
-  excalidrawLib,
+  studyboardAPI,
+  studyboardLib,
 }: {
-  excalidrawAPI: ExcalidrawImperativeAPI;
-  excalidrawLib: typeof TExcalidraw;
+  studyboardAPI: StudyBoardImperativeAPI;
+  studyboardLib: typeof TStudyBoard;
 }) => {
-  const { useEditorInterface, Footer } = excalidrawLib;
+  const { useEditorInterface, Footer } = studyboardLib;
 
   const editorInterface = useEditorInterface();
   if (editorInterface.formFactor === "phone") {
     return (
       <Footer>
         <CustomFooter
-          excalidrawAPI={excalidrawAPI}
-          excalidrawLib={excalidrawLib}
+          studyboardAPI={studyboardAPI}
+          studyboardLib={studyboardLib}
         />
       </Footer>
     );

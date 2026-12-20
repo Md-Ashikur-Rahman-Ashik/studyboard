@@ -13,7 +13,7 @@ These instructions will get you a copy of the project up and running on your loc
 ### Clone the repo
 
 ```bash
-git clone https://github.com/excalidraw/excalidraw.git
+git clone 
 ```
 
 ### Install the dependencies
@@ -32,7 +32,7 @@ Now you can open [http://localhost:3000](http://localhost:3000) and start coding
 
 ## Collaboration
 
-For collaboration, you will need to set up [collab server](https://github.com/excalidraw/excalidraw-room) in local.
+For collaboration, you will need to set up collab server in local.
 
 ## Commands
 
@@ -74,7 +74,7 @@ pnpm test:code
 
 ### Docker Compose
 
-You can use docker-compose to work on Excalidraw locally if you don't want to setup a Node.js env.
+You can use docker-compose to work on StudyBoard locally if you don't want to setup a Node.js env.
 
 ```bash
 docker-compose up --build -d
@@ -82,15 +82,15 @@ docker-compose up --build -d
 
 ## Self-hosting
 
-We publish a Docker image with the Excalidraw client at [excalidraw/excalidraw](https://hub.docker.com/r/excalidraw/excalidraw). You can use it to self-host your own client under your own domain, on Kubernetes, AWS ECS, etc.
+We publish a Docker image with the StudyBoard client at studyboard/studyboard. You can use it to self-host your own client under your own domain, on Kubernetes, AWS ECS, etc.
 
 ```bash
-docker build -t excalidraw/excalidraw .
-docker run --rm -dit --name excalidraw -p 5000:80 excalidraw/excalidraw:latest
+docker build -t studyboard/studyboard .
+docker run --rm -dit --name studyboard -p 5000:80 studyboard/studyboard:latest
 ```
 
 The Docker image is free of analytics and other tracking libraries.
 
 **At the moment, self-hosting your own instance doesn't support sharing or collaboration features.**
 
-We are working towards providing a full-fledged solution for self-hosting your own Excalidraw.
+We are working towards providing a full-fledged solution for self-hosting your own StudyBoard.

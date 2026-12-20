@@ -8,7 +8,7 @@ import {
   type GlobalPoint,
   type LocalPoint,
   type Radians,
-} from "@excalidraw/math";
+} from "@studyboard/math";
 
 import {
   DEFAULT_FONT_FAMILY,
@@ -28,13 +28,13 @@ import {
   DEFAULT_STICKY_NOTE_SIZE,
   isTransparent,
   DEFAULT_ZOOM,
-} from "@excalidraw/common";
+} from "@studyboard/common";
 
-import type { FontFamily } from "@excalidraw/common";
+import type { FontFamily } from "@studyboard/common";
 
-import type { MarkOptional } from "@excalidraw/common/utility-types";
+import type { MarkOptional } from "@studyboard/common/utility-types";
 
-import type { Zoom } from "@excalidraw/common";
+import type { Zoom } from "@studyboard/common";
 
 import {
   bindBindingElement,
@@ -88,28 +88,28 @@ import type { RenderEnvironment } from "./renderEnvironment";
 import type {
   Arrowhead,
   ElementsMap,
-  ExcalidrawArrowElement,
-  ExcalidrawBindableElement,
-  ExcalidrawElement,
-  ExcalidrawFrameElement,
-  ExcalidrawFreeDrawElement,
-  ExcalidrawEllipseElement,
-  ExcalidrawGenericElement,
-  ExcalidrawIframeLikeElement,
-  ExcalidrawImageElement,
-  ExcalidrawLinearElement,
-  ExcalidrawMagicFrameElement,
-  ExcalidrawSelectionElement,
-  ExcalidrawTextElement,
+  StudyBoardArrowElement,
+  StudyBoardBindableElement,
+  StudyBoardElement,
+  StudyBoardFrameElement,
+  StudyBoardFreeDrawElement,
+  StudyBoardEllipseElement,
+  StudyBoardGenericElement,
+  StudyBoardIframeLikeElement,
+  StudyBoardImageElement,
+  StudyBoardLinearElement,
+  StudyBoardMagicFrameElement,
+  StudyBoardSelectionElement,
+  StudyBoardTextElement,
   FileId,
   NonDeleted,
-  NonDeletedExcalidrawElement,
+  NonDeletedStudyBoardElement,
   NonDeletedSceneElementsMap,
   Ordered,
   PointsPositionUpdates,
   TextAlign,
   VerticalAlign,
-  ExcalidrawStickyNoteElement,
+  StudyBoardStickyNoteElement,
 } from "./types";
 
 /**
@@ -126,7 +126,7 @@ type FragmentConstructorOpts = MarkOptional<
 type EllipseSkeleton = {
   type: "ellipse";
   /** the part of the ellipse to draw (see `EllipseArc`) */
-  arc?: ExcalidrawEllipseElement["arc"];
+  arc?: StudyBoardEllipseElement["arc"];
 };
 
 export type ValidLinearElement = {
@@ -140,17 +140,17 @@ export type ValidLinearElement = {
     textAlign?: TextAlign;
     verticalAlign?: VerticalAlign;
     /** where along an arrow's path (0-1) the label is centered */
-    labelPosition?: ExcalidrawTextElement["labelPosition"];
+    labelPosition?: StudyBoardTextElement["labelPosition"];
   } & FragmentConstructorOpts;
   end?:
     | (
         | (
             | ({
-                id?: ExcalidrawGenericElement["id"];
+                id?: StudyBoardGenericElement["id"];
               } & (
                 | {
                     type: Exclude<
-                      ExcalidrawBindableElement["type"],
+                      StudyBoardBindableElement["type"],
                       | "image"
                       | "text"
                       | "frame"
@@ -163,9 +163,9 @@ export type ValidLinearElement = {
                 | EllipseSkeleton
               ))
             | {
-                id: ExcalidrawGenericElement["id"];
+                id: StudyBoardGenericElement["id"];
                 type?: Exclude<
-                  ExcalidrawBindableElement["type"],
+                  StudyBoardBindableElement["type"],
                   | "image"
                   | "text"
                   | "frame"
@@ -182,22 +182,22 @@ export type ValidLinearElement = {
               }
             | {
                 type?: "text";
-                id: ExcalidrawTextElement["id"];
+                id: StudyBoardTextElement["id"];
                 text: string;
               }
           ) &
-            Partial<Omit<ExcalidrawTextElement, "created">>)
+            Partial<Omit<StudyBoardTextElement, "created">>)
       ) &
         FragmentConstructorOpts;
   start?:
     | (
         | (
             | ({
-                id?: ExcalidrawGenericElement["id"];
+                id?: StudyBoardGenericElement["id"];
               } & (
                 | {
                     type: Exclude<
-                      ExcalidrawBindableElement["type"],
+                      StudyBoardBindableElement["type"],
                       | "image"
                       | "text"
                       | "frame"
@@ -210,9 +210,9 @@ export type ValidLinearElement = {
                 | EllipseSkeleton
               ))
             | {
-                id: ExcalidrawGenericElement["id"];
+                id: StudyBoardGenericElement["id"];
                 type?: Exclude<
-                  ExcalidrawBindableElement["type"],
+                  StudyBoardBindableElement["type"],
                   | "image"
                   | "text"
                   | "frame"
@@ -229,18 +229,18 @@ export type ValidLinearElement = {
               }
             | {
                 type?: "text";
-                id: ExcalidrawTextElement["id"];
+                id: StudyBoardTextElement["id"];
                 text: string;
               }
           ) &
-            Partial<Omit<ExcalidrawTextElement, "created">>)
+            Partial<Omit<StudyBoardTextElement, "created">>)
       ) &
         FragmentConstructorOpts;
-} & Partial<ExcalidrawLinearElement>;
+} & Partial<StudyBoardLinearElement>;
 
 export type ValidContainer =
   | {
-      id?: ExcalidrawGenericElement["id"];
+      id?: StudyBoardGenericElement["id"];
       label?: {
         text: string;
         fontSize?: number;
@@ -251,7 +251,7 @@ export type ValidContainer =
     } & (
       | {
           type: Exclude<
-            ExcalidrawGenericElement["type"],
+            StudyBoardGenericElement["type"],
             "selection" | "ellipse"
           >;
         }
@@ -266,21 +266,21 @@ export type ValidContainer =
  */
 export type ValidStickyNote = {
   type: "stickynote";
-  id?: ExcalidrawStickyNoteElement["id"];
+  id?: StudyBoardStickyNoteElement["id"];
   label?: Extract<ValidContainer, { label?: unknown }>["label"];
 } & ElementConstructorOpts &
-  Partial<Pick<ExcalidrawStickyNoteElement, "baseHeight">>;
+  Partial<Pick<StudyBoardStickyNoteElement, "baseHeight">>;
 
-export type ExcalidrawElementSkeleton =
+export type StudyBoardElementSkeleton =
   | Extract<
-      Exclude<ExcalidrawElement, ExcalidrawSelectionElement>,
-      ExcalidrawIframeLikeElement | ExcalidrawFreeDrawElement
+      Exclude<StudyBoardElement, StudyBoardSelectionElement>,
+      StudyBoardIframeLikeElement | StudyBoardFreeDrawElement
     >
   | ({
-      type: Extract<ExcalidrawLinearElement["type"], "line">;
+      type: Extract<StudyBoardLinearElement["type"], "line">;
       x: number;
       y: number;
-    } & Partial<ExcalidrawLinearElement>)
+    } & Partial<StudyBoardLinearElement>)
   | ValidContainer
   | ValidStickyNote
   | ValidLinearElement
@@ -289,24 +289,24 @@ export type ExcalidrawElementSkeleton =
       text: string;
       x: number;
       y: number;
-      id?: ExcalidrawTextElement["id"];
-    } & Partial<ExcalidrawTextElement>)
+      id?: StudyBoardTextElement["id"];
+    } & Partial<StudyBoardTextElement>)
   | ({
-      type: Extract<ExcalidrawImageElement["type"], "image">;
+      type: Extract<StudyBoardImageElement["type"], "image">;
       x: number;
       y: number;
       fileId: FileId;
-    } & Partial<ExcalidrawImageElement>)
+    } & Partial<StudyBoardImageElement>)
   | ({
       type: "frame";
-      children: readonly ExcalidrawElement["id"][];
+      children: readonly StudyBoardElement["id"][];
       name?: string;
-    } & Partial<ExcalidrawFrameElement>)
+    } & Partial<StudyBoardFrameElement>)
   | ({
       type: "magicframe";
-      children: readonly ExcalidrawElement["id"][];
+      children: readonly StudyBoardElement["id"][];
       name?: string;
-    } & Partial<ExcalidrawMagicFrameElement>);
+    } & Partial<StudyBoardMagicFrameElement>);
 
 const DEFAULT_LINEAR_ELEMENT_PROPS = {
   width: 100,
@@ -316,9 +316,9 @@ const DEFAULT_LINEAR_ELEMENT_PROPS = {
 const DEFAULT_DIMENSION = 100;
 
 const bindTextToContainer = (
-  container: ExcalidrawElement,
+  container: StudyBoardElement,
   textProps: { text: string } & FragmentConstructorOpts &
-    Pick<Partial<ExcalidrawTextElement>, "labelPosition">,
+    Pick<Partial<StudyBoardTextElement>, "labelPosition">,
   scene: Scene,
   renderEnvironment?: RenderEnvironment,
 ) => {
@@ -332,7 +332,7 @@ const bindTextToContainer = (
           : container.strokeColor,
       )
     : null;
-  const textElement: ExcalidrawTextElement = newTextElement({
+  const textElement: StudyBoardTextElement = newTextElement({
     x: 0,
     y: 0,
     textAlign: TEXT_ALIGN.CENTER,
@@ -374,9 +374,9 @@ const bindTextToContainer = (
 // extended past the end, with the end on its outline, so the arrow points
 // into it (left to right if the segment has no length)
 const getArrowEndShapePosition = (
-  arrow: ExcalidrawLinearElement,
+  arrow: StudyBoardLinearElement,
   startOrEnd: "start" | "end",
-  type: ExcalidrawElement["type"] | undefined,
+  type: StudyBoardElement["type"] | undefined,
   width: number,
   height: number,
 ) => {
@@ -419,7 +419,7 @@ const getArrowEndShapePosition = (
 };
 
 const bindLinearElementToElement = (
-  linearElement: NonDeleted<ExcalidrawArrowElement>,
+  linearElement: NonDeleted<StudyBoardArrowElement>,
   start: ValidLinearElement["start"],
   end: ValidLinearElement["end"],
   elementStore: ElementStore,
@@ -427,9 +427,9 @@ const bindLinearElementToElement = (
   zoom: Zoom,
   renderEnvironment?: RenderEnvironment,
 ): {
-  linearElement: ExcalidrawLinearElement;
-  startBoundElement?: ExcalidrawElement;
-  endBoundElement?: ExcalidrawElement;
+  linearElement: StudyBoardLinearElement;
+  startBoundElement?: StudyBoardElement;
+  endBoundElement?: StudyBoardElement;
 } => {
   let startBoundElement;
   let endBoundElement;
@@ -524,7 +524,7 @@ const bindLinearElementToElement = (
 
       bindBindingElement(
         linearElement,
-        startBoundElement as NonDeleted<ExcalidrawBindableElement>,
+        startBoundElement as NonDeleted<StudyBoardBindableElement>,
         "orbit",
         "start",
         scene,
@@ -618,7 +618,7 @@ const bindLinearElementToElement = (
 
       bindBindingElement(
         linearElement,
-        endBoundElement as NonDeleted<ExcalidrawBindableElement>,
+        endBoundElement as NonDeleted<StudyBoardBindableElement>,
         "orbit",
         "end",
         scene,
@@ -635,21 +635,21 @@ const bindLinearElementToElement = (
 };
 
 class ElementStore {
-  excalidrawElements = new Map<string, ExcalidrawElement>();
+  studyboardElements = new Map<string, StudyBoardElement>();
 
-  add = (ele?: ExcalidrawElement) => {
+  add = (ele?: StudyBoardElement) => {
     if (!ele) {
       return;
     }
 
-    this.excalidrawElements.set(ele.id, ele);
+    this.studyboardElements.set(ele.id, ele);
   };
 
   getElements = () => {
     // programmatically created elements are always non-deleted
     return syncInvalidIndices(
-      Array.from(this.excalidrawElements.values()),
-    ) as Ordered<NonDeletedExcalidrawElement>[];
+      Array.from(this.studyboardElements.values()),
+    ) as Ordered<NonDeletedStudyBoardElement>[];
   };
 
   getElementsMap = () => {
@@ -659,7 +659,7 @@ class ElementStore {
   };
 
   getElement = (id: string) => {
-    return this.excalidrawElements.get(id);
+    return this.studyboardElements.get(id);
   };
 }
 
@@ -667,8 +667,8 @@ class ElementStore {
 // arrow's end, centering the label on its endpoint (or arrowhead): keep it as
 // close to there as it can be while clear of them
 const clampLabelPositionOffEnds = (
-  arrow: ExcalidrawArrowElement,
-  label: ExcalidrawTextElement,
+  arrow: StudyBoardArrowElement,
+  label: StudyBoardTextElement,
   labelPosition: number,
   elementsMap: ElementsMap,
 ) => {
@@ -705,8 +705,8 @@ const clampLabelPositionOffEnds = (
   return min < max ? clamp(labelPosition, min, max) : 0.5;
 };
 
-export const convertToExcalidrawElements = (
-  elementsSkeleton: ExcalidrawElementSkeleton[] | null,
+export const convertToStudyBoardElements = (
+  elementsSkeleton: StudyBoardElementSkeleton[] | null,
   opts?: { regenerateIds?: boolean; renderEnvironment?: RenderEnvironment },
 ) => {
   if (!elementsSkeleton) {
@@ -714,7 +714,7 @@ export const convertToExcalidrawElements = (
   }
   const elements = cloneJSON(elementsSkeleton);
   const elementStore = new ElementStore();
-  const elementsWithIds = new Map<string, ExcalidrawElementSkeleton>();
+  const elementsWithIds = new Map<string, StudyBoardElementSkeleton>();
   const oldToNewElementIdMap = new Map<string, string>();
 
   // Create individual elements
@@ -722,7 +722,7 @@ export const convertToExcalidrawElements = (
   const created = getUpdatedTimestamp();
 
   for (const element of elements) {
-    let excalidrawElement: ExcalidrawElement;
+    let studyboardElement: StudyBoardElement;
     const originalId = element.id;
     if (opts?.regenerateIds !== false) {
       Object.assign(element, { id: randomId(), created });
@@ -740,7 +740,7 @@ export const convertToExcalidrawElements = (
           element?.label?.text && element.height === undefined
             ? 0
             : element?.height || DEFAULT_DIMENSION;
-        excalidrawElement = newElement({
+        studyboardElement = newElement({
           ...element,
           width,
           height,
@@ -751,7 +751,7 @@ export const convertToExcalidrawElements = (
       case "line": {
         const width = element.width || DEFAULT_LINEAR_ELEMENT_PROPS.width;
         const height = element.height || DEFAULT_LINEAR_ELEMENT_PROPS.height;
-        excalidrawElement = newLinearElement({
+        studyboardElement = newLinearElement({
           width,
           height,
           points: [pointFrom(0, 0), pointFrom(width, height)],
@@ -763,7 +763,7 @@ export const convertToExcalidrawElements = (
       case "arrow": {
         const width = element.width || DEFAULT_LINEAR_ELEMENT_PROPS.width;
         const height = element.height || DEFAULT_LINEAR_ELEMENT_PROPS.height;
-        excalidrawElement = newArrowElement({
+        studyboardElement = newArrowElement({
           width,
           height,
           endArrowhead: "arrow",
@@ -773,8 +773,8 @@ export const convertToExcalidrawElements = (
         });
 
         Object.assign(
-          excalidrawElement,
-          getSizeFromPoints(excalidrawElement.points),
+          studyboardElement,
+          getSizeFromPoints(studyboardElement.points),
         );
         break;
       }
@@ -791,7 +791,7 @@ export const convertToExcalidrawElements = (
           opts?.renderEnvironment,
         );
 
-        excalidrawElement = newTextElement({
+        studyboardElement = newTextElement({
           width: metrics.width,
           height: metrics.height,
           fontFamily,
@@ -802,7 +802,7 @@ export const convertToExcalidrawElements = (
         break;
       }
       case "image": {
-        excalidrawElement = newImageElement({
+        studyboardElement = newImageElement({
           width: element?.width || DEFAULT_DIMENSION,
           height: element?.height || DEFAULT_DIMENSION,
           ...element,
@@ -811,7 +811,7 @@ export const convertToExcalidrawElements = (
         break;
       }
       case "frame": {
-        excalidrawElement = newFrameElement({
+        studyboardElement = newFrameElement({
           x: 0,
           y: 0,
           ...element,
@@ -819,7 +819,7 @@ export const convertToExcalidrawElements = (
         break;
       }
       case "magicframe": {
-        excalidrawElement = newMagicFrameElement({
+        studyboardElement = newMagicFrameElement({
           x: 0,
           y: 0,
           ...element,
@@ -827,11 +827,11 @@ export const convertToExcalidrawElements = (
         break;
       }
       case "freedraw": {
-        excalidrawElement = newFreeDrawElement({ ...element });
+        studyboardElement = newFreeDrawElement({ ...element });
         break;
       }
       case "iframe": {
-        excalidrawElement = newIframeElement({ ...element });
+        studyboardElement = newIframeElement({ ...element });
         break;
       }
       case "stickynote": {
@@ -839,7 +839,7 @@ export const convertToExcalidrawElements = (
         const height = element.height || DEFAULT_STICKY_NOTE_SIZE;
         // finalized geometry (min size, baseHeight ≤ height) — only a
         // pointer-down draft is exempt from it
-        excalidrawElement = normalizeStickyNoteGeometry(
+        studyboardElement = normalizeStickyNoteGeometry(
           newStickyNoteElement({
             ...element,
             type: "stickynote",
@@ -851,12 +851,12 @@ export const convertToExcalidrawElements = (
         break;
       }
       case "embeddable": {
-        excalidrawElement = newEmbeddableElement({ ...element });
+        studyboardElement = newEmbeddableElement({ ...element });
         break;
       }
 
       default: {
-        excalidrawElement = element;
+        studyboardElement = element;
         assertNever(
           element,
           `Unhandled element type "${(element as any).type}"`,
@@ -864,14 +864,14 @@ export const convertToExcalidrawElements = (
         );
       }
     }
-    const existingElement = elementStore.getElement(excalidrawElement.id);
+    const existingElement = elementStore.getElement(studyboardElement.id);
     if (existingElement) {
-      console.error(`Duplicate id found for ${excalidrawElement.id}`);
+      console.error(`Duplicate id found for ${studyboardElement.id}`);
     } else {
-      elementStore.add(excalidrawElement);
-      elementsWithIds.set(excalidrawElement.id, element);
+      elementStore.add(studyboardElement);
+      elementsWithIds.set(studyboardElement.id, element);
       if (originalId) {
-        oldToNewElementIdMap.set(originalId, excalidrawElement.id);
+        oldToNewElementIdMap.set(originalId, studyboardElement.id);
       }
     }
   }
@@ -881,16 +881,16 @@ export const convertToExcalidrawElements = (
   // elements (a snapshot of the store: resynced below once the store is complete)
   const scene = new Scene(elementsMap);
   // where on the arrows as given their labels' `labelPosition` puts them
-  const labelPoints = new Map<ExcalidrawTextElement["id"], GlobalPoint>();
+  const labelPoints = new Map<StudyBoardTextElement["id"], GlobalPoint>();
   // arrow labels yet to be measured, along their arrows
   const unmeasuredArrowLabels = new Map<
-    ExcalidrawTextElement["id"],
-    [ExcalidrawArrowElement, ExcalidrawTextElement]
+    StudyBoardTextElement["id"],
+    [StudyBoardArrowElement, StudyBoardTextElement]
   >();
 
   // Add labels and arrow bindings
   for (const [id, element] of elementsWithIds) {
-    const excalidrawElement = elementStore.getElement(id)!;
+    const studyboardElement = elementStore.getElement(id)!;
 
     switch (element.type) {
       case "rectangle":
@@ -902,7 +902,7 @@ export const convertToExcalidrawElements = (
           // for a sticky note this runs the sticky fit (via
           // `redrawTextBoundingBox`): the label's font size becomes its ceiling
           let [container, text] = bindTextToContainer(
-            excalidrawElement,
+            studyboardElement,
             element?.label,
             scene,
             opts?.renderEnvironment,
@@ -944,7 +944,7 @@ export const convertToExcalidrawElements = (
             }
             const { linearElement, startBoundElement, endBoundElement } =
               bindLinearElementToElement(
-                container as NonDeleted<ExcalidrawArrowElement>,
+                container as NonDeleted<StudyBoardArrowElement>,
                 originalStart,
                 originalEnd,
                 elementStore,
@@ -971,7 +971,7 @@ export const convertToExcalidrawElements = (
               }
               const { linearElement, startBoundElement, endBoundElement } =
                 bindLinearElementToElement(
-                  excalidrawElement as NonDeleted<ExcalidrawArrowElement>,
+                  studyboardElement as NonDeleted<StudyBoardArrowElement>,
                   start,
                   end,
                   elementStore,
@@ -992,7 +992,7 @@ export const convertToExcalidrawElements = (
     }
   }
 
-  // Excalidraw places the ends of bound arrows itself whenever it updates
+  // StudyBoard places the ends of bound arrows itself whenever it updates
   // their bindings (e.g. on undo/redo, or moving what they're bound to), so
   // place them now, or they'd move then (before sizing frames around them).
   // The store has gained the labels and the elements bound arrows were
@@ -1001,7 +1001,7 @@ export const convertToExcalidrawElements = (
   const placedElementsMap = scene.getNonDeletedElementsMap();
   // arrows unbound below, by what they were bound to: they still connect it
   // (e.g. they're framed with it)
-  const unboundArrowIds = new Map<ExcalidrawElement["id"], string[]>();
+  const unboundArrowIds = new Map<StudyBoardElement["id"], string[]>();
   for (const arrow of scene.getNonDeletedElements()) {
     if (!isArrowElement(arrow)) {
       continue;
@@ -1171,7 +1171,7 @@ export const convertToExcalidrawElements = (
     redrawTextBoundingBox(label, arrow, scene, opts?.renderEnvironment);
   }
 
-  // Once all the excalidraw elements are created, we can add frames since we
+  // Once all the studyboard elements are created, we can add frames since we
   // need to calculate coordinates and dimensions of frame which is possible after all
   // frame children are processed.
   for (const [id, element] of elementsWithIds) {
@@ -1181,9 +1181,9 @@ export const convertToExcalidrawElements = (
     const frame = elementStore.getElement(id);
 
     if (!frame) {
-      throw new Error(`Excalidraw element with id ${id} doesn't exist`);
+      throw new Error(`StudyBoard element with id ${id} doesn't exist`);
     }
-    const childrenElements: ExcalidrawElement[] = [];
+    const childrenElements: StudyBoardElement[] = [];
 
     element.children.forEach((id) => {
       const newElementId = oldToNewElementIdMap.get(id);

@@ -3,11 +3,11 @@ import {
   distanceToLineSegment,
   pointRotateRads,
   polygonIncludesPointNonZero,
-} from "@excalidraw/math";
+} from "@studyboard/math";
 
-import { ellipse, ellipseDistanceFromPoint } from "@excalidraw/math/ellipse";
+import { ellipse, ellipseDistanceFromPoint } from "@studyboard/math/ellipse";
 
-import type { GlobalPoint, Radians } from "@excalidraw/math";
+import type { GlobalPoint, Radians } from "@studyboard/math";
 
 import {
   deconstructDiamondElement,
@@ -22,16 +22,16 @@ import { isEllipseArcElement } from "./typeChecks";
 
 import type {
   ElementsMap,
-  ExcalidrawDiamondElement,
-  ExcalidrawElement,
-  ExcalidrawEllipseElement,
-  ExcalidrawFreeDrawElement,
-  ExcalidrawLinearElement,
-  ExcalidrawRectanguloidElement,
+  StudyBoardDiamondElement,
+  StudyBoardElement,
+  StudyBoardEllipseElement,
+  StudyBoardFreeDrawElement,
+  StudyBoardLinearElement,
+  StudyBoardRectanguloidElement,
 } from "./types";
 
 export const distanceToElement = (
-  element: ExcalidrawElement,
+  element: StudyBoardElement,
   elementsMap: ElementsMap,
   p: GlobalPoint,
 ): number => {
@@ -79,7 +79,7 @@ export const distanceToElement = (
  * @returns The eucledian distance to the outline of the rectanguloid element
  */
 const distanceToRectanguloidElement = (
-  element: ExcalidrawRectanguloidElement,
+  element: StudyBoardRectanguloidElement,
   elementsMap: ElementsMap,
   p: GlobalPoint,
 ) => {
@@ -106,7 +106,7 @@ const distanceToRectanguloidElement = (
  * @returns The eucledian distance to the outline of the diamond
  */
 const distanceToDiamondElement = (
-  element: ExcalidrawDiamondElement,
+  element: StudyBoardDiamondElement,
   elementsMap: ElementsMap,
   p: GlobalPoint,
 ): number =>
@@ -122,7 +122,7 @@ const distanceToDiamondElement = (
  * (as the `deconstruct*Element()` functions return it, not rotated yet).
  */
 const distanceToOutline = (
-  element: ExcalidrawElement,
+  element: StudyBoardElement,
   elementsMap: ElementsMap,
   [lines, curves]: ReturnType<typeof deconstructDiamondElement>,
   p: GlobalPoint,
@@ -148,7 +148,7 @@ const distanceToOutline = (
  * @returns The eucledian distance to the outline of the ellipse
  */
 const distanceToEllipseElement = (
-  element: ExcalidrawEllipseElement,
+  element: StudyBoardEllipseElement,
   elementsMap: ElementsMap,
   p: GlobalPoint,
 ): number => {
@@ -161,7 +161,7 @@ const distanceToEllipseElement = (
 };
 
 const distanceToLinearOrFreeDraElement = (
-  element: ExcalidrawLinearElement | ExcalidrawFreeDrawElement,
+  element: StudyBoardLinearElement | StudyBoardFreeDrawElement,
   elementsMap: ElementsMap,
   p: GlobalPoint,
 ) => {
@@ -184,7 +184,7 @@ const distanceToLinearOrFreeDraElement = (
  * distance to the stroke outline
  */
 const distanceToFreeDrawElement = (
-  element: ExcalidrawFreeDrawElement,
+  element: StudyBoardFreeDrawElement,
   elementsMap: ElementsMap,
   p: GlobalPoint,
 ) => {

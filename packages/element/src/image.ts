@@ -1,16 +1,16 @@
 // -----------------------------------------------------------------------------
-// ExcalidrawImageElement & related helpers
+// StudyBoardImageElement & related helpers
 // -----------------------------------------------------------------------------
 
-import { MIME_TYPES, SVG_NS } from "@excalidraw/common";
+import { MIME_TYPES, SVG_NS } from "@studyboard/common";
 
 import { getRenderEnvironment } from "./renderEnvironment";
 import { isInitializedImageElement } from "./typeChecks";
 
 import type {
-  ExcalidrawElement,
+  StudyBoardElement,
   FileId,
-  InitializedExcalidrawImageElement,
+  InitializedStudyBoardImageElement,
 } from "./types";
 import type { DataURL, BinaryFiles, ImageCache } from "./types";
 
@@ -96,11 +96,11 @@ export const updateImageCache = async ({
 };
 
 export const getInitializedImageElements = (
-  elements: readonly ExcalidrawElement[],
+  elements: readonly StudyBoardElement[],
 ) =>
   elements.filter((element) =>
     isInitializedImageElement(element),
-  ) as InitializedExcalidrawImageElement[];
+  ) as InitializedStudyBoardImageElement[];
 
 export const isHTMLSVGElement = (node: Node | null): node is SVGElement => {
   // lower-casing due to XML/HTML convention differences

@@ -1,5 +1,5 @@
 import { getStroke, getStrokePoints } from "perfect-freehand";
-import { LaserPointer } from "@excalidraw/laser-pointer";
+import { LaserPointer } from "@studyboard/laser-pointer";
 
 import {
   pointFrom,
@@ -9,7 +9,7 @@ import {
   polygonFromPoints,
   pointsOnBezierCurves,
   simplify,
-} from "@excalidraw/math";
+} from "@studyboard/math";
 import {
   ROUGHNESS,
   THEME,
@@ -20,17 +20,17 @@ import {
   applyDarkModeFilter,
   DEFAULT_STROKE_STREAMLINE,
   isDeepEqual,
-} from "@excalidraw/common";
+} from "@studyboard/common";
 
-import { RoughGenerator } from "@excalidraw/sloppy";
+import { RoughGenerator } from "@studyboard/sloppy";
 
-import type { GlobalPoint, Polygon } from "@excalidraw/math";
+import type { GlobalPoint, Polygon } from "@studyboard/math";
 
-import type { Mutable } from "@excalidraw/common/utility-types";
+import type { Mutable } from "@studyboard/common/utility-types";
 
-import type { Drawable, Options } from "@excalidraw/sloppy";
+import type { Drawable, Options } from "@studyboard/sloppy";
 
-import type { RoughPoint } from "@excalidraw/sloppy";
+import type { RoughPoint } from "@studyboard/sloppy";
 
 import {
   type GeometricShape,
@@ -70,12 +70,12 @@ import {
 import { shouldTestInside } from "./collision";
 
 import type {
-  ExcalidrawElement,
-  ExcalidrawSelectionElement,
-  ExcalidrawLinearElement,
-  ExcalidrawFreeDrawElement,
+  StudyBoardElement,
+  StudyBoardSelectionElement,
+  StudyBoardLinearElement,
+  StudyBoardFreeDrawElement,
   ElementsMap,
-  ExcalidrawLineElement,
+  StudyBoardLineElement,
   Arrowhead,
 } from "./types";
 
@@ -117,7 +117,7 @@ const SAME_DATA = { ignoreUndefined: true } as const;
  * what's cached for them: shapes and bitmaps are relative to the element's
  * own position.
  */
-export const isDrawnTheSame = (a: ExcalidrawElement, b: ExcalidrawElement) => {
+export const isDrawnTheSame = (a: StudyBoardElement, b: StudyBoardElement) => {
   const propsA = a as Record<string, unknown>;
   const propsB = b as Record<string, unknown>;
   for (const key of Object.keys(propsB)) {
@@ -145,7 +145,7 @@ export const isDrawnTheSame = (a: ExcalidrawElement, b: ExcalidrawElement) => {
 export class ShapeCache {
   private static rg = new RoughGenerator();
   private static cache = new WeakMap<
-    ExcalidrawElement,
+    StudyBoardElement,
     { shape: ElementShape; theme: ElementsState["theme"] }
   >();
 
@@ -153,7 +153,7 @@ export class ShapeCache {
    * Retrieves shape from cache if available. Use this only if shape
    * is optional and you have a fallback in case it's not cached.
    */
-  public static get = <T extends ExcalidrawElement>(
+  public static get = <T extends StudyBoardElement>(
     element: T,
     theme: ElementsState["theme"] | null,
   ) => {
@@ -166,7 +166,7 @@ export class ShapeCache {
     return undefined;
   };
 
-  public static delete = (element: ExcalidrawElement) => {
+  public static delete = (element: StudyBoardElement) => {
     ShapeCache.cache.delete(element);
     elementWithCanvasCache.delete(element);
   };
@@ -178,7 +178,7 @@ export class ShapeCache {
    * a collaborator drags) then keeps its shape and its bitmap, instead of
    * generating both again every time it moves.
    */
-  public static inherit = (from: ExcalidrawElement, to: ExcalidrawElement) => {
+  public static inherit = (from: StudyBoardElement, to: StudyBoardElement) => {
     const shape = ShapeCache.cache.get(from);
     const withCanvas = elementWithCanvasCache.get(from);
     if (from === to || (!shape && !withCanvas) || !isDrawnTheSame(from, to)) {
@@ -207,7 +207,7 @@ export class ShapeCache {
    * returns cached shape.
    */
   public static generateElementShape = <
-    T extends Exclude<ExcalidrawElement, ExcalidrawSelectionElement>,
+    T extends Exclude<StudyBoardElement, StudyBoardSelectionElement>,
   >(
     element: T,
     renderConfig: Pick<
@@ -265,7 +265,7 @@ const getDashArrayDashed = (strokeWidth: number) => [8, 8 + strokeWidth];
 
 const getDashArrayDotted = (strokeWidth: number) => [1.5, 6 + strokeWidth];
 
-function adjustRoughness(element: ExcalidrawElement): number {
+function adjustRoughness(element: StudyBoardElement): number {
   const roughness = element.roughness;
 
   const maxSize = Math.max(element.width, element.height);
@@ -289,7 +289,7 @@ function adjustRoughness(element: ExcalidrawElement): number {
 }
 
 export const generateRoughOptions = (
-  element: ExcalidrawElement,
+  element: StudyBoardElement,
   continuousPath = false,
   isDarkMode: boolean = false,
 ): Options => {
@@ -356,7 +356,7 @@ export const generateRoughOptions = (
 };
 
 const modifyIframeLikeForRoughOptions = (
-  element: ExcalidrawElement,
+  element: StudyBoardElement,
   isExporting: boolean,
   embedsValidationStatus: EmbedsValidationStatus | null,
 ) => {
@@ -420,7 +420,7 @@ const generateArrowheadLinesToTip = (
 };
 
 const getArrowheadLineOptions = (
-  element: ExcalidrawLinearElement,
+  element: StudyBoardLinearElement,
   options: Options,
 ) => {
   const lineOptions = { ...options };
@@ -491,7 +491,7 @@ const fillArrowheadOutline = (outline: Drawable, fill: string): Drawable => {
 };
 
 const getArrowheadShapes = (
-  element: ExcalidrawLinearElement,
+  element: StudyBoardLinearElement,
   shape: Drawable[],
   position: "start" | "end",
   arrowhead: Arrowhead,
@@ -726,11 +726,11 @@ const getArrowheadShapes = (
 };
 
 /** The simplified centerline the freedraw fill is drawn along. */
-const getFreedrawFillCurvePoints = (element: ExcalidrawFreeDrawElement) =>
+const getFreedrawFillCurvePoints = (element: StudyBoardFreeDrawElement) =>
   simplify(element.points as Mutable<LocalPoint[]>, 0.75) as [number, number][];
 
 const freedrawFillPolygonCache = new WeakMap<
-  ExcalidrawFreeDrawElement,
+  StudyBoardFreeDrawElement,
   { version: number; polygon: Polygon<LocalPoint> }
 >();
 
@@ -738,7 +738,7 @@ const freedrawFillPolygonCache = new WeakMap<
  * Returns the flattened fill contour of a freedraw loop in local, unrotated
  * coordinates, following the rendered fill rather than the stroke outline.
  */
-export const getFreedrawFillPolygon = (element: ExcalidrawFreeDrawElement) => {
+export const getFreedrawFillPolygon = (element: StudyBoardFreeDrawElement) => {
   const cached = freedrawFillPolygonCache.get(element);
   if (cached?.version === element.version) {
     return cached.polygon;
@@ -768,7 +768,7 @@ export const getFreedrawFillPolygon = (element: ExcalidrawFreeDrawElement) => {
 };
 
 export const generateLinearCollisionShape = (
-  element: ExcalidrawLinearElement | ExcalidrawFreeDrawElement,
+  element: StudyBoardLinearElement | StudyBoardFreeDrawElement,
   elementsMap: ElementsMap,
 ): {
   op: string;
@@ -919,7 +919,7 @@ export const generateLinearCollisionShape = (
  * @private
  */
 const _generateElementShape = (
-  element: Exclude<ExcalidrawElement, ExcalidrawSelectionElement>,
+  element: Exclude<StudyBoardElement, StudyBoardSelectionElement>,
   generator: RoughGenerator,
   {
     isExporting,
@@ -1265,11 +1265,11 @@ export const generateElbowArrowShape = (
 };
 
 /**
- * get the pure geometric shape of an excalidraw elementw
+ * get the pure geometric shape of an studyboard elementw
  * which is then used for hit detection
  */
 export const getElementShape = <Point extends GlobalPoint | LocalPoint>(
-  element: ExcalidrawElement,
+  element: StudyBoardElement,
   elementsMap: ElementsMap,
 ): GeometricShape<Point> => {
   switch (element.type) {
@@ -1320,11 +1320,11 @@ export const getElementShape = <Point extends GlobalPoint | LocalPoint>(
 };
 
 export const toggleLinePolygonState = (
-  element: ExcalidrawLineElement,
+  element: StudyBoardLineElement,
   nextPolygonState: boolean,
 ): {
-  polygon: ExcalidrawLineElement["polygon"];
-  points: ExcalidrawLineElement["points"];
+  polygon: StudyBoardLineElement["polygon"];
+  points: StudyBoardLineElement["points"];
 } | null => {
   const updatedPoints = [...element.points];
 
@@ -1354,7 +1354,7 @@ export const toggleLinePolygonState = (
     }
   }
 
-  // TODO: satisfies ElementUpdate<ExcalidrawLineElement>
+  // TODO: satisfies ElementUpdate<StudyBoardLineElement>
   const ret = {
     polygon: nextPolygonState,
     points: updatedPoints,
@@ -1368,7 +1368,7 @@ export const toggleLinePolygonState = (
 // -----------------------------------------------------------------------------
 
 // NOTE not cached (-> for SVG export)
-const getFreeDrawSvgPath = (element: ExcalidrawFreeDrawElement) => {
+const getFreeDrawSvgPath = (element: StudyBoardFreeDrawElement) => {
   return getSvgPathFromStroke(
     getFreedrawOutlinePoints(element),
   ) as SVGPathString;
@@ -1398,15 +1398,15 @@ const CONSTANT_WIDTH_FREEDRAW = {
   COLLISION_SIMPLIFY_TOLERANCE: 0.2,
 } as const;
 
-const getFreedrawStreamline = (element: ExcalidrawFreeDrawElement) =>
+const getFreedrawStreamline = (element: StudyBoardFreeDrawElement) =>
   element.strokeOptions?.streamline ?? DEFAULT_STROKE_STREAMLINE;
 
 /**
  * Pressure-sensitive (variable width) freedraw outline, rendered with
- * perfect-freehand. This is the original Excalidraw freedraw look.
+ * perfect-freehand. This is the original StudyBoard freedraw look.
  */
 const getVariableWidthFreedrawOutline = (
-  element: ExcalidrawFreeDrawElement,
+  element: StudyBoardFreeDrawElement,
 ): [number, number][] => {
   // If input points are empty (should they ever be?) return a dot
   const inputPoints = element.simulatePressure
@@ -1428,7 +1428,7 @@ const getVariableWidthFreedrawOutline = (
   }) as [number, number][];
 };
 
-const createLaserPointer = (element: ExcalidrawFreeDrawElement) =>
+const createLaserPointer = (element: StudyBoardFreeDrawElement) =>
   new LaserPointer({
     size: element.strokeWidth * CONSTANT_WIDTH_FREEDRAW.SIZE_FACTOR,
     streamline: getFreedrawStreamline(element),
@@ -1441,7 +1441,7 @@ const createLaserPointer = (element: ExcalidrawFreeDrawElement) =>
  * geometry. Pressure is pinned to 1 so the stroke keeps a constant width.
  */
 const getConstantWidthFreedrawOutline = (
-  element: ExcalidrawFreeDrawElement,
+  element: StudyBoardFreeDrawElement,
 ): [number, number][] => {
   const laserPointer = createLaserPointer(element);
   element.points.map(([x, y]) => laserPointer.addPoint([x, y, 1]));
@@ -1452,7 +1452,7 @@ const getConstantWidthFreedrawOutline = (
 };
 
 export const getFreedrawOutlinePoints = (
-  element: ExcalidrawFreeDrawElement,
+  element: StudyBoardFreeDrawElement,
 ): [number, number][] => {
   // Unknown/absent variability falls back to the original variable rendering.
   return element.strokeOptions?.variability === "constant"
@@ -1469,7 +1469,7 @@ export const getFreedrawOutlinePoints = (
  * sqrt(size² + 3²)), and a single point gets a synthetic neighbor 1px away.
  */
 export const getFreedrawMaxStrokeRadius = (
-  element: ExcalidrawFreeDrawElement,
+  element: StudyBoardFreeDrawElement,
 ) =>
   element.strokeOptions?.variability === "constant"
     ? element.strokeWidth * CONSTANT_WIDTH_FREEDRAW.SIZE_FACTOR
@@ -1487,7 +1487,7 @@ export const getFreedrawMaxStrokeRadius = (
  * `streamline` is a close approximation the stroke width hides.
  */
 export const getFreedrawStrokeCenterPoints = (
-  element: ExcalidrawFreeDrawElement,
+  element: StudyBoardFreeDrawElement,
 ): [number, number][] =>
   getStrokePoints(element.points as unknown as number[][], {
     size: element.strokeWidth * VARIABLE_WIDTH_FREEDRAW.SIZE_FACTOR,

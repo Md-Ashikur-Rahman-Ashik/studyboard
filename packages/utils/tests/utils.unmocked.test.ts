@@ -1,8 +1,8 @@
-import { decodePngMetadata } from "@excalidraw/excalidraw/data/image";
-import { decodeSvgBase64Payload } from "@excalidraw/excalidraw/data/encode";
-import { API } from "@excalidraw/excalidraw/tests/helpers/api";
+import { decodePngMetadata } from "@studyboard/studyboard/data/image";
+import { decodeSvgBase64Payload } from "@studyboard/studyboard/data/encode";
+import { API } from "@studyboard/studyboard/tests/helpers/api";
 
-import type { ImportedDataState } from "@excalidraw/excalidraw/data/types";
+import type { ImportedDataState } from "@studyboard/studyboard/data/types";
 
 import * as utils from "../src";
 

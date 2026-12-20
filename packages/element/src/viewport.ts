@@ -1,17 +1,17 @@
 // Viewport visibility checks for elements (separate from sizeHelpers so that
 // module doesn't depend on element bounds).
 
-import { viewportCoordsToSceneCoords } from "@excalidraw/common";
+import { viewportCoordsToSceneCoords } from "@studyboard/common";
 
-import type { Zoom } from "@excalidraw/common";
+import type { Zoom } from "@studyboard/common";
 
 import { getCommonBounds, getElementBounds } from "./bounds";
 
-import type { ElementsMap, ExcalidrawElement } from "./types";
+import type { ElementsMap, StudyBoardElement } from "./types";
 import type { Offsets } from "./types";
 
 export const isElementInViewport = (
-  element: ExcalidrawElement,
+  element: StudyBoardElement,
   width: number,
   height: number,
   viewTransformations: {
@@ -48,7 +48,7 @@ export const isElementInViewport = (
 };
 
 export const isElementCompletelyInViewport = (
-  elements: ExcalidrawElement[],
+  elements: StudyBoardElement[],
   width: number,
   height: number,
   viewTransformations: {

@@ -1,12 +1,12 @@
-import { MIME_TYPES } from "@excalidraw/common";
-import * as clipboardModule from "@excalidraw/excalidraw/clipboard";
-import * as imageModule from "@excalidraw/excalidraw/data/image";
-import * as jsonModule from "@excalidraw/excalidraw/data/json";
-import * as staticSceneModule from "@excalidraw/excalidraw/renderer/staticScene";
-import * as staticSvgSceneModule from "@excalidraw/excalidraw/renderer/staticSvgScene";
-import { diagramFactory } from "@excalidraw/excalidraw/tests/fixtures/diagramFixture";
-import { API } from "@excalidraw/excalidraw/tests/helpers/api";
-import { pointFrom } from "@excalidraw/math";
+import { MIME_TYPES } from "@studyboard/common";
+import * as clipboardModule from "@studyboard/studyboard/clipboard";
+import * as imageModule from "@studyboard/studyboard/data/image";
+import * as jsonModule from "@studyboard/studyboard/data/json";
+import * as staticSceneModule from "@studyboard/studyboard/renderer/staticScene";
+import * as staticSvgSceneModule from "@studyboard/studyboard/renderer/staticSvgScene";
+import { diagramFactory } from "@studyboard/studyboard/tests/fixtures/diagramFixture";
+import { API } from "@studyboard/studyboard/tests/helpers/api";
+import { pointFrom } from "@studyboard/math";
 import { vi } from "vitest";
 
 import * as utils from "../src";

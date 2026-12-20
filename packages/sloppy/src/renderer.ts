@@ -1,7 +1,7 @@
 // Ported from roughjs@4.6.4 (src/renderer.ts): https://github.com/pshihn/rough/blob/7944f1c/src/renderer.ts
 // MIT License, Copyright (c) 2019 Preet Shihn. See LICENSE.
 
-import { Random } from "@excalidraw/math";
+import { Random } from "@studyboard/math";
 
 import { getFiller } from "./fillers/filler";
 

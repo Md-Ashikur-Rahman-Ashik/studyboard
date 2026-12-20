@@ -1,4 +1,4 @@
-import { isDevEnv, isTestEnv } from "@excalidraw/common";
+import { isDevEnv, isTestEnv } from "@studyboard/common";
 
 import { charWidth, getLineWidth } from "./textMeasurements";
 
@@ -6,7 +6,7 @@ import type { RenderEnvironment } from "./renderEnvironment";
 import type { FontString } from "./types";
 
 /**
- * This module approximates browser-like soft wrapping for Excalidraw text.
+ * This module approximates browser-like soft wrapping for StudyBoard text.
  *
  * The flow is:
  * 1. `parseTokens()` splits a hard line into breakable tokens using a unicode-aware regex.

@@ -4,13 +4,13 @@
  * Posts a performance run — a commit's build and the commit before's, measured
  * side by side (`perf.mjs --compare --base <commit> --out perf.json`) — or a
  * build's bundle stats (`pnpm stats:bundle` →
- * `excalidraw-app/build/bundle-stats.json`) to the Excalidraw+ api, which
- * stores it for the admin's Performance and Bundle size pages. Needs
+ * `studyboard-app/build/bundle-stats.json`) to the stats api, which
+ * stores it for the Performance and Bundle size pages. Needs
  * `OSS_STATS_TOKEN`; the commit is `--commit`, `GITHUB_SHA` or HEAD, read from
  * this repo, and the admin orders the runs by its time (the merge's).
  *
  *   node scripts/stats/post.mjs perf perf.json
- *   node scripts/stats/post.mjs bundle excalidraw-app/build/bundle-stats.json
+ *   node scripts/stats/post.mjs bundle studyboard-app/build/bundle-stats.json
  */
 
 import { execFileSync } from "node:child_process";
@@ -26,8 +26,7 @@ const {
     commit: { type: "string" },
     api: {
       type: "string",
-      default:
-        process.env.OSS_STATS_API_URL || "https://backend.excalidraw.com",
+      default: process.env.OSS_STATS_API_URL,
     },
   },
 });
@@ -39,6 +38,11 @@ if (!["perf", "bundle"].includes(kind) || !file) {
   console.error(
     "Usage: post.mjs <perf|bundle> <file.json> [--commit <sha>] [--api <url>]",
   );
+  process.exit(1);
+}
+
+if (!args.api) {
+  console.error("Set OSS_STATS_API_URL or pass --api <url>");
   process.exit(1);
 }
 

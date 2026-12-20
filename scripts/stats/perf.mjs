@@ -1,16 +1,16 @@
 #!/usr/bin/env node
 
 /**
- * Measures excalidraw.com in a real browser (Playwright, Chromium) for the
- * Excalidraw+ admin's Performance page — page loads, and panning and zooming
+ * Measures the app in a real browser (Playwright, Chromium) for the
+ * Performance page — page loads, and panning and zooming
  * a large scene: every scenario `--iterations` times, each in a fresh browser
  * context (cold HTTP cache) on a throttled fast-desktop connection — the
- * conditions of Excalidraw+'s own runs, so the apps' numbers compare.
+ * conditions of the production runs, so the apps' numbers compare.
  *
  * `--compare` (`pnpm stats:compare`) measures two builds on this machine,
  * alternating them, and prints a table of their differences: this checkout's
  * production build — built and served locally — or `--url`, against `--base`,
- * a url (staging by default) or a commit, checked out and built the same way.
+ * a url (local dev server by default) or a commit, checked out and built the same way.
  * The machine's speed shows in every timing, so only builds measured side by
  * side compare. Master CI compares every commit with the one before it, and
  * `post.mjs` stores both builds' loads.
@@ -19,7 +19,7 @@
  *   node scripts/stats/perf.mjs --scenario oss-pan-zoom --iterations 1
  *   pnpm stats:compare [--iterations 10] [--out diff.csv]
  *   pnpm stats:compare --base master --out perf.json
- *   pnpm stats:compare --url http://localhost:3000 --base https://excalidraw.com
+ *   pnpm stats:compare --url http://localhost:3001 --base http://localhost:3000
  */
 
 import { execFileSync, spawn } from "node:child_process";
@@ -33,7 +33,7 @@ import { setTimeout as sleep } from "node:timers/promises";
 
 import { chromium } from "playwright";
 
-const STAGING_URL = "https://staging.excalidraw.com";
+const DEFAULT_URL = "http://localhost:3001";
 
 const { values: args } = parseArgs({
   options: {
@@ -46,7 +46,7 @@ const { values: args } = parseArgs({
     // compare --url (this checkout's build by default) with --base, measured alternately
     compare: { type: "boolean", default: false },
     // a url, or a commit to build
-    base: { type: "string", default: STAGING_URL },
+    base: { type: "string", default: DEFAULT_URL },
     // only these scenarios (comma-separated ids)
     scenario: { type: "string" },
   },
@@ -54,7 +54,7 @@ const { values: args } = parseArgs({
 
 const withoutSlash = (url) => url.replace(/\/$/, "");
 
-const APP_URL = withoutSlash(args.url ?? STAGING_URL);
+const APP_URL = withoutSlash(args.url ?? DEFAULT_URL);
 /**
  * Loads per scenario (per build with --compare). Consecutive loads differ a
  * little (one browser runs them all), so --compare alternates which build
@@ -69,7 +69,7 @@ const REPO_ROOT = path.resolve(
   "../..",
 );
 
-/** Same as Excalidraw+'s runs (`PERF_ENVIRONMENT` there), close to Lighthouse's desktop preset. */
+/** Close to Lighthouse's desktop preset. */
 const PERF_ENVIRONMENT = {
   viewport: { width: 1440, height: 900 },
   network: { latencyMs: 40, downloadKbps: 10_240, uploadKbps: 10_240 },
@@ -90,11 +90,11 @@ const BLOCKED_URLS = [
   "https://sentry.io/**",
 ];
 
-/** The app marks when its entry module runs (`excalidraw-app/index.tsx`), ending the "HTML + JS" phase. */
-const APP_START_MARK = "excalidraw:app-start";
+/** The app marks when its entry module runs (`studyboard-app/index.tsx`), ending the "HTML + JS" phase. */
+const APP_START_MARK = "studyboard:app-start";
 
-/** The app's local storage keys (`STORAGE_KEYS` in `excalidraw-app/app_constants.ts`). */
-const STORAGE_KEYS = { elements: "excalidraw", appState: "excalidraw-state" };
+/** The app's local storage keys (`STORAGE_KEYS` in `studyboard-app/app_constants.ts`). */
+const STORAGE_KEYS = { elements: "studyboard", appState: "studyboard-state" };
 
 const LARGE_SCENE_GRID = {
   columns: 50,
@@ -380,7 +380,7 @@ const PAN_ZOOM_STEPS = [
  */
 function panAndZoom(steps) {
   const canvas = document.querySelector(
-    "canvas.excalidraw__canvas.interactive",
+    "canvas.studyboard__canvas.interactive",
   );
   const { left, top, width, height } = canvas.getBoundingClientRect();
   const position = { clientX: left + width / 2, clientY: top + height / 2 };
@@ -448,7 +448,7 @@ const LARGE_SCENE = createLargeScene();
 
 /**
  * The scenarios, by their ids in the admin's catalogue (`PERF_SCENARIOS` in
- * Excalidraw+); `readyAt` returns `performance.now()` once the page is ready.
+ * production metrics); `readyAt` returns `performance.now()` once the page is ready.
  * One with `interact` measures that once the page is ready and settled,
  * instead of the load.
  */
@@ -519,7 +519,7 @@ async function measureOnce(browser, scenario, appUrl) {
     const { appStart, buildSha } = await page.evaluate(
       (mark) => ({
         appStart: performance.getEntriesByName(mark, "mark")[0]?.startTime,
-        buildSha: window.__EXCALIDRAW_SHA__ ?? null,
+        buildSha: window.__STUDYBOARD_SHA__ ?? null,
       }),
       APP_START_MARK,
     );
@@ -605,8 +605,8 @@ function getThisCheckout() {
  */
 function checkOut(revision) {
   const sha = git("rev-parse", "--verify", `${revision}^{commit}`);
-  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "excalidraw-perf-"));
-  const dir = path.join(tmpDir, "excalidraw");
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "studyboard-perf-"));
+  const dir = path.join(tmpDir, "studyboard");
   const label = sha.startsWith(revision)
     ? sha.slice(0, 7)
     : `${revision} (${sha.slice(0, 7)})`;
@@ -645,7 +645,7 @@ function checkOut(revision) {
  * the server.
  */
 async function serveLocalBuild({ dir, sha, label }) {
-  const appDir = path.join(dir, "excalidraw-app");
+  const appDir = path.join(dir, "studyboard-app");
   const vite = path.join(dir, "node_modules/vite/bin/vite.js");
 
   console.info(`⏱️ Building ${label}…`);
@@ -693,7 +693,7 @@ for (const signal of ["SIGINT", "SIGTERM"]) {
   process.once(signal, () => process.exit(1));
 }
 
-/** The metrics the runner records, in the admin's order (`PERF_METRICS` in Excalidraw+), and their units. */
+/** The metrics the runner records, in the admin's order, and their units. */
 const METRIC_UNITS = {
   ready: "ms",
   ttfb: "ms",

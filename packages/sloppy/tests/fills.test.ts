@@ -3,7 +3,7 @@ import { RoughGenerator } from "../src";
 import type { RoughPoint } from "../src";
 
 describe("pattern fills", () => {
-  // Excalidraw passes an element's own points to `polygon()`
+  // StudyBoard passes an element's own points to `polygon()`
   it("leave the caller's points untouched", () => {
     const points: RoughPoint[] = [
       [0, 0],

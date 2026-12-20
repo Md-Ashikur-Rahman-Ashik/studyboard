@@ -10,7 +10,7 @@ import {
   getFontString,
   isProdEnv,
   invariant,
-} from "@excalidraw/common";
+} from "@studyboard/common";
 
 import {
   distanceToLineSegment,
@@ -21,9 +21,9 @@ import {
   polygonIncludesPoint,
   type GlobalPoint,
   type Radians,
-} from "@excalidraw/math";
+} from "@studyboard/math";
 
-import type { ExtractSetType } from "@excalidraw/common/utility-types";
+import type { ExtractSetType } from "@studyboard/common/utility-types";
 
 import {
   resetOriginalContainerCache,
@@ -57,12 +57,12 @@ import type { Scene } from "./Scene";
 import type { MaybeTransformHandleType } from "./transformHandles";
 import type {
   ElementsMap,
-  ExcalidrawElement,
-  ExcalidrawElementType,
-  ExcalidrawEllipseArcElement,
-  ExcalidrawTextContainer,
-  ExcalidrawTextElement,
-  ExcalidrawTextElementWithContainer,
+  StudyBoardElement,
+  StudyBoardElementType,
+  StudyBoardEllipseArcElement,
+  StudyBoardTextContainer,
+  StudyBoardTextElement,
+  StudyBoardTextElementWithContainer,
 } from "./types";
 
 /** the space between a wedge's ellipse and its label */
@@ -74,8 +74,8 @@ const ELLIPSE_ARC_LABEL_GAP = 8;
 const ELLIPSE_ARC_LABEL_SIDE_ANGLE = Math.PI / 16;
 
 export const redrawTextBoundingBox = (
-  textElement: ExcalidrawTextElement,
-  container: ExcalidrawElement | null,
+  textElement: StudyBoardTextElement,
+  container: StudyBoardElement | null,
   scene: Scene,
   renderEnvironment?: RenderEnvironment,
 ) => {
@@ -140,7 +140,7 @@ export const redrawTextBoundingBox = (
   if (container) {
     const maxContainerHeight = getBoundTextMaxHeight(
       container,
-      textElement as ExcalidrawTextElementWithContainer,
+      textElement as StudyBoardTextElementWithContainer,
     );
     const maxContainerWidth = getBoundTextMaxWidth(container, textElement);
 
@@ -167,7 +167,7 @@ export const redrawTextBoundingBox = (
     const updatedTextElement = {
       ...textElement,
       ...boundTextUpdates,
-    } as ExcalidrawTextElementWithContainer;
+    } as StudyBoardTextElementWithContainer;
 
     const { x, y } = computeBoundTextPosition(
       container,
@@ -183,7 +183,7 @@ export const redrawTextBoundingBox = (
 };
 
 export const handleBindTextResize = (
-  container: ExcalidrawElement,
+  container: StudyBoardElement,
   scene: Scene,
   transformHandleType: MaybeTransformHandleType,
   shouldMaintainAspectRatio = false,
@@ -283,8 +283,8 @@ export const handleBindTextResize = (
 };
 
 export const computeBoundTextPosition = (
-  container: ExcalidrawElement,
-  boundTextElement: ExcalidrawTextElementWithContainer,
+  container: StudyBoardElement,
+  boundTextElement: StudyBoardTextElementWithContainer,
   elementsMap: ElementsMap,
 ) => {
   if (isArrowElement(container)) {
@@ -377,8 +377,8 @@ export const computeBoundTextPosition = (
  * `getBoundTextAngle`), and moves around with the arc's middle instead.
  */
 const computeEllipseArcLabelPosition = (
-  container: ExcalidrawEllipseArcElement,
-  boundTextElement: ExcalidrawTextElementWithContainer,
+  container: StudyBoardEllipseArcElement,
+  boundTextElement: StudyBoardTextElementWithContainer,
 ) => {
   const { start, sweep } = container.arc;
   const { width, height } = boundTextElement;
@@ -466,7 +466,7 @@ const computeEllipseArcLabelPosition = (
  * point the text tool snaps a new label to.
  */
 export const getContainerCenter = (
-  container: ExcalidrawElement,
+  container: StudyBoardElement,
   elementsMap: ElementsMap,
 ) => {
   if (!isArrowElement(container)) {
@@ -484,7 +484,7 @@ export const getContainerCenter = (
   return { x: center[0], y: center[1] };
 };
 
-export const getContainerCoords = (container: ExcalidrawElement) => {
+export const getContainerCoords = (container: StudyBoardElement) => {
   const padding = isStickyNoteElement(container)
     ? STICKY_NOTE_PADDING
     : BOUND_TEXT_PADDING;
@@ -492,11 +492,11 @@ export const getContainerCoords = (container: ExcalidrawElement) => {
   let offsetY = padding;
 
   if (container.type === "ellipse") {
-    // The derivation of coordinates is explained in https://github.com/excalidraw/excalidraw/pull/6172
+    // The derivation of coordinates is explained in 
     offsetX += (container.width / 2) * (1 - Math.sqrt(2) / 2);
     offsetY += (container.height / 2) * (1 - Math.sqrt(2) / 2);
   }
-  // The derivation of coordinates is explained in https://github.com/excalidraw/excalidraw/pull/6265
+  // The derivation of coordinates is explained in 
   if (container.type === "diamond") {
     offsetX += container.width / 4;
     offsetY += container.height / 4;
@@ -513,7 +513,7 @@ export const getContainerCoords = (container: ExcalidrawElement) => {
  * resized as: that's the ellipse's box, for the wedge to stay on its pie.
  */
 export const isEllipseArcLabel = (
-  element: ExcalidrawElement,
+  element: StudyBoardElement,
   elementsMap: ElementsMap,
 ) =>
   isBoundToContainer(element) &&
@@ -523,7 +523,7 @@ export const isEllipseArcLabel = (
  * Whether a container is as large as its label needs it to be, at least. Not
  * when the label is outside of it: an arrow's, or a wedge's.
  */
-export const containerGrowsWithBoundText = (container: ExcalidrawElement) =>
+export const containerGrowsWithBoundText = (container: StudyBoardElement) =>
   !isArrowElement(container) && !isEllipseArcElement(container);
 
 /**
@@ -531,7 +531,7 @@ export const containerGrowsWithBoundText = (container: ExcalidrawElement) =>
  * label is outside of it. An arrow's label and a wedge's stay upright: turning
  * a wedge's ellipse is no different from moving its arc's start.
  */
-export const getBoundTextAngle = (container: ExcalidrawElement): Radians =>
+export const getBoundTextAngle = (container: StudyBoardElement): Radians =>
   isArrowElement(container) || isEllipseArcElement(container)
     ? (0 as Radians)
     : container.angle;
@@ -541,8 +541,8 @@ export const getBoundTextAngle = (container: ExcalidrawElement): Radians =>
  * changed.
  */
 export const updateBoundTextAngle = (
-  container: ExcalidrawElement,
-  boundTextElement: ExcalidrawTextElementWithContainer,
+  container: StudyBoardElement,
+  boundTextElement: StudyBoardTextElementWithContainer,
   scene: Scene,
 ) => {
   scene.mutateElement(boundTextElement, {
@@ -554,8 +554,8 @@ export const updateBoundTextAngle = (
 };
 
 export const getTextElementAngle = (
-  textElement: ExcalidrawTextElement,
-  container: ExcalidrawTextContainer | null,
+  textElement: StudyBoardTextElement,
+  container: StudyBoardTextContainer | null,
 ) => {
   if (!container) {
     return textElement.angle;
@@ -564,8 +564,8 @@ export const getTextElementAngle = (
 };
 
 export const getBoundTextElementPosition = (
-  container: ExcalidrawElement,
-  boundTextElement: ExcalidrawTextElementWithContainer,
+  container: StudyBoardElement,
+  boundTextElement: StudyBoardTextElementWithContainer,
   elementsMap: ElementsMap,
 ) => {
   if (isArrowElement(container)) {
@@ -584,7 +584,7 @@ export const getBoundTextElementPosition = (
  * consumers reading a label's coords directly must go through this helper.
  */
 export const getTextElementWithAccuratePosition = <
-  T extends ExcalidrawTextElement,
+  T extends StudyBoardTextElement,
 >(
   textElement: T,
   elementsMap: ElementsMap,
@@ -598,7 +598,7 @@ export const getTextElementWithAccuratePosition = <
   }
   const { x, y } = LinearElementEditor.getBoundTextElementPosition(
     container,
-    textElement as ExcalidrawTextElementWithContainer,
+    textElement as StudyBoardTextElementWithContainer,
     elementsMap,
   );
   if (textElement.x === x && textElement.y === y) {
@@ -612,7 +612,7 @@ export const getTextElementWithAccuratePosition = <
 };
 
 export const shouldAllowVerticalAlign = (
-  selectedElements: readonly ExcalidrawElement[],
+  selectedElements: readonly StudyBoardElement[],
   elementsMap: ElementsMap,
 ) => {
   return selectedElements.some((element) => {
@@ -628,7 +628,7 @@ export const shouldAllowVerticalAlign = (
 };
 
 export const suppportsHorizontalAlign = (
-  selectedElements: readonly ExcalidrawElement[],
+  selectedElements: readonly StudyBoardElement[],
   elementsMap: ElementsMap,
 ) => {
   return selectedElements.some((element) => {
@@ -653,8 +653,8 @@ const VALID_CONTAINER_TYPES = new Set([
 ]);
 
 export const isValidTextContainer = (element: {
-  type: ExcalidrawElementType;
-}): element is ExcalidrawTextContainer =>
+  type: StudyBoardElementType;
+}): element is StudyBoardTextContainer =>
   VALID_CONTAINER_TYPES.has(element.type);
 
 export const computeContainerDimensionForBoundText = (
@@ -677,8 +677,8 @@ export const computeContainerDimensionForBoundText = (
 };
 
 export const getBoundTextMaxWidth = (
-  container: ExcalidrawElement,
-  boundTextElement: ExcalidrawTextElement | null,
+  container: StudyBoardElement,
+  boundTextElement: StudyBoardTextElement | null,
 ) => {
   const { width } = container;
   if (isArrowElement(container)) {
@@ -690,7 +690,7 @@ export const getBoundTextMaxWidth = (
   if (container.type === "ellipse") {
     // The width of the largest rectangle inscribed inside an ellipse is
     // Math.round((ellipse.width / 2) * Math.sqrt(2)) which is derived from
-    // equation of an ellipse -https://github.com/excalidraw/excalidraw/pull/6172
+    // equation of an ellipse -
     const inscribedWidth =
       Math.round((width / 2) * Math.sqrt(2)) - BOUND_TEXT_PADDING * 2;
     if (isEllipseArcElement(container)) {
@@ -706,7 +706,7 @@ export const getBoundTextMaxWidth = (
   }
   if (container.type === "diamond") {
     // The width of the largest rectangle inscribed inside a rhombus is
-    // Math.round(width / 2) - https://github.com/excalidraw/excalidraw/pull/6265
+    // Math.round(width / 2) - 
     return Math.round(width / 2) - BOUND_TEXT_PADDING * 2;
   }
   return (
@@ -719,8 +719,8 @@ export const getBoundTextMaxWidth = (
 };
 
 export const getBoundTextMaxHeight = (
-  container: ExcalidrawElement,
-  boundTextElement: ExcalidrawTextElementWithContainer,
+  container: StudyBoardElement,
+  boundTextElement: StudyBoardTextElementWithContainer,
 ) => {
   const { height } = container;
   if (isStickyNoteElement(container)) {
@@ -742,12 +742,12 @@ export const getBoundTextMaxHeight = (
   if (container.type === "ellipse") {
     // The height of the largest rectangle inscribed inside an ellipse is
     // Math.round((ellipse.height / 2) * Math.sqrt(2)) which is derived from
-    // equation of an ellipse - https://github.com/excalidraw/excalidraw/pull/6172
+    // equation of an ellipse - 
     return Math.round((height / 2) * Math.sqrt(2)) - BOUND_TEXT_PADDING * 2;
   }
   if (container.type === "diamond") {
     // The height of the largest rectangle inscribed inside a rhombus is
-    // Math.round(height / 2) - https://github.com/excalidraw/excalidraw/pull/6265
+    // Math.round(height / 2) - 
     return Math.round(height / 2) - BOUND_TEXT_PADDING * 2;
   }
   return height - BOUND_TEXT_PADDING * 2;
@@ -755,7 +755,7 @@ export const getBoundTextMaxHeight = (
 
 /** retrieves text from text elements and concatenates to a single string */
 export const getTextFromElements = (
-  elements: readonly ExcalidrawElement[],
+  elements: readonly StudyBoardElement[],
   separator = "\n\n",
 ) => {
   const text = elements

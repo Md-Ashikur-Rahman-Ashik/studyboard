@@ -4,9 +4,9 @@ import {
   getGridPoint,
   getFontString,
   DRAGGING_THRESHOLD,
-} from "@excalidraw/common";
+} from "@studyboard/common";
 
-import type { NormalizedZoomValue, NullableGridSize } from "@excalidraw/common";
+import type { NormalizedZoomValue, NullableGridSize } from "@studyboard/common";
 
 import {
   getFrameArrowIdsToReattach,
@@ -27,18 +27,18 @@ import {
   isTextElement,
 } from "./typeChecks";
 
-import type { NonDeletedExcalidrawElement } from "./types";
+import type { NonDeletedStudyBoardElement } from "./types";
 
 import type { RenderEnvironment } from "./renderEnvironment";
 import type { Scene } from "./Scene";
 
-import type { ExcalidrawElement, ExcalidrawTextElement } from "./types";
+import type { StudyBoardElement, StudyBoardTextElement } from "./types";
 import type { ElementsState } from "./types";
 import type { OriginalElementsMap } from "./types";
 
 export const dragSelectedElements = (
   pointerDownState: { originalElements: OriginalElementsMap },
-  _selectedElements: NonDeletedExcalidrawElement[],
+  _selectedElements: NonDeletedStudyBoardElement[],
   offset: { x: number; y: number },
   scene: Scene,
   snapOffset: {
@@ -75,7 +75,7 @@ export const dragSelectedElements = (
   // we do not want a frame and its elements to be selected at the same time
   // but when it happens (due to some bug), we want to avoid updating element
   // in the frame twice, hence the use of set
-  const elementsToUpdate = new Set<NonDeletedExcalidrawElement>(
+  const elementsToUpdate = new Set<NonDeletedStudyBoardElement>(
     selectedElements,
   );
   const frames = selectedElements
@@ -90,7 +90,7 @@ export const dragSelectedElements = (
     }
   }
 
-  const origElements: ExcalidrawElement[] = [];
+  const origElements: StudyBoardElement[] = [];
 
   for (const element of elementsToUpdate) {
     const origElement = pointerDownState.originalElements.get(element.id);
@@ -213,7 +213,7 @@ const calculateOffset = (
 
 const updateElementCoords = (
   pointerDownState: { originalElements: OriginalElementsMap },
-  element: ExcalidrawElement,
+  element: StudyBoardElement,
   scene: Scene,
   dragOffset: { x: number; y: number },
 ) => {
@@ -230,7 +230,7 @@ const updateElementCoords = (
 };
 
 export const getDragOffsetXY = (
-  selectedElements: NonDeletedExcalidrawElement[],
+  selectedElements: NonDeletedStudyBoardElement[],
   x: number,
   y: number,
 ): [number, number] => {
@@ -263,7 +263,7 @@ export const dragNewTextElement = ({
   renderEnvironment,
   informMutation = true,
 }: {
-  newElement: ExcalidrawTextElement;
+  newElement: StudyBoardTextElement;
   anchorX: number;
   /** 0 = anchored by its left edge, 1 = by its right, 0.5 = by its centre */
   anchorRatio: number;
@@ -325,7 +325,7 @@ export const dragNewElement = ({
   originOffset = null,
   informMutation = true,
 }: {
-  newElement: NonDeletedExcalidrawElement;
+  newElement: NonDeletedStudyBoardElement;
   elementType: ElementsState["activeTool"]["type"];
   originX: number;
   originY: number;

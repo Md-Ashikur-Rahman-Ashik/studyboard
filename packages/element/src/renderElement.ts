@@ -1,4 +1,4 @@
-import { rough } from "@excalidraw/sloppy";
+import { rough } from "@studyboard/sloppy";
 
 import {
   clamp,
@@ -8,7 +8,7 @@ import {
   pointFrom,
   pointRotateRads,
   type Radians,
-} from "@excalidraw/math";
+} from "@studyboard/math";
 
 import {
   BOUND_TEXT_PADDING,
@@ -31,11 +31,11 @@ import {
   TEXT_RENDERING,
   STICKY_NOTE_SHADOW_OPACITY,
   DEFAULT_ZOOM,
-} from "@excalidraw/common";
+} from "@studyboard/common";
 
-import type { Zoom } from "@excalidraw/common";
+import type { Zoom } from "@studyboard/common";
 
-import type { RoughCanvas } from "@excalidraw/sloppy";
+import type { RoughCanvas } from "@studyboard/sloppy";
 
 import { getCreatePath, getRenderEnvironment } from "./renderEnvironment";
 
@@ -75,12 +75,12 @@ import { elementWithCanvasCache } from "./renderCache";
 import type { RenderEnvironment } from "./renderEnvironment";
 
 import type {
-  ExcalidrawElement,
+  StudyBoardElement,
   NonDeleted,
-  NonDeletedExcalidrawElement,
-  ExcalidrawFreeDrawElement,
-  ExcalidrawImageElement,
-  ExcalidrawTextElementWithContainer,
+  NonDeletedStudyBoardElement,
+  StudyBoardFreeDrawElement,
+  StudyBoardImageElement,
+  StudyBoardTextElementWithContainer,
   NonDeletedSceneElementsMap,
   ElementsMap,
 } from "./types";
@@ -91,10 +91,10 @@ import type {
   StaticCanvasRenderConfig,
   RenderableElementsMap,
 } from "./types";
-import type { ExcalidrawElementWithCanvas } from "./renderCache";
+import type { StudyBoardElementWithCanvas } from "./renderCache";
 
 const isPendingImageElement = (
-  element: ExcalidrawElement,
+  element: StudyBoardElement,
   renderConfig: StaticCanvasRenderConfig,
 ) =>
   isInitializedImageElement(element) &&
@@ -102,7 +102,7 @@ const isPendingImageElement = (
 
 /** the image an image element is drawn with, `null` while it's a placeholder */
 const getLoadedImage = (
-  element: ExcalidrawElement,
+  element: StudyBoardElement,
   renderConfig: StaticCanvasRenderConfig,
 ) => {
   const image = isInitializedImageElement(element)
@@ -111,7 +111,7 @@ const getLoadedImage = (
   return image && !(image instanceof Promise) ? image : null;
 };
 
-const getCanvasPadding = (element: ExcalidrawElement) => {
+const getCanvasPadding = (element: StudyBoardElement) => {
   switch (element.type) {
     case "freedraw":
       return element.strokeWidth * 12;
@@ -133,7 +133,7 @@ const ZERO_RENDER_OFFSET: RenderPositionOffset = { x: 0, y: 0 };
 
 /** Bound labels follow their container; a label's own offset is ignored. */
 export const getElementRenderOffset = (
-  element: ExcalidrawElement,
+  element: StudyBoardElement,
   elementsMap: ElementsMap,
   overrides: ElementRenderOverrides | undefined,
 ): RenderPositionOffset | undefined => {
@@ -144,7 +144,7 @@ export const getElementRenderOffset = (
 };
 
 export const getRenderElementWithPositionOverride = <
-  TElement extends ExcalidrawElement,
+  TElement extends StudyBoardElement,
 >(
   element: TElement,
   positionOffset: RenderPositionOffset,
@@ -168,7 +168,7 @@ export type ElementRenderState = Readonly<{
 
 /** Resolve visual state at the drawing boundary, preserving document cache keys. */
 export const resolveElementRenderState = (
-  element: ExcalidrawElement,
+  element: StudyBoardElement,
   elementsMap: ElementsMap,
   renderConfig: Pick<
     StaticCanvasRenderConfig,
@@ -214,7 +214,7 @@ export const resolveElementRenderState = (
 };
 
 const cappedElementCanvasSize = (
-  element: NonDeletedExcalidrawElement,
+  element: NonDeletedStudyBoardElement,
   elementsMap: ElementsMap,
   zoom: Zoom,
   /** backing-store scale, see StaticCanvasRenderConfig["scale"] */
@@ -271,12 +271,12 @@ const cappedElementCanvasSize = (
 };
 
 const generateElementCanvas = (
-  element: NonDeletedExcalidrawElement,
+  element: NonDeletedStudyBoardElement,
   elementsMap: NonDeletedSceneElementsMap,
   zoom: Zoom,
   renderConfig: StaticCanvasRenderConfig,
   appState: Pick<ElementsState, "theme">,
-): ExcalidrawElementWithCanvas | null => {
+): StudyBoardElementWithCanvas | null => {
   const environment = getRenderEnvironment(renderConfig.renderEnvironment);
   const canvas = environment.createCanvas();
   const context = canvas.getContext("2d")!;
@@ -361,7 +361,7 @@ const getPlaceholderImg = (src: string, env: RenderEnvironment) => {
 };
 
 const drawImagePlaceholder = (
-  element: ExcalidrawImageElement,
+  element: StudyBoardImageElement,
   context: CanvasRenderingContext2D,
   theme: StaticCanvasRenderConfig["theme"],
   env: RenderEnvironment,
@@ -452,7 +452,7 @@ export const withSavedContext = (
 };
 
 const drawElementOnCanvas = (
-  element: NonDeletedExcalidrawElement,
+  element: NonDeletedStudyBoardElement,
   rc: RoughCanvas,
   context: CanvasRenderingContext2D,
   renderConfig: StaticCanvasRenderConfig,
@@ -733,7 +733,7 @@ const drawElementOnCanvas = (
 };
 
 const generateElementWithCanvas = (
-  element: NonDeletedExcalidrawElement,
+  element: NonDeletedStudyBoardElement,
   elementsMap: NonDeletedSceneElementsMap,
   renderConfig: StaticCanvasRenderConfig,
   appState: Pick<ElementsState, "shouldCacheIgnoreZoom" | "theme" | "zoom">,
@@ -801,7 +801,7 @@ const generateElementWithCanvas = (
  * tolerates float arithmetic.
  */
 const canSnapElement = (
-  element: ExcalidrawElement,
+  element: StudyBoardElement,
   appState: Pick<ElementsState, "shouldCacheIgnoreZoom">,
 ) =>
   !appState?.shouldCacheIgnoreZoom &&
@@ -816,7 +816,7 @@ const canSnapElement = (
 const SNAP_TIE_BIAS = 1e-6;
 
 const drawElementFromCanvas = (
-  elementWithCanvas: ExcalidrawElementWithCanvas,
+  elementWithCanvas: StudyBoardElementWithCanvas,
   context: CanvasRenderingContext2D,
   renderConfig: StaticCanvasRenderConfig,
   appState: Pick<
@@ -991,7 +991,7 @@ const drawElementFromCanvas = (
       const textElement = getBoundTextElement(
         element,
         allElementsMap,
-      ) as ExcalidrawTextElementWithContainer;
+      ) as StudyBoardTextElementWithContainer;
       const coords = getContainerCoords(element);
       context.strokeStyle = "#c92a2a";
       context.lineWidth = 3;
@@ -1008,7 +1008,7 @@ const drawElementFromCanvas = (
 };
 
 export const renderSelectionElement = (
-  element: NonDeletedExcalidrawElement,
+  element: NonDeletedStudyBoardElement,
   context: CanvasRenderingContext2D,
   appState: Pick<ElementsState, "scrollX" | "scrollY" | "theme" | "zoom">,
   selectionColor: string,
@@ -1035,7 +1035,7 @@ export const renderSelectionElement = (
 };
 
 export const renderElement = (
-  element: NonDeletedExcalidrawElement,
+  element: NonDeletedStudyBoardElement,
   elementsMap: RenderableElementsMap,
   allElementsMap: NonDeletedSceneElementsMap,
   rc: RoughCanvas,
@@ -1116,7 +1116,7 @@ export const renderElement = (
 };
 
 const drawElement = (
-  element: NonDeletedExcalidrawElement,
+  element: NonDeletedStudyBoardElement,
   elementsMap: RenderableElementsMap,
   allElementsMap: NonDeletedSceneElementsMap,
   rc: RoughCanvas,
@@ -1237,7 +1237,7 @@ const drawElement = (
             const boundTextCoords =
               LinearElementEditor.getBoundTextElementPosition(
                 container,
-                element as ExcalidrawTextElementWithContainer,
+                element as StudyBoardTextElementWithContainer,
                 elementsMap,
               );
             shiftX = (x2 - x1) / 2 - (boundTextCoords.x - x1);
@@ -1344,7 +1344,7 @@ const drawElement = (
                 getUncroppedImageElement(
                   elementWithCanvas.element,
                   elementsMap,
-                ) as NonDeleted<ExcalidrawImageElement>,
+                ) as NonDeleted<StudyBoardImageElement>,
                 allElementsMap,
                 appState.zoom,
                 renderConfig,
@@ -1419,7 +1419,7 @@ const drawElement = (
 };
 
 export function getFreedrawOutlineAsSegments(
-  element: ExcalidrawFreeDrawElement,
+  element: StudyBoardFreeDrawElement,
   points: [number, number][],
   elementsMap: ElementsMap,
 ) {

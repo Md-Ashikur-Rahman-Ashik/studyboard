@@ -4,7 +4,7 @@ import {
   invariant,
   LINE_CONFIRM_THRESHOLD,
   ROUNDNESS,
-} from "@excalidraw/common";
+} from "@studyboard/common";
 
 import {
   bezierEquation,
@@ -28,11 +28,11 @@ import {
   vectorNormalize,
   vectorScale,
   type GlobalPoint,
-} from "@excalidraw/math";
+} from "@studyboard/math";
 
-import type { Curve, LineSegment, LocalPoint, Radians } from "@excalidraw/math";
+import type { Curve, LineSegment, LocalPoint, Radians } from "@studyboard/math";
 
-import type { NormalizedZoomValue, Zoom } from "@excalidraw/common";
+import type { NormalizedZoomValue, Zoom } from "@studyboard/common";
 
 import { elementCenterPoint, getDiamondPoints } from "./bounds";
 
@@ -59,14 +59,14 @@ import { getStickyNoteCornerRadius } from "./stickyNote";
 
 import type {
   ElementsMap,
-  ExcalidrawArrowElement,
-  ExcalidrawBindableElement,
-  ExcalidrawDiamondElement,
-  ExcalidrawElement,
-  ExcalidrawEllipseArcElement,
-  ExcalidrawFreeDrawElement,
-  ExcalidrawLinearElement,
-  ExcalidrawRectanguloidElement,
+  StudyBoardArrowElement,
+  StudyBoardBindableElement,
+  StudyBoardDiamondElement,
+  StudyBoardElement,
+  StudyBoardEllipseArcElement,
+  StudyBoardFreeDrawElement,
+  StudyBoardLinearElement,
+  StudyBoardRectanguloidElement,
 } from "./types";
 import type { ElementsState } from "./types";
 
@@ -75,11 +75,11 @@ export type LinearPathSegment = LineSegment<GlobalPoint> | Curve<GlobalPoint>;
 type ElementShape = [LineSegment<GlobalPoint>[], Curve<GlobalPoint>[]];
 
 const ElementShapesCache = new WeakMap<
-  ExcalidrawElement,
-  { version: ExcalidrawElement["version"]; shapes: Map<number, ElementShape> }
+  StudyBoardElement,
+  { version: StudyBoardElement["version"]; shapes: Map<number, ElementShape> }
 >();
 
-const getElementShapesCacheEntry = <T extends ExcalidrawElement>(
+const getElementShapesCacheEntry = <T extends StudyBoardElement>(
   element: T,
   offset: number,
 ): ElementShape | undefined => {
@@ -99,7 +99,7 @@ const getElementShapesCacheEntry = <T extends ExcalidrawElement>(
   return shapes.get(offset);
 };
 
-const setElementShapesCacheEntry = <T extends ExcalidrawElement>(
+const setElementShapesCacheEntry = <T extends StudyBoardElement>(
   element: T,
   shape: ElementShape,
   offset: number,
@@ -136,7 +136,7 @@ const setElementShapesCacheEntry = <T extends ExcalidrawElement>(
  * @returns The rotated in components.
  */
 export function deconstructLinearOrFreeDrawElement(
-  element: ExcalidrawLinearElement | ExcalidrawFreeDrawElement,
+  element: StudyBoardLinearElement | StudyBoardFreeDrawElement,
   elementsMap: ElementsMap,
 ): ElementShape {
   const cachedShape = getElementShapesCacheEntry(element, 0);
@@ -213,7 +213,7 @@ export function deconstructLinearOrFreeDrawElement(
 }
 
 export function getLinearElementPathSegments(
-  element: ExcalidrawLinearElement | ExcalidrawFreeDrawElement,
+  element: StudyBoardLinearElement | StudyBoardFreeDrawElement,
   elementsMap: ElementsMap,
 ): LinearPathSegment[] {
   // For now, model elbow arrows as their unrounded logical path. Rounded
@@ -252,7 +252,7 @@ export function getLinearElementPathSegments(
  * @returns Tuple of **unrotated** line segments (0) and curves (1)
  */
 export function deconstructRectanguloidElement(
-  element: ExcalidrawRectanguloidElement,
+  element: StudyBoardRectanguloidElement,
   offset: number = 0,
 ): ElementShape {
   const cachedShape = getElementShapesCacheEntry(element, offset);
@@ -384,7 +384,7 @@ export function deconstructRectanguloidElement(
 }
 
 export function getDiamondBaseCorners(
-  element: ExcalidrawDiamondElement,
+  element: StudyBoardDiamondElement,
   offset: number = 0,
 ): Curve<GlobalPoint>[] {
   const [topX, topY, rightX, rightY, bottomX, bottomY, leftX, leftY] =
@@ -472,7 +472,7 @@ export function getDiamondBaseCorners(
  * between them.
  */
 export function deconstructEllipseArcElement(
-  element: ExcalidrawEllipseArcElement,
+  element: StudyBoardEllipseArcElement,
   offset: number = 0,
 ): ElementShape {
   const cachedShape = getElementShapesCacheEntry(element, offset);
@@ -570,7 +570,7 @@ export function deconstructEllipseArcElement(
 
 /** the point on the outline of an ellipse's wedge that is closest to a point */
 export const getClosestPointOnEllipseArcOutline = (
-  element: ExcalidrawEllipseArcElement,
+  element: StudyBoardEllipseArcElement,
   elementsMap: ElementsMap,
   point: GlobalPoint,
 ): GlobalPoint => {
@@ -606,7 +606,7 @@ export const getClosestPointOnEllipseArcOutline = (
 };
 
 export function deconstructDiamondElement(
-  element: ExcalidrawDiamondElement,
+  element: StudyBoardDiamondElement,
   offset: number = 0,
 ): ElementShape {
   const cachedShape = getElementShapesCacheEntry(element, offset);
@@ -661,7 +661,7 @@ export function deconstructDiamondElement(
 // Checks if the first and last point are close enough
 // to be considered a loop
 export const isPathALoop = (
-  points: ExcalidrawLinearElement["points"],
+  points: StudyBoardLinearElement["points"],
   /** supply if you want the loop detection to account for current zoom */
   zoomValue: Zoom["value"] = 1 as NormalizedZoomValue,
 ): boolean => {
@@ -676,7 +676,7 @@ export const isPathALoop = (
   return false;
 };
 
-export const getCornerRadius = (x: number, element: ExcalidrawElement) => {
+export const getCornerRadius = (x: number, element: StudyBoardElement) => {
   if (
     element.roundness?.type === ROUNDNESS.PROPORTIONAL_RADIUS ||
     element.roundness?.type === ROUNDNESS.LEGACY
@@ -700,7 +700,7 @@ export const getCornerRadius = (x: number, element: ExcalidrawElement) => {
 };
 
 const getDiagonalsForBindableElement = (
-  element: ExcalidrawElement,
+  element: StudyBoardElement,
   elementsMap: ElementsMap,
 ) => {
   // for rectangles, shrink the diagonals a bit because there's something
@@ -789,7 +789,7 @@ const getDiagonalsForBindableElement = (
  * and false for a diamond's edge midpoints
  */
 const getSnappedMidpointForElbowArrow = (
-  element: ExcalidrawBindableElement,
+  element: StudyBoardBindableElement,
   point: GlobalPoint,
   elementsMap: ElementsMap,
   center: GlobalPoint,
@@ -866,7 +866,7 @@ const getSnappedMidpointForElbowArrow = (
 };
 
 const getSnappedMidpointIndexForSimpleArrow = (
-  element: ExcalidrawBindableElement,
+  element: StudyBoardBindableElement,
   point: GlobalPoint,
   elementsMap: ElementsMap,
   threshold: number,
@@ -892,7 +892,7 @@ const getSnappedMidpointIndexForSimpleArrow = (
 };
 
 export const getAllMidpoints = (
-  element: ExcalidrawBindableElement,
+  element: StudyBoardBindableElement,
   elementsMap: ElementsMap,
 ): GlobalPoint[] => {
   // An ellipse's wedge has none to snap to: its ellipse's are mostly where
@@ -925,7 +925,7 @@ export const getAllMidpoints = (
 
 export const getElbowArrowSnapMidPoint = (
   point: GlobalPoint,
-  element: ExcalidrawBindableElement,
+  element: StudyBoardBindableElement,
   elementsMap: ElementsMap,
   zoom: ElementsState["zoom"],
 ) => {
@@ -948,7 +948,7 @@ export const getElbowArrowSnapMidPoint = (
 
 export const getSnapOutlineMidPoint = (
   point: GlobalPoint,
-  element: ExcalidrawBindableElement,
+  element: StudyBoardBindableElement,
   elementsMap: ElementsMap,
   zoom: ElementsState["zoom"],
   arrow: { elbowed: boolean },
@@ -969,9 +969,9 @@ export const getSnapOutlineMidPoint = (
 };
 
 export const projectFixedPointOntoDiagonal = (
-  arrow: ExcalidrawArrowElement,
+  arrow: StudyBoardArrowElement,
   point: GlobalPoint,
-  element: ExcalidrawBindableElement,
+  element: StudyBoardBindableElement,
   startOrEnd: "start" | "end",
   elementsMap: ElementsMap,
   zoom: ElementsState["zoom"],
@@ -1017,7 +1017,7 @@ export const projectFixedPointOntoDiagonal = (
     const otherBindable =
       otherBinding &&
       (elementsMap.get(otherBinding.elementId) as
-        | ExcalidrawBindableElement
+        | StudyBoardBindableElement
         | undefined);
     const otherFocusPoint =
       otherBinding &&

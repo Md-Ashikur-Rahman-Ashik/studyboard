@@ -12,14 +12,14 @@ import {
   STICKY_NOTE_PADDING,
   VERTICAL_ALIGN,
   arrayToMap,
-} from "@excalidraw/common";
+} from "@studyboard/common";
 import {
   lineSegment,
   pointFrom,
   pointRotateRads,
   type GlobalPoint,
   type Radians,
-} from "@excalidraw/math";
+} from "@studyboard/math";
 import { vi } from "vitest";
 
 import { Scene } from "../Scene";
@@ -50,25 +50,25 @@ import {
 
 import type { RenderEnvironment } from "../renderEnvironment";
 import type {
-  ExcalidrawElement,
-  ExcalidrawStickyNoteElement,
-  ExcalidrawTextElementWithContainer,
+  StudyBoardElement,
+  StudyBoardStickyNoteElement,
+  StudyBoardTextElementWithContainer,
   NonDeleted,
 } from "../types";
 
 const STICKY_FONT_SIZE = 28;
 
 const getSticky = (scene: Scene, id: string) =>
-  scene.getNonDeletedElement(id) as NonDeleted<ExcalidrawStickyNoteElement>;
+  scene.getNonDeletedElement(id) as NonDeleted<StudyBoardStickyNoteElement>;
 
 const getBoundText = (scene: Scene, id: string) =>
   scene.getNonDeletedElement(
     id,
-  ) as NonDeleted<ExcalidrawTextElementWithContainer>;
+  ) as NonDeleted<StudyBoardTextElementWithContainer>;
 
 const createStickyWithText = (
   originalText: string,
-  extraElements: ExcalidrawElement[] = [],
+  extraElements: StudyBoardElement[] = [],
 ) => {
   const baseSticky = newStickyNoteElement({
     type: "stickynote",
@@ -666,7 +666,7 @@ describe("sticky note text layout", () => {
     const text = getBoundText(scene, textId);
     scene.mutateElement(sticky, { angle: 0.6 as Radians });
     scene.mutateElement(text, { angle: 0.6 as Radians });
-    const topEdgeMidpoint = (element: ExcalidrawStickyNoteElement) =>
+    const topEdgeMidpoint = (element: StudyBoardStickyNoteElement) =>
       pointRotateRads(
         pointFrom(element.x + element.width / 2, element.y),
         pointFrom(
@@ -1120,7 +1120,7 @@ describe("sticky note ink", () => {
       label,
     ] as const;
   };
-  const inks = (elements: readonly ExcalidrawElement[]) =>
+  const inks = (elements: readonly StudyBoardElement[]) =>
     elements.map((element) => element.strokeColor);
 
   it("is a no-op when the note and its label agree", () => {

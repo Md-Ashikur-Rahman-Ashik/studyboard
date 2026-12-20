@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "dependencies": {
-    "@excalidraw/excalidraw": "workspace:*",
+    "@studyboard/studyboard": "workspace:*",
     "browser-fs-access": "0.38.0",
     "nanoid": "3.3.8",
     "react": "19.0.0",

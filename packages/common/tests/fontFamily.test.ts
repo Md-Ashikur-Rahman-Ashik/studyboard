@@ -5,9 +5,9 @@ import {
   getCustomFontCSSFamily,
   getFontFamilyString,
   parseProviderFontFamily,
-} from "@excalidraw/common";
+} from "@studyboard/common";
 
-import type { FontFamily } from "@excalidraw/common";
+import type { FontFamily } from "@studyboard/common";
 
 describe("parseProviderFontFamily", () => {
   it("should parse a provider-qualified family", () => {

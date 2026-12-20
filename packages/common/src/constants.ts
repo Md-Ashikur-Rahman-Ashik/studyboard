@@ -14,7 +14,7 @@ export { DEFAULT_STICKY_NOTE_BG } from "./colors";
 export const supportsResizeObserver =
   typeof window !== "undefined" && "ResizeObserver" in window;
 
-export const APP_NAME = "Excalidraw";
+export const APP_NAME = "StudyBoard";
 
 // distance when creating text before it's considered `autoResize: false`
 // we're using higher threshold so that clicks that end up being drags
@@ -92,7 +92,7 @@ export enum EVENT {
   VISIBILITY_CHANGE = "visibilitychange",
   SCROLL = "scroll",
   // custom events
-  EXCALIDRAW_LINK = "excalidraw-link",
+  STUDYBOARD_LINK = "studyboard-link",
   MENU_ITEM_SELECT = "menu.itemSelect",
   MESSAGE = "message",
   FULLSCREENCHANGE = "fullscreenchange",
@@ -398,7 +398,7 @@ export const STICKY_NOTE_EDGE_SHADOW_OPACITY = 0.08;
 export const DEFAULT_FONT_FAMILY = FONT_FAMILY.Excalifont;
 /** number of slots in the font-picker top-picks strip — pick customization
  * (replace / reorder) preserves it. Must equal `DEFAULT_FONTS.length` in
- * `packages/excalidraw/components/FontPicker/FontPicker.tsx` (enforced by
+ * `packages/studyboard/components/FontPicker/FontPicker.tsx` (enforced by
  * `fontTopPicks.test.ts`) */
 export const FONT_TOP_PICKS_SLOTS = 3;
 export const DEFAULT_TEXT_ALIGN = "left";
@@ -460,20 +460,20 @@ export const STRING_MIME_TYPES = {
   text: "text/plain",
   html: "text/html",
   json: "application/json",
-  // excalidraw data
-  excalidraw: "application/vnd.excalidraw+json",
-  excalidrawClipboard: "application/vnd.excalidraw.clipboard+json",
+  // studyboard data
+  studyboard: "application/vnd.studyboard+json",
+  studyboardClipboard: "application/vnd.studyboard.clipboard+json",
   // LEGACY: fully-qualified library JSON data
-  excalidrawlib: "application/vnd.excalidrawlib+json",
-  // list of excalidraw library item ids
-  excalidrawlibIds: "application/vnd.excalidrawlib.ids+json",
+  studyboardlib: "application/vnd.studyboardlib+json",
+  // list of studyboard library item ids
+  studyboardlibIds: "application/vnd.studyboardlib.ids+json",
 } as const;
 
 export const MIME_TYPES = {
   ...STRING_MIME_TYPES,
-  // image-encoded excalidraw data
-  "excalidraw.svg": "image/svg+xml",
-  "excalidraw.png": "image/png",
+  // image-encoded studyboard data
+  "studyboard.svg": "image/svg+xml",
+  "studyboard.png": "image/png",
   // binary
   binary: "application/octet-stream",
   // image
@@ -493,14 +493,14 @@ export const EXPORT_IMAGE_TYPES = {
 } as const;
 
 export const EXPORT_DATA_TYPES = {
-  excalidraw: "excalidraw",
-  excalidrawClipboard: "excalidraw/clipboard",
-  excalidrawLibrary: "excalidrawlib",
-  excalidrawClipboardWithAPI: "excalidraw-api/clipboard",
+  studyboard: "studyboard",
+  studyboardClipboard: "studyboard/clipboard",
+  studyboardLibrary: "studyboardlib",
+  studyboardClipboardWithAPI: "studyboard-api/clipboard",
 } as const;
 
 export const getExportSource = () =>
-  window.EXCALIDRAW_EXPORT_SOURCE || window.location.origin;
+  window.STUDYBOARD_EXPORT_SOURCE || window.location.origin;
 
 // time in milliseconds
 export const IMAGE_RENDER_TIMEOUT = 500;
@@ -545,8 +545,8 @@ export const SVG_DOCUMENT_PREAMBLE = `<?xml version="1.0" standalone="no"?>
 export const ENCRYPTION_KEY_BITS = 128;
 
 export const VERSIONS = {
-  excalidraw: 2,
-  excalidrawLibrary: 2,
+  studyboard: 2,
+  studyboardLibrary: 2,
 } as const;
 
 export const BOUND_TEXT_PADDING = 5;
@@ -700,12 +700,12 @@ export const TOOL_TYPE = {
 } as const;
 
 export const EDITOR_LS_KEYS = {
-  OAI_API_KEY: "excalidraw-oai-api-key",
+  OAI_API_KEY: "studyboard-oai-api-key",
   // legacy naming (non)scheme
-  MERMAID_TO_EXCALIDRAW: "mermaid-to-excalidraw",
+  MERMAID_TO_STUDYBOARD: "mermaid-to-studyboard",
   PUBLISH_LIBRARY: "publish-library-data",
   // TEMPORARY (see MinimapAnnouncementDot)
-  MINIMAP_ANNOUNCEMENT_DISMISSED: "excalidraw-minimap-announcement-dismissed",
+  MINIMAP_ANNOUNCEMENT_DISMISSED: "studyboard-minimap-announcement-dismissed",
 } as const;
 
 /**

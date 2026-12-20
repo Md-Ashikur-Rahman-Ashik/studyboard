@@ -2,11 +2,11 @@ import {
   getSizeFromPoints,
   randomInteger,
   getUpdatedTimestamp,
-} from "@excalidraw/common";
+} from "@studyboard/common";
 
-import type { Radians } from "@excalidraw/math";
+import type { Radians } from "@studyboard/math";
 
-import type { Mutable } from "@excalidraw/common/utility-types";
+import type { Mutable } from "@studyboard/common/utility-types";
 
 import { ShapeCache } from "./shape";
 
@@ -16,15 +16,15 @@ import { isElbowArrow } from "./typeChecks";
 
 import type {
   ElementsMap,
-  ExcalidrawElbowArrowElement,
-  ExcalidrawElement,
+  StudyBoardElbowArrowElement,
+  StudyBoardElement,
   NonDeletedSceneElementsMap,
 } from "./types";
 
 // `created` is lifetime metadata: it is set once when an element instance is
 // constructed (or duplicated) and never updated, so it is not part of an
 // element update. An explicit repair must construct a new element object.
-export type ElementUpdate<TElement extends ExcalidrawElement> = Omit<
+export type ElementUpdate<TElement extends StudyBoardElement> = Omit<
   Partial<TElement>,
   "id" | "updated" | "created"
 >;
@@ -35,9 +35,9 @@ export type ElementUpdate<TElement extends ExcalidrawElement> = Omit<
  * the same drawing.
  *
  * WARNING: this won't trigger the component to update, so if you need to trigger component update,
- * use `scene.mutateElement` or `ExcalidrawImperativeAPI.mutateElement` instead.
+ * use `scene.mutateElement` or `StudyBoardImperativeAPI.mutateElement` instead.
  */
-export const mutateElement = <TElement extends Mutable<ExcalidrawElement>>(
+export const mutateElement = <TElement extends Mutable<StudyBoardElement>>(
   element: TElement,
   elementsMap: ElementsMap,
   updates: ElementUpdate<TElement>,
@@ -66,12 +66,12 @@ export const mutateElement = <TElement extends Mutable<ExcalidrawElement>>(
       angle: 0 as Radians,
       ...updateElbowArrowPoints(
         {
-          ...(element as ExcalidrawElbowArrowElement),
+          ...(element as StudyBoardElbowArrowElement),
           x: updates.x ?? element.x,
           y: updates.y ?? element.y,
         },
         elementsMap as NonDeletedSceneElementsMap,
-        updates as ElementUpdate<ExcalidrawElbowArrowElement>,
+        updates as ElementUpdate<StudyBoardElbowArrowElement>,
         options,
       ),
     };
@@ -149,7 +149,7 @@ export const mutateElement = <TElement extends Mutable<ExcalidrawElement>>(
   return element;
 };
 
-export const newElementWith = <TElement extends ExcalidrawElement>(
+export const newElementWith = <TElement extends StudyBoardElement>(
   element: TElement,
   updates: ElementUpdate<TElement>,
   /** pass `true` to always regenerate */
@@ -188,9 +188,9 @@ export const newElementWith = <TElement extends ExcalidrawElement>(
  *
  * NOTE: does not trigger re-render.
  */
-export const bumpVersion = <T extends Mutable<ExcalidrawElement>>(
+export const bumpVersion = <T extends Mutable<StudyBoardElement>>(
   element: T,
-  version?: ExcalidrawElement["version"],
+  version?: StudyBoardElement["version"],
 ) => {
   element.version = (version ?? element.version) + 1;
   element.versionNonce = randomInteger();

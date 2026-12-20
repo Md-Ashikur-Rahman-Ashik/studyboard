@@ -1,8 +1,8 @@
 // The generic Delta base: differences between two objects of the same type.
 
-import { arrayToObject, assertNever, isShallowEqual } from "@excalidraw/common";
+import { arrayToObject, assertNever, isShallowEqual } from "@studyboard/common";
 
-import type { ValueOf } from "@excalidraw/common/utility-types";
+import type { ValueOf } from "@studyboard/common/utility-types";
 
 /**
  * Represents the difference between two objects of the same type.

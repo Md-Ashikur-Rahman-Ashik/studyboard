@@ -5,8 +5,8 @@ import { getBoundTextElement, getContainerElement } from "./boundText";
 
 import type { Scene } from "./Scene";
 import type {
-  ExcalidrawArrowElement,
-  NonDeletedExcalidrawElement,
+  StudyBoardArrowElement,
+  NonDeletedStudyBoardElement,
 } from "./types";
 
 /**
@@ -14,8 +14,8 @@ import type {
  * label or container).
  */
 export const moveArrowAboveBindable = (
-  arrow: ExcalidrawArrowElement,
-  hoveredElement: NonDeletedExcalidrawElement,
+  arrow: StudyBoardArrowElement,
+  hoveredElement: NonDeletedStudyBoardElement,
   scene: Scene,
 ) => {
   const elementsMap = scene.getNonDeletedElementsMap();
@@ -32,7 +32,7 @@ export const moveArrowAboveBindable = (
     hoveredElement.id,
     boundTextElement?.id,
     containerElement?.id,
-  ].filter((id): id is NonDeletedExcalidrawElement["id"] => !!id);
+  ].filter((id): id is NonDeletedStudyBoardElement["id"] => !!id);
   const bindableIdx = elements.findIndex((el) => bindableIds.includes(el.id));
   const arrowIdx = elements.findIndex((el) => el.id === arrow.id);
 

@@ -19,7 +19,7 @@ node_modules
 npm-debug.log*
 package-lock.json
 pnpm-debug.log*
-packages/excalidraw/types
+packages/studyboard/types
 coverage
 dev-dist
 html

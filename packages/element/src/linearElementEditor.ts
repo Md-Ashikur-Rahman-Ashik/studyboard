@@ -16,7 +16,7 @@ import {
   clamp,
   bezierEquation,
   isCurve,
-} from "@excalidraw/math";
+} from "@studyboard/math";
 
 import {
   DRAGGING_THRESHOLD,
@@ -26,13 +26,13 @@ import {
   invariant,
   isShallowEqual,
   getFeatureFlag,
-} from "@excalidraw/common";
+} from "@studyboard/common";
 
-import type { Radians } from "@excalidraw/math";
+import type { Radians } from "@studyboard/math";
 
-import type { Bounds } from "@excalidraw/common";
+import type { Bounds } from "@studyboard/common";
 
-import type { NullableGridSize, Zoom } from "@excalidraw/common";
+import type { NullableGridSize, Zoom } from "@studyboard/common";
 
 import { getCurvePathOps } from "./geometricShapes";
 
@@ -76,18 +76,18 @@ import type { Scene } from "./Scene";
 
 import type {
   NonDeleted,
-  ExcalidrawLinearElement,
-  ExcalidrawElement,
-  ExcalidrawTextElementWithContainer,
+  StudyBoardLinearElement,
+  StudyBoardElement,
+  StudyBoardTextElementWithContainer,
   ElementsMap,
   NonDeletedSceneElementsMap,
   FixedPointBinding,
   FixedSegment,
-  ExcalidrawElbowArrowElement,
+  StudyBoardElbowArrowElement,
   PointsPositionUpdates,
-  NonDeletedExcalidrawElement,
+  NonDeletedStudyBoardElement,
   Ordered,
-  ExcalidrawBindableElement,
+  StudyBoardBindableElement,
 } from "./types";
 import type { PointerCoords } from "./types";
 import type { ElementsState } from "./types";
@@ -104,7 +104,7 @@ import type { RenderEnvironment } from "./renderEnvironment";
 const getNormalizedPoints = ({
   points,
 }: {
-  points: ExcalidrawLinearElement["points"];
+  points: StudyBoardLinearElement["points"];
 }): {
   points: LocalPoint[];
   offsetX: number;
@@ -129,11 +129,11 @@ type PointMoveOtherUpdates = {
 };
 
 const BoundTextPositionCache = new WeakMap<
-  ExcalidrawLinearElement,
+  StudyBoardLinearElement,
   {
-    text: ExcalidrawTextElementWithContainer;
-    containerVersion: ExcalidrawElement["version"];
-    textVersion: ExcalidrawElement["version"];
+    text: StudyBoardTextElementWithContainer;
+    containerVersion: StudyBoardElement["version"];
+    textVersion: StudyBoardElement["version"];
     position: { x: number; y: number };
   }
 >();
@@ -160,7 +160,7 @@ export type LinearElementEditorHost = {
   getEffectiveGridSize(): NullableGridSize;
   arrowText: {
     isBoundTextGrabbable(
-      element: NonDeletedExcalidrawElement,
+      element: NonDeletedStudyBoardElement,
       x: number,
       y: number,
     ): boolean;
@@ -173,8 +173,8 @@ export type LinearElementEditorStore = {
 };
 
 export class LinearElementEditor {
-  public readonly elementId: ExcalidrawElement["id"] & {
-    _brand: "excalidrawLinearElementId";
+  public readonly elementId: StudyBoardElement["id"] & {
+    _brand: "studyboardLinearElementId";
   };
   /** indices */
   public readonly selectedPointsIndices: readonly number[] | null;
@@ -197,7 +197,7 @@ export class LinearElementEditor {
      * creation or endpoint drag gesture (eligible for inside-binding until
      * the gesture finishes).
      */
-    elbowDragEnclosingIds: readonly ExcalidrawBindableElement["id"][] | null;
+    elbowDragEnclosingIds: readonly StudyBoardBindableElement["id"][] | null;
   }>;
 
   /** whether you're dragging a point */
@@ -219,12 +219,12 @@ export class LinearElementEditor {
   public readonly pointerDownState: never;
 
   constructor(
-    element: NonDeleted<ExcalidrawLinearElement>,
+    element: NonDeleted<StudyBoardLinearElement>,
     elementsMap: ElementsMap,
     isEditing: boolean = false,
   ) {
     this.elementId = element.id as string & {
-      _brand: "excalidrawLinearElementId";
+      _brand: "studyboardLinearElementId";
     };
     if (!pointsEqual(element.points[0], pointFrom(0, 0))) {
       console.error("Linear element is not normalized", Error().stack);
@@ -271,9 +271,9 @@ export class LinearElementEditor {
 
   /**
    * @param id the `elementId` from the instance of this class (so that we can
-   *  statically guarantee this method returns an ExcalidrawLinearElement)
+   *  statically guarantee this method returns an StudyBoardLinearElement)
    */
-  static getElement<T extends ExcalidrawLinearElement>(
+  static getElement<T extends StudyBoardLinearElement>(
     id: InstanceType<typeof LinearElementEditor>["elementId"],
     elementsMap: ElementsMap,
   ): NonDeleted<T> | null {
@@ -467,7 +467,7 @@ export class LinearElementEditor {
       element.startBinding &&
       (elementsMap.get(
         element.startBinding.elementId,
-      ) as ExcalidrawBindableElement | null);
+      ) as StudyBoardBindableElement | null);
     const newLinearElementEditor = {
       ...linearElementEditor,
       customLineAngle,
@@ -690,13 +690,13 @@ export class LinearElementEditor {
       element.startBinding &&
       (elementsMap.get(
         element.startBinding.elementId,
-      ) as ExcalidrawBindableElement | null);
+      ) as StudyBoardBindableElement | null);
     const endBindingElement =
       isBindingElement(element) &&
       element.endBinding &&
       (elementsMap.get(
         element.endBinding.elementId,
-      ) as ExcalidrawBindableElement | null);
+      ) as StudyBoardBindableElement | null);
     const altFocusPointBindableElement =
       endIsSelected && // The "other" end (i.e. "end") is dragged
       startBindingElement &&
@@ -837,7 +837,7 @@ export class LinearElementEditor {
   }
 
   static getEditorMidPoints = (
-    element: ExcalidrawLinearElement,
+    element: StudyBoardLinearElement,
     elementsMap: ElementsMap,
     appState: Pick<ElementsState, "selectedLinearElement" | "zoom">,
   ): (GlobalPoint | null)[] => {
@@ -961,7 +961,7 @@ export class LinearElementEditor {
   };
 
   static isSegmentTooShort<P extends GlobalPoint | LocalPoint>(
-    element: ExcalidrawLinearElement,
+    element: StudyBoardLinearElement,
     startPoint: P,
     endPoint: P,
     index: number,
@@ -1002,7 +1002,7 @@ export class LinearElementEditor {
   }
 
   static getSegmentMidPoint(
-    element: ExcalidrawLinearElement,
+    element: StudyBoardLinearElement,
     index: number,
     elementsMap: ElementsMap,
   ): GlobalPoint {
@@ -1082,7 +1082,7 @@ export class LinearElementEditor {
     scene: Scene,
   ): {
     didAddPoint: boolean;
-    hitElement: NonDeleted<ExcalidrawElement> | null;
+    hitElement: NonDeleted<StudyBoardElement> | null;
     /** the pointer went down on the arrow's label, grabbing it for a drag */
     hitBoundText: boolean;
     linearElementEditor: LinearElementEditor | null;
@@ -1242,7 +1242,7 @@ export class LinearElementEditor {
           : [clickedPointIndex]
         : null;
     let elbowDragEnclosingIds:
-      | readonly ExcalidrawBindableElement["id"][]
+      | readonly StudyBoardBindableElement["id"][]
       | null = null;
     if (
       isElbowArrow(element) &&
@@ -1385,7 +1385,7 @@ export class LinearElementEditor {
 
   /** scene coords */
   static getPointGlobalCoordinates(
-    element: ExcalidrawLinearElement,
+    element: StudyBoardLinearElement,
     p: LocalPoint,
     elementsMap: ElementsMap,
   ): GlobalPoint {
@@ -1403,7 +1403,7 @@ export class LinearElementEditor {
 
   /** scene coords */
   static getPointsGlobalCoordinates(
-    element: ExcalidrawLinearElement,
+    element: StudyBoardLinearElement,
     elementsMap: ElementsMap,
   ): GlobalPoint[] {
     const [x1, y1, x2, y2] = getElementAbsoluteCoords(element, elementsMap);
@@ -1420,7 +1420,7 @@ export class LinearElementEditor {
   }
 
   static getPointAtIndexGlobalCoordinates(
-    element: ExcalidrawLinearElement,
+    element: StudyBoardLinearElement,
     indexMaybeFromEnd: number, // -1 for last element
     elementsMap: ElementsMap,
   ): GlobalPoint {
@@ -1443,7 +1443,7 @@ export class LinearElementEditor {
   }
 
   static pointFromAbsoluteCoords(
-    element: ExcalidrawLinearElement,
+    element: StudyBoardLinearElement,
     absoluteCoords: GlobalPoint,
     elementsMap: ElementsMap,
   ): LocalPoint {
@@ -1470,7 +1470,7 @@ export class LinearElementEditor {
    * Whether the point at `index` is an interactive handle. Elbow arrows only
    * expose their endpoints; their intermediate route points are not draggable.
    */
-  static isPointHandle(element: ExcalidrawLinearElement, index: number) {
+  static isPointHandle(element: StudyBoardLinearElement, index: number) {
     return (
       index >= 0 &&
       (!isElbowArrow(element) ||
@@ -1480,7 +1480,7 @@ export class LinearElementEditor {
   }
 
   static getPointIndexUnderCursor(
-    element: ExcalidrawLinearElement,
+    element: StudyBoardLinearElement,
     elementsMap: ElementsMap,
     zoom: ElementsState["zoom"],
     x: number,
@@ -1508,7 +1508,7 @@ export class LinearElementEditor {
   }
 
   static createPointAt(
-    element: ExcalidrawLinearElement,
+    element: StudyBoardLinearElement,
     elementsMap: ElementsMap,
     scenePointerX: number,
     scenePointerY: number,
@@ -1534,7 +1534,7 @@ export class LinearElementEditor {
    * Also returns normalized x and y coords to account for the normalization
    * of the points.
    */
-  static getNormalizeElementPointsAndCoords(element: ExcalidrawLinearElement) {
+  static getNormalizeElementPointsAndCoords(element: StudyBoardLinearElement) {
     const { points, offsetX, offsetY } = getNormalizedPoints(element);
 
     return {
@@ -1625,7 +1625,7 @@ export class LinearElementEditor {
   }
 
   static deletePoints(
-    element: NonDeleted<ExcalidrawLinearElement>,
+    element: NonDeleted<StudyBoardLinearElement>,
     app: LinearElementEditorHost,
     pointIndices: readonly number[],
   ) {
@@ -1669,7 +1669,7 @@ export class LinearElementEditor {
   }
 
   static addPoints(
-    element: NonDeleted<ExcalidrawLinearElement>,
+    element: NonDeleted<StudyBoardLinearElement>,
     scene: Scene,
     addedPoints: LocalPoint[],
   ) {
@@ -1698,7 +1698,7 @@ export class LinearElementEditor {
   }
 
   static movePoints(
-    element: NonDeleted<ExcalidrawLinearElement>,
+    element: NonDeleted<StudyBoardLinearElement>,
     scene: Scene,
     pointUpdates: PointsPositionUpdates,
     otherUpdates?: {
@@ -1885,7 +1885,7 @@ export class LinearElementEditor {
   }
 
   private static _updatePoints(
-    element: NonDeleted<ExcalidrawLinearElement>,
+    element: NonDeleted<StudyBoardLinearElement>,
     scene: Scene,
     nextPoints: readonly LocalPoint[],
     offsetX: number,
@@ -1952,7 +1952,7 @@ export class LinearElementEditor {
   }
 
   private static _getShiftLockedDelta(
-    element: ExcalidrawLinearElement,
+    element: StudyBoardLinearElement,
     elementsMap: ElementsMap,
     referencePoint: LocalPoint,
     scenePointer: GlobalPoint,
@@ -1999,7 +1999,7 @@ export class LinearElementEditor {
    * segment.
    */
   static getBoundTextElementCenter = (
-    element: ExcalidrawLinearElement,
+    element: StudyBoardLinearElement,
     elementsMap: ElementsMap,
   ): GlobalPoint => {
     if (element.points.length % 2 === 1) {
@@ -2068,7 +2068,7 @@ export class LinearElementEditor {
   }
 
   static getPathLength(
-    element: ExcalidrawLinearElement,
+    element: StudyBoardLinearElement,
     elementsMap: ElementsMap,
   ): number {
     return getLinearElementPathMetrics(element, elementsMap).totalLength;
@@ -2076,7 +2076,7 @@ export class LinearElementEditor {
 
   /** the path parameter (0-1) of the point on the path closest to `point` */
   static getPathParameterAtPoint(
-    element: ExcalidrawLinearElement,
+    element: StudyBoardLinearElement,
     point: GlobalPoint,
     elementsMap: ElementsMap,
   ): number | null {
@@ -2114,7 +2114,7 @@ export class LinearElementEditor {
   }
 
   static getPointAtPathParameter(
-    container: ExcalidrawLinearElement,
+    container: StudyBoardLinearElement,
     pathParameter: number,
     elementsMap: ElementsMap,
   ): GlobalPoint | null {
@@ -2145,8 +2145,8 @@ export class LinearElementEditor {
   }
 
   static getBoundTextElementPosition = (
-    element: ExcalidrawLinearElement,
-    boundTextElement: ExcalidrawTextElementWithContainer,
+    element: StudyBoardLinearElement,
+    boundTextElement: StudyBoardTextElementWithContainer,
     elementsMap: ElementsMap,
   ): { x: number; y: number } => {
     // derived on every hit test, bounds query and render of the label, so
@@ -2179,8 +2179,8 @@ export class LinearElementEditor {
   };
 
   private static computeBoundTextElementPosition = (
-    element: ExcalidrawLinearElement,
-    boundTextElement: ExcalidrawTextElementWithContainer,
+    element: StudyBoardLinearElement,
+    boundTextElement: StudyBoardTextElementWithContainer,
     elementsMap: ElementsMap,
   ): { x: number; y: number } => {
     if (element.points.length < 2) {
@@ -2213,10 +2213,10 @@ export class LinearElementEditor {
   };
 
   static getMinMaxXYWithBoundText = (
-    element: ExcalidrawLinearElement,
+    element: StudyBoardLinearElement,
     elementsMap: ElementsMap,
     elementBounds: Bounds,
-    boundTextElement: ExcalidrawTextElementWithContainer,
+    boundTextElement: StudyBoardTextElementWithContainer,
   ): [number, number, number, number, number, number] => {
     let [x1, y1, x2, y2] = elementBounds;
     const cx = (x1 + x2) / 2;
@@ -2317,7 +2317,7 @@ export class LinearElementEditor {
   };
 
   static getElementAbsoluteCoords = (
-    element: ExcalidrawLinearElement,
+    element: StudyBoardLinearElement,
     elementsMap: ElementsMap,
     includeBoundText: boolean = false,
   ): [number, number, number, number, number, number] => {
@@ -2434,7 +2434,7 @@ export class LinearElementEditor {
   }
 
   static deleteFixedSegment(
-    element: ExcalidrawElbowArrowElement,
+    element: StudyBoardElbowArrowElement,
     scene: Scene,
     index: number,
   ): void {
@@ -2463,8 +2463,8 @@ const pointDraggingUpdates = (
   scenePointerX: number,
   scenePointerY: number,
   elementsMap: NonDeletedSceneElementsMap,
-  element: NonDeleted<ExcalidrawLinearElement>,
-  elements: readonly Ordered<NonDeletedExcalidrawElement>[],
+  element: NonDeleted<StudyBoardLinearElement>,
+  elements: readonly Ordered<NonDeletedStudyBoardElement>[],
   app: LinearElementEditorHost,
   angleLocked: boolean,
   altKey: boolean,
@@ -2473,7 +2473,7 @@ const pointDraggingUpdates = (
   positions: PointsPositionUpdates;
   updates?: PointMoveOtherUpdates;
   inside?: { startInside?: boolean; endInside?: boolean };
-  hit?: NonDeleted<ExcalidrawBindableElement> | null;
+  hit?: NonDeleted<StudyBoardBindableElement> | null;
 } => {
   const naiveDraggingPoints = new Map(
     selectedPointsIndices.map((pointIndex) => {
@@ -2574,7 +2574,7 @@ const pointDraggingUpdates = (
 
     if (element.startBinding) {
       const startBindable = elementsMap.get(element.startBinding.elementId) as
-        | ExcalidrawBindableElement
+        | StudyBoardBindableElement
         | undefined;
       if (startBindable) {
         const startPoint =
@@ -2593,7 +2593,7 @@ const pointDraggingUpdates = (
 
     if (element.endBinding) {
       const endBindable = elementsMap.get(element.endBinding.elementId) as
-        | ExcalidrawBindableElement
+        | StudyBoardBindableElement
         | undefined;
       if (endBindable) {
         const endPoint =
@@ -2761,7 +2761,7 @@ const pointDraggingUpdates = (
     ? end.element ??
       (elementsMap.get(
         nextArrow.endBinding.elementId,
-      )! as ExcalidrawBindableElement)
+      )! as StudyBoardBindableElement)
     : null;
 
   const endLocalPoint =
@@ -2790,7 +2790,7 @@ const pointDraggingUpdates = (
     ? start.element ??
       (elementsMap.get(
         nextArrow.startBinding.elementId,
-      )! as ExcalidrawBindableElement)
+      )! as StudyBoardBindableElement)
     : null;
 
   const startLocalPoint =
@@ -2867,12 +2867,12 @@ type LinearElementPathMetrics = {
 };
 
 const LinearElementPathMetricsCache = new WeakMap<
-  ExcalidrawElement,
-  { version: ExcalidrawElement["version"]; metrics: LinearElementPathMetrics }
+  StudyBoardElement,
+  { version: StudyBoardElement["version"]; metrics: LinearElementPathMetrics }
 >();
 
 function getLinearElementPathMetrics(
-  element: ExcalidrawLinearElement,
+  element: StudyBoardLinearElement,
   elementsMap: ElementsMap,
 ): LinearElementPathMetrics {
   const cached = LinearElementPathMetricsCache.get(element);

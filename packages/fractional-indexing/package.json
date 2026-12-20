@@ -1,5 +1,5 @@
 {
-  "name": "@excalidraw/fractional-indexing",
+  "name": "@studyboard/fractional-indexing",
   "version": "3.3.0",
   "description": "Provides functions for generating ordering strings",
   "type": "module",
@@ -21,8 +21,6 @@
     "order"
   ],
   "homepage": "https://github.com/rocicorp/fractional-indexing#readme",
-  "bugs": "https://github.com/excalidraw/excalidraw/issues",
-  "repository": "https://github.com/excalidraw/excalidraw",
   "author": "arv@rocicorp.dev",
   "license": "CC0-1.0",
   "devDependencies": {
@@ -31,7 +29,7 @@
   },
   "exports": {
     ".": {
-      "excalidraw-source": "./src/index.ts",
+      "studyboard-source": "./src/index.ts",
       "types": "./dist/types/fractional-indexing/src/index.d.ts",
       "development": "./dist/dev/index.js",
       "production": "./dist/prod/index.js",

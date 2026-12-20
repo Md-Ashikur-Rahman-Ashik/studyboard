@@ -1,6 +1,6 @@
-import { pointFrom } from "@excalidraw/math";
+import { pointFrom } from "@studyboard/math";
 
-import type { GlobalPoint } from "@excalidraw/math";
+import type { GlobalPoint } from "@studyboard/math";
 
 /**
  * x and y position of top left corner, x and y position of bottom right corner

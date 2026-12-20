@@ -5,7 +5,7 @@ const { pathToFileURL } = require("url");
 const { build } = require("esbuild");
 const { sassPlugin } = require("esbuild-sass-plugin");
 
-const { parseEnvVariables } = require("../packages/excalidraw/env.cjs");
+const { parseEnvVariables } = require("../packages/studyboard/env.cjs");
 
 const ENV_VARS = {
   development: {
@@ -72,12 +72,12 @@ const getConfig = (outdir) => ({
   assetNames: "[dir]/[name]",
   chunkNames: "[dir]/[name]-[hash]",
   external: [
-    "@excalidraw/common",
-    "@excalidraw/element",
-    "@excalidraw/history",
-    "@excalidraw/math",
-    "@excalidraw/sloppy",
-    "@excalidraw/fractional-indexing",
+    "@studyboard/common",
+    "@studyboard/element",
+    "@studyboard/history",
+    "@studyboard/math",
+    "@studyboard/sloppy",
+    "@studyboard/fractional-indexing",
   ],
   loader: {
     ".woff2": "file",
@@ -109,7 +109,7 @@ const createESMRawBuild = async () => {
     entryPoints: [
       "index.tsx",
       "**/*.chunk.ts",
-      // its own entry (`@excalidraw/excalidraw/fonts/google`), so that the
+      // its own entry (`@studyboard/studyboard/fonts/google`), so that the
       // catalog stays out of the main bundle and loads without the editor
       // (entries are emitted flat, by name)
       { in: "fonts/google/index.ts", out: "fonts-google" },

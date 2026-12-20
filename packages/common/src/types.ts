@@ -1,6 +1,6 @@
 // Basic element and editor types that every package shares. They live here,
 // at the bottom of the package graph, and are re-exported from
-// `@excalidraw/element/types` and `@excalidraw/excalidraw/types`.
+// `@studyboard/element/types` and `@studyboard/studyboard/types`.
 
 import type { FONT_FAMILY, ROUNDNESS } from "./constants";
 import type { MakeBrand, ValueOf } from "./utility-types";

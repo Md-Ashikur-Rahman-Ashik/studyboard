@@ -1,6 +1,6 @@
-import { arrayToMap, findIndex, findLastIndex } from "@excalidraw/common";
+import { arrayToMap, findIndex, findLastIndex } from "@studyboard/common";
 
-import { isFiniteNumber } from "@excalidraw/math";
+import { isFiniteNumber } from "@studyboard/math";
 
 import { isFrameLikeElement } from "./typeChecks";
 import { getElementsInGroup } from "./groups";
@@ -8,10 +8,10 @@ import { syncMovedIndices } from "./fractionalIndex";
 import { getSelectedElements } from "./selection";
 
 import type { Scene } from "./Scene";
-import type { ExcalidrawElement, ExcalidrawFrameLikeElement } from "./types";
+import type { StudyBoardElement, StudyBoardFrameLikeElement } from "./types";
 import type { ElementsState } from "./types";
 
-const isOfTargetFrame = (element: ExcalidrawElement, frameId: string) => {
+const isOfTargetFrame = (element: StudyBoardElement, frameId: string) => {
   return element.frameId === frameId || element.id === frameId;
 };
 
@@ -24,9 +24,9 @@ const isOfTargetFrame = (element: ExcalidrawElement, frameId: string) => {
  * appState.selectedElementsIds
  */
 const getIndicesToMove = (
-  elements: readonly ExcalidrawElement[],
+  elements: readonly StudyBoardElement[],
   appState: Pick<ElementsState, "selectedElementIds">,
-  elementsToBeMoved?: readonly ExcalidrawElement[],
+  elementsToBeMoved?: readonly StudyBoardElement[],
 ) => {
   let selectedIndices: number[] = [];
   let deletedIndices: number[] = [];
@@ -76,8 +76,8 @@ const toContiguousGroups = (array: number[]) => {
  * If no binding present, returns `undefined`.
  */
 const getTargetIndexAccountingForBinding = (
-  nextElement: ExcalidrawElement,
-  elements: readonly ExcalidrawElement[],
+  nextElement: StudyBoardElement,
+  elements: readonly StudyBoardElement[],
   direction: "left" | "right",
   scene: Scene,
 ) => {
@@ -117,8 +117,8 @@ const getTargetIndexAccountingForBinding = (
 };
 
 const getContiguousFrameRangeElements = (
-  allElements: readonly ExcalidrawElement[],
-  frameId: ExcalidrawFrameLikeElement["id"],
+  allElements: readonly StudyBoardElement[],
+  frameId: StudyBoardFrameLikeElement["id"],
 ) => {
   let rangeStart = -1;
   let rangeEnd = -1;
@@ -142,19 +142,19 @@ const getContiguousFrameRangeElements = (
  */
 const getTargetIndex = (
   appState: Pick<ElementsState, "editingGroupId">,
-  elements: readonly ExcalidrawElement[],
+  elements: readonly StudyBoardElement[],
   boundaryIndex: number,
   direction: "left" | "right",
   /**
    * Frame id if moving frame children.
    * If whole frame (including all children) is being moved, supply `null`.
    */
-  containingFrame: ExcalidrawFrameLikeElement["id"] | null,
+  containingFrame: StudyBoardFrameLikeElement["id"] | null,
   scene: Scene,
 ) => {
   const sourceElement = elements[boundaryIndex];
 
-  const indexFilter = (element: ExcalidrawElement) => {
+  const indexFilter = (element: StudyBoardElement) => {
     if (element.isDeleted) {
       return false;
     }
@@ -248,7 +248,7 @@ const getTargetIndex = (
   return candidateIndex;
 };
 
-const getTargetElementsMap = <T extends ExcalidrawElement>(
+const getTargetElementsMap = <T extends StudyBoardElement>(
   elements: readonly T[],
   indices: number[],
 ) => {
@@ -256,12 +256,12 @@ const getTargetElementsMap = <T extends ExcalidrawElement>(
     const element = elements[index];
     acc.set(element.id, element);
     return acc;
-  }, new Map<string, ExcalidrawElement>());
+  }, new Map<string, StudyBoardElement>());
 };
 
 const hasSameElementIds = (
-  prevElements: readonly ExcalidrawElement[],
-  nextElements: readonly ExcalidrawElement[],
+  prevElements: readonly StudyBoardElement[],
+  nextElements: readonly StudyBoardElement[],
 ) => {
   if (prevElements.length !== nextElements.length) {
     console.error(
@@ -270,7 +270,7 @@ const hasSameElementIds = (
     return false;
   }
 
-  const prevElementIdCounts = new Map<ExcalidrawElement["id"], number>();
+  const prevElementIdCounts = new Map<StudyBoardElement["id"], number>();
   for (const element of prevElements) {
     prevElementIdCounts.set(
       element.id,
@@ -293,7 +293,7 @@ const hasSameElementIds = (
 };
 
 const shiftElementsByOne = (
-  elements: readonly ExcalidrawElement[],
+  elements: readonly StudyBoardElement[],
   appState: Pick<ElementsState, "selectedElementIds" | "editingGroupId">,
   direction: "left" | "right",
   scene: Scene,
@@ -308,7 +308,7 @@ const shiftElementsByOne = (
     groupedIndices = groupedIndices.reverse();
   }
 
-  const selectedFrames = new Set<ExcalidrawFrameLikeElement["id"]>(
+  const selectedFrames = new Set<StudyBoardFrameLikeElement["id"]>(
     indicesToMove
       .filter((idx) => isFrameLikeElement(elements[idx]))
       .map((idx) => elements[idx].id),
@@ -379,11 +379,11 @@ const shiftElementsByOne = (
 };
 
 const shiftElementsToEnd = (
-  elements: readonly ExcalidrawElement[],
+  elements: readonly StudyBoardElement[],
   appState: Pick<ElementsState, "selectedElementIds" | "editingGroupId">,
   direction: "left" | "right",
-  containingFrame: ExcalidrawFrameLikeElement["id"] | null,
-  elementsToBeMoved?: readonly ExcalidrawElement[],
+  containingFrame: StudyBoardFrameLikeElement["id"] | null,
+  elementsToBeMoved?: readonly StudyBoardElement[],
 ) => {
   const indicesToMove = getIndicesToMove(elements, appState, elementsToBeMoved);
 
@@ -396,7 +396,7 @@ const shiftElementsToEnd = (
   }
 
   const targetElementsMap = getTargetElementsMap(elements, indicesToMove);
-  const displacedElements: ExcalidrawElement[] = [];
+  const displacedElements: StudyBoardElement[] = [];
 
   let leadingIndex: number | undefined;
   let trailingIndex: number | undefined;
@@ -491,16 +491,16 @@ const shiftElementsToEnd = (
 };
 
 function shiftElementsAccountingForFrames(
-  allElements: readonly ExcalidrawElement[],
+  allElements: readonly StudyBoardElement[],
   appState: Pick<ElementsState, "selectedElementIds" | "editingGroupId">,
   direction: "left" | "right",
   shiftFunction: (
-    elements: readonly ExcalidrawElement[],
+    elements: readonly StudyBoardElement[],
     appState: Pick<ElementsState, "selectedElementIds" | "editingGroupId">,
     direction: "left" | "right",
-    containingFrame: ExcalidrawFrameLikeElement["id"] | null,
-    elementsToBeMoved?: readonly ExcalidrawElement[],
-  ) => ExcalidrawElement[] | readonly ExcalidrawElement[],
+    containingFrame: StudyBoardFrameLikeElement["id"] | null,
+    elementsToBeMoved?: readonly StudyBoardElement[],
+  ) => StudyBoardElement[] | readonly StudyBoardElement[],
 ) {
   const elementsToMove = arrayToMap(
     getSelectedElements(allElements, appState, {
@@ -510,11 +510,11 @@ function shiftElementsAccountingForFrames(
   );
 
   const frameAwareContiguousElementsToMove: {
-    regularElements: ExcalidrawElement[];
-    frameChildren: Map<ExcalidrawFrameLikeElement["id"], ExcalidrawElement[]>;
+    regularElements: StudyBoardElement[];
+    frameChildren: Map<StudyBoardFrameLikeElement["id"], StudyBoardElement[]>;
   } = { regularElements: [], frameChildren: new Map() };
 
-  const fullySelectedFrames = new Set<ExcalidrawFrameLikeElement["id"]>();
+  const fullySelectedFrames = new Set<StudyBoardFrameLikeElement["id"]>();
 
   for (const element of allElements) {
     if (elementsToMove.has(element.id) && isFrameLikeElement(element)) {
@@ -574,7 +574,7 @@ function shiftElementsAccountingForFrames(
 // -----------------------------------------------------------------------------
 
 export const moveOneLeft = (
-  allElements: readonly ExcalidrawElement[],
+  allElements: readonly StudyBoardElement[],
   appState: Pick<ElementsState, "selectedElementIds" | "editingGroupId">,
   scene: Scene,
 ) => {
@@ -582,7 +582,7 @@ export const moveOneLeft = (
 };
 
 export const moveOneRight = (
-  allElements: readonly ExcalidrawElement[],
+  allElements: readonly StudyBoardElement[],
   appState: Pick<ElementsState, "selectedElementIds" | "editingGroupId">,
   scene: Scene,
 ) => {
@@ -590,7 +590,7 @@ export const moveOneRight = (
 };
 
 export const moveAllLeft = (
-  allElements: readonly ExcalidrawElement[],
+  allElements: readonly StudyBoardElement[],
   appState: Pick<ElementsState, "selectedElementIds" | "editingGroupId">,
 ) => {
   return shiftElementsAccountingForFrames(
@@ -602,7 +602,7 @@ export const moveAllLeft = (
 };
 
 export const moveAllRight = (
-  allElements: readonly ExcalidrawElement[],
+  allElements: readonly StudyBoardElement[],
   appState: Pick<ElementsState, "selectedElementIds" | "editingGroupId">,
 ) => {
   return shiftElementsAccountingForFrames(

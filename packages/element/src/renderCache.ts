@@ -1,18 +1,18 @@
 // Cache of rasterized element canvases. Its own module so the shape cache can
 // invalidate it without importing the renderer.
 
-import type { ExcalidrawElement } from "./types";
+import type { StudyBoardElement } from "./types";
 import type { RenderEnvironment } from "./renderEnvironment";
-import type { ExcalidrawTextElement, ExcalidrawImageElement } from "./types";
+import type { StudyBoardTextElement, StudyBoardImageElement } from "./types";
 import type { ElementsState } from "./types";
 
 export const elementWithCanvasCache = new WeakMap<
-  ExcalidrawElement,
-  ExcalidrawElementWithCanvas
+  StudyBoardElement,
+  StudyBoardElementWithCanvas
 >();
 
-export interface ExcalidrawElementWithCanvas {
-  element: ExcalidrawElement | ExcalidrawTextElement;
+export interface StudyBoardElementWithCanvas {
+  element: StudyBoardElement | StudyBoardTextElement;
   canvas: HTMLCanvasElement;
   theme: ElementsState["theme"];
   scale: number;
@@ -22,7 +22,7 @@ export interface ExcalidrawElementWithCanvas {
   zoomValue: ElementsState["zoom"]["value"];
   canvasOffsetX: number;
   canvasOffsetY: number;
-  imageCrop: ExcalidrawImageElement["crop"] | null;
+  imageCrop: StudyBoardImageElement["crop"] | null;
   containingFrameOpacity: number;
   /** the image drawn, `null` for a placeholder or an element that isn't an image */
   image: HTMLImageElement | null;

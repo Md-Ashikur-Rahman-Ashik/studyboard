@@ -12,8 +12,8 @@ const getConfig = (outdir) => ({
   entryNames: "[name]",
   assetNames: "[dir]/[name]",
   // resolve workspace packages (linked through node_modules) to their
-  // sources: see the "excalidraw-source" condition in their `exports`
-  conditions: ["excalidraw-source"],
+  // sources: see the "studyboard-source" condition in their `exports`
+  conditions: ["studyboard-source"],
 });
 
 function buildDev(config) {

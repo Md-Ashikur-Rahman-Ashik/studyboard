@@ -1,13 +1,13 @@
-import type { LinearElementEditor } from "@excalidraw/element";
+import type { LinearElementEditor } from "@studyboard/element";
 
 import type {
   ElementsState,
   SceneElementsMap,
-} from "@excalidraw/element/types";
+} from "@studyboard/element/types";
 
 /**
  * The part of the editor state the store and history read and write.
- * The editor's `AppState` (`@excalidraw/excalidraw/types`) extends it.
+ * The editor's `AppState` (`@studyboard/studyboard/types`) extends it.
  */
 export type HistoryAppState = Pick<
   ElementsState,

@@ -1,4 +1,4 @@
-import { invariant, isTransparent, type Bounds } from "@excalidraw/common";
+import { invariant, isTransparent, type Bounds } from "@studyboard/common";
 import {
   curveIntersectLineSegment,
   isPointWithinBounds,
@@ -12,12 +12,12 @@ import {
   vectorFromPoint,
   vectorNormalize,
   vectorScale,
-} from "@excalidraw/math";
+} from "@studyboard/math";
 
 import {
   ellipse,
   ellipseSegmentInterceptPoints,
-} from "@excalidraw/math/ellipse";
+} from "@studyboard/math/ellipse";
 
 import type {
   Curve,
@@ -25,7 +25,7 @@ import type {
   LineSegment,
   LocalPoint,
   Radians,
-} from "@excalidraw/math";
+} from "@studyboard/math";
 
 import { isPathALoop } from "./utils";
 import { ellipseArcIncludesAngle } from "./ellipseArc";
@@ -70,24 +70,24 @@ import { getFreedrawFillPolygon, getFreedrawMaxStrokeRadius } from "./shape";
 
 import type {
   ElementsMap,
-  ExcalidrawBindableElement,
-  ExcalidrawDiamondElement,
-  ExcalidrawElement,
-  ExcalidrawEllipseArcElement,
-  ExcalidrawEllipseElement,
-  ExcalidrawFreeDrawElement,
-  ExcalidrawLinearElement,
-  ExcalidrawRectanguloidElement,
+  StudyBoardBindableElement,
+  StudyBoardDiamondElement,
+  StudyBoardElement,
+  StudyBoardEllipseArcElement,
+  StudyBoardEllipseElement,
+  StudyBoardFreeDrawElement,
+  StudyBoardLinearElement,
+  StudyBoardRectanguloidElement,
   FixedPointBinding,
   NonDeleted,
-  NonDeletedExcalidrawElement,
+  NonDeletedStudyBoardElement,
   NonDeletedSceneElementsMap,
   Ordered,
 } from "./types";
 import type { FrameNameBounds } from "./types";
 import type { ElementsState } from "./types";
 
-export const shouldTestInside = (element: ExcalidrawElement) => {
+export const shouldTestInside = (element: StudyBoardElement) => {
   if (element.type === "arrow") {
     return false;
   }
@@ -111,7 +111,7 @@ export const shouldTestInside = (element: ExcalidrawElement) => {
 
 export type HitTestArgs = {
   point: GlobalPoint;
-  element: ExcalidrawElement;
+  element: StudyBoardElement;
   threshold: number;
   elementsMap: ElementsMap;
   frameNameBound?: FrameNameBounds | null;
@@ -119,11 +119,11 @@ export type HitTestArgs = {
 };
 
 let cachedPoint: GlobalPoint | null = null;
-let cachedElement: WeakRef<ExcalidrawElement> | null = null;
+let cachedElement: WeakRef<StudyBoardElement> | null = null;
 // The ellipse's arc the result was cached for. Elements are mutated in
 // place, which the version check below can't see (it compares the element
 // with itself), and a changed arc changes what is hit at a point.
-let cachedArc: ExcalidrawEllipseElement["arc"] | undefined;
+let cachedArc: StudyBoardEllipseElement["arc"] | undefined;
 let cachedThreshold: number = Infinity;
 let cachedHit: boolean = false;
 let cachedOverrideShouldTestInside = false;
@@ -252,7 +252,7 @@ const isPointInRotatedBounds = (
 
 export const hitElementBoundingBox = (
   point: GlobalPoint,
-  element: ExcalidrawElement,
+  element: StudyBoardElement,
   elementsMap: ElementsMap,
   tolerance = 0,
 ) => {
@@ -276,7 +276,7 @@ export const hitElementBoundingBoxOnly = (
 
 export const hitElementBoundText = (
   point: GlobalPoint,
-  element: ExcalidrawElement,
+  element: StudyBoardElement,
   elementsMap: ElementsMap,
   threshold = 0,
 ): boolean => {
@@ -297,7 +297,7 @@ export const hitElementBoundText = (
 // Frame children are clipped to their enclosing frame, so a point outside
 // the frame cannot hit them
 const isPointClippedByEnclosingFrame = (
-  element: ExcalidrawElement,
+  element: StudyBoardElement,
   point: Readonly<GlobalPoint>,
   elementsMap: ElementsMap,
 ) => {
@@ -315,7 +315,7 @@ const isPointClippedByEnclosingFrame = (
 };
 
 const bindableElementBorderDistanceIfClose = (
-  element: NonDeleted<ExcalidrawBindableElement>,
+  element: NonDeleted<StudyBoardBindableElement>,
   point: GlobalPoint,
   elementsMap: ElementsMap,
   tolerance: number = 0,
@@ -353,7 +353,7 @@ const bindableElementBorderDistanceIfClose = (
  */
 export const isPointInBindingArea = (
   point: GlobalPoint,
-  element: NonDeleted<ExcalidrawBindableElement>,
+  element: NonDeleted<StudyBoardBindableElement>,
   elementsMap: ElementsMap,
   zoom: ElementsState["zoom"],
 ) => {
@@ -369,7 +369,7 @@ export const isPointInBindingArea = (
 };
 
 type BindingCandidate = {
-  element: NonDeleted<ExcalidrawBindableElement>;
+  element: NonDeleted<StudyBoardBindableElement>;
   /** distance to the outline: positive inside, negative outside */
   distance: number;
 };
@@ -379,7 +379,7 @@ type BindingCandidate = {
  * text label's. Images count as opaque, and frames once they support a
  * background.
  */
-export const isOpaqueForBinding = (element: ExcalidrawElement) =>
+export const isOpaqueForBinding = (element: StudyBoardElement) =>
   isImageElement(element) ||
   (hasBackground(element.type) && !isTransparent(element.backgroundColor));
 
@@ -391,7 +391,7 @@ export const isOpaqueForBinding = (element: ExcalidrawElement) =>
  */
 const getBindingCandidates = (
   point: Readonly<GlobalPoint>,
-  elements: readonly Ordered<NonDeletedExcalidrawElement>[],
+  elements: readonly Ordered<NonDeletedStudyBoardElement>[],
   elementsMap: NonDeletedSceneElementsMap,
   zoom: ElementsState["zoom"],
 ): BindingCandidate[] => {
@@ -399,7 +399,7 @@ const getBindingCandidates = (
   const candidates: BindingCandidate[] = [];
   // A frame's children sit just below it in z-order, so a frame's background
   // can't end the search: it only hides the non-children behind it
-  let occludingFrameId: ExcalidrawElement["id"] | null = null;
+  let occludingFrameId: StudyBoardElement["id"] | null = null;
   // We need to do hit testing from front (end of the array) to back (beginning of the array)
   // because array is ordered from lower z-index to highest and we want element z-index
   // with higher z-index
@@ -459,7 +459,7 @@ const getBindingCandidates = (
  */
 export const isPointInsideBindable = (
   point: Readonly<GlobalPoint>,
-  element: ExcalidrawBindableElement,
+  element: StudyBoardBindableElement,
   elementsMap: ElementsMap,
 ) =>
   !isPointClippedByEnclosingFrame(element, point, elementsMap) &&
@@ -472,11 +472,11 @@ export const isPointInsideBindable = (
  */
 const getEnclosingBindableElements = (
   point: Readonly<GlobalPoint>,
-  elements: readonly Ordered<NonDeletedExcalidrawElement>[],
+  elements: readonly Ordered<NonDeletedStudyBoardElement>[],
   elementsMap: NonDeletedSceneElementsMap,
-): ExcalidrawBindableElement[] => {
-  const enclosing: ExcalidrawBindableElement[] = [];
-  let occludingFrameId: ExcalidrawElement["id"] | null = null;
+): StudyBoardBindableElement[] => {
+  const enclosing: StudyBoardBindableElement[] = [];
+  let occludingFrameId: StudyBoardElement["id"] | null = null;
   for (let index = elements.length - 1; index >= 0; --index) {
     const element = elements[index];
     if (occludingFrameId && element.frameId !== occludingFrameId) {
@@ -515,10 +515,10 @@ const getEnclosingBindableElements = (
 export const getElbowDragEnclosingIds = (
   point: Readonly<GlobalPoint>,
   draggedBinding: FixedPointBinding | null,
-  elements: readonly Ordered<NonDeletedExcalidrawElement>[],
+  elements: readonly Ordered<NonDeletedStudyBoardElement>[],
   elementsMap: NonDeletedSceneElementsMap,
   zoom: ElementsState["zoom"],
-): readonly ExcalidrawBindableElement["id"][] | null => {
+): readonly StudyBoardBindableElement["id"][] | null => {
   const candidates = getEnclosingBindableElements(point, elements, elementsMap);
   // PERF: Skip the hit test below when nothing encloses the point (e.g. a
   // gesture starting on empty canvas)
@@ -549,20 +549,20 @@ export const getElbowDragEnclosingIds = (
  */
 export const getAllHoveredElementAtPoint = (
   point: Readonly<GlobalPoint>,
-  elements: readonly Ordered<NonDeletedExcalidrawElement>[],
+  elements: readonly Ordered<NonDeletedStudyBoardElement>[],
   elementsMap: NonDeletedSceneElementsMap,
   zoom: ElementsState["zoom"],
-): NonDeleted<ExcalidrawBindableElement>[] =>
+): NonDeleted<StudyBoardBindableElement>[] =>
   getBindingCandidates(point, elements, elementsMap, zoom).map(
     ({ element }) => element,
   );
 
 export const getHoveredElementForBinding = (
   point: Readonly<GlobalPoint>,
-  elements: readonly Ordered<NonDeletedExcalidrawElement>[],
+  elements: readonly Ordered<NonDeletedStudyBoardElement>[],
   elementsMap: NonDeletedSceneElementsMap,
   zoom: ElementsState["zoom"],
-): NonDeleted<ExcalidrawBindableElement> | null => {
+): NonDeleted<StudyBoardBindableElement> | null => {
   const candidates = getBindingCandidates(point, elements, elementsMap, zoom);
 
   if (candidates.length === 0) {
@@ -616,7 +616,7 @@ export const getHoveredElementForBinding = (
  * @returns
  */
 export const intersectElementWithLineSegment = (
-  element: ExcalidrawElement,
+  element: StudyBoardElement,
   elementsMap: ElementsMap,
   line: LineSegment<GlobalPoint>,
   offset: number = 0,
@@ -758,7 +758,7 @@ const lineIntersections = (
 };
 
 const intersectLinearOrFreeDrawWithLineSegment = (
-  element: ExcalidrawLinearElement | ExcalidrawFreeDrawElement,
+  element: StudyBoardLinearElement | StudyBoardFreeDrawElement,
   segment: LineSegment<GlobalPoint>,
   elementsMap: ElementsMap,
   onlyFirst = false,
@@ -813,7 +813,7 @@ const intersectLinearOrFreeDrawWithLineSegment = (
 };
 
 const intersectRectanguloidWithLineSegment = (
-  element: ExcalidrawRectanguloidElement,
+  element: StudyBoardRectanguloidElement,
   elementsMap: ElementsMap,
   segment: LineSegment<GlobalPoint>,
   offset: number = 0,
@@ -872,7 +872,7 @@ const intersectRectanguloidWithLineSegment = (
  * @returns
  */
 const intersectDiamondWithLineSegment = (
-  element: ExcalidrawDiamondElement,
+  element: StudyBoardDiamondElement,
   elementsMap: ElementsMap,
   l: LineSegment<GlobalPoint>,
   offset: number = 0,
@@ -921,7 +921,7 @@ const intersectDiamondWithLineSegment = (
  * them, as one towards the centre often is, can miss both.)
  */
 const intersectEllipseArcWithLineSegment = (
-  element: ExcalidrawEllipseArcElement,
+  element: StudyBoardEllipseArcElement,
   elementsMap: ElementsMap,
   l: LineSegment<GlobalPoint>,
   offset: number = 0,
@@ -972,7 +972,7 @@ const intersectEllipseArcWithLineSegment = (
  * @returns
  */
 const intersectEllipseWithLineSegment = (
-  element: ExcalidrawEllipseElement,
+  element: StudyBoardEllipseElement,
   elementsMap: ElementsMap,
   l: LineSegment<GlobalPoint>,
   offset: number = 0,
@@ -998,7 +998,7 @@ const intersectEllipseWithLineSegment = (
  */
 const isPointOnElementOutline = (
   point: GlobalPoint,
-  element: ExcalidrawElement,
+  element: StudyBoardElement,
   elementsMap: ElementsMap,
   tolerance = 1,
 ) => distanceToElement(element, elementsMap, point) <= tolerance;
@@ -1012,7 +1012,7 @@ const isPointOnElementOutline = (
  */
 export const isPointInElement = (
   point: GlobalPoint,
-  element: ExcalidrawElement,
+  element: StudyBoardElement,
   elementsMap: ElementsMap,
 ) => {
   if (
@@ -1081,13 +1081,13 @@ export const isPointInElement = (
 };
 
 export const isBindableElementInsideOtherBindable = (
-  innerElement: ExcalidrawBindableElement,
-  outerElement: ExcalidrawBindableElement,
+  innerElement: StudyBoardBindableElement,
+  outerElement: StudyBoardBindableElement,
   elementsMap: ElementsMap,
 ): boolean => {
   // Get corner points of the inner element based on its type
   const getCornerPoints = (
-    element: ExcalidrawElement,
+    element: StudyBoardElement,
     offset: number,
   ): GlobalPoint[] => {
     const { x, y, width, height, angle } = element;

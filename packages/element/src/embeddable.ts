@@ -3,9 +3,9 @@ import {
   VERTICAL_ALIGN,
   escapeDoubleQuotes,
   getFontString,
-} from "@excalidraw/common";
+} from "@studyboard/common";
 
-import type { MarkRequired } from "@excalidraw/common/utility-types";
+import type { MarkRequired } from "@studyboard/common/utility-types";
 
 import { newTextElement } from "./newElement";
 import { wrapText } from "./textWrapping";
@@ -13,9 +13,9 @@ import { isIframeElement } from "./typeChecks";
 
 import type { RenderEnvironment } from "./renderEnvironment";
 import type {
-  ExcalidrawIframeLikeElement,
+  StudyBoardIframeLikeElement,
   IframeData,
-  NonDeletedExcalidrawElement,
+  NonDeletedStudyBoardElement,
 } from "./types";
 import type { EmbeddableValidator } from "./types";
 
@@ -143,7 +143,6 @@ const ALLOWED_DOMAINS = new Set([
   "player.vimeo.com",
   "drive.google.com",
   "figma.com",
-  "link.excalidraw.com",
   "gist.github.com",
   "twitter.com",
   "x.com",
@@ -432,9 +431,9 @@ export const getEmbedLink = (
 };
 
 export const createPlaceholderEmbeddableLabel = (
-  element: ExcalidrawIframeLikeElement,
+  element: StudyBoardIframeLikeElement,
   renderEnvironment?: RenderEnvironment,
-): NonDeletedExcalidrawElement => {
+): NonDeletedStudyBoardElement => {
   let text: string;
   if (isIframeElement(element)) {
     text = "IFrame element";

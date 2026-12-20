@@ -1,29 +1,29 @@
 import React, { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 
-import "@excalidraw/excalidraw/index.css";
+import "@studyboard/studyboard/index.css";
 
-import type * as TExcalidraw from "@excalidraw/excalidraw";
+import type * as TStudyBoard from "@studyboard/studyboard";
 
 import App from "./components/ExampleApp";
 
 declare global {
   interface Window {
-    ExcalidrawLib: typeof TExcalidraw;
+    StudyBoardLib: typeof TStudyBoard;
   }
 }
 
 const rootElement = document.getElementById("root")!;
 const root = createRoot(rootElement);
-const { Excalidraw } = window.ExcalidrawLib;
+const { StudyBoard } = window.StudyBoardLib;
 root.render(
   <StrictMode>
     <App
-      appTitle={"Excalidraw Example"}
+      appTitle={"StudyBoard Example"}
       useCustom={(api: any, args?: any[]) => {}}
-      excalidrawLib={window.ExcalidrawLib}
+      studyboardLib={window.StudyBoardLib}
     >
-      <Excalidraw />
+      <StudyBoard />
     </App>
   </StrictMode>,
 );

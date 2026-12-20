@@ -1,0 +1,16 @@
+[
+  {
+    "path": "dist/studyboard.production.min.js",
+    "limit": "340 kB"
+  },
+  {
+    "path": "dist/studyboard-assets/locales",
+    "name": "dist/studyboard-assets/locales",
+    "limit": "290 kB"
+  },
+  {
+    "path": "dist/studyboard-assets/vendor-*.js",
+    "name": "dist/studyboard-assets/vendor*.js",
+    "limit": "900 kB"
+  }
+]

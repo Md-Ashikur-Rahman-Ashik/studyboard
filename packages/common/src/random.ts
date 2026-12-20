@@ -1,5 +1,5 @@
 import { nanoid } from "nanoid";
-import { Random } from "@excalidraw/math";
+import { Random } from "@studyboard/math";
 
 import { isTestEnv } from "./utils";
 

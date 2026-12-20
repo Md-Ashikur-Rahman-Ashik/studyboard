@@ -1,6 +1,6 @@
 // How an update is captured by the history store (undoable or not).
 
-import type { ValueOf } from "@excalidraw/common/utility-types";
+import type { ValueOf } from "@studyboard/common/utility-types";
 
 export const CaptureUpdateAction = {
   /**

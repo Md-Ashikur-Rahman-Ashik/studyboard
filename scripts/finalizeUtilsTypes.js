@@ -1,9 +1,9 @@
-// Runs at the end of the `@excalidraw/utils` build.
+// Runs at the end of the `@studyboard/utils` build.
 //
 // The package bundles the other workspace packages instead of depending on
 // them, so its type declarations can't refer to them by name either: without
 // them installed, TypeScript silently turns what they type into `any`. This
-// points `@excalidraw/<package>` at the copies of their declarations, which the
+// points `@studyboard/<package>` at the copies of their declarations, which the
 // package's tsconfig emits into `dist/types`.
 const fs = require("fs");
 const path = require("path");
@@ -13,7 +13,7 @@ const ts = require("typescript");
 const PACKAGES_DIR = path.resolve(__dirname, "../packages");
 const TYPES_DIR = path.join(PACKAGES_DIR, "utils/dist/types");
 
-const INTERNAL_SPECIFIER = /^@excalidraw\/([^/]+)(?:\/(.+))?$/;
+const INTERNAL_SPECIFIER = /^@studyboard\/([^/]+)(?:\/(.+))?$/;
 
 const resolveDeclaration = ([, name, subpath = "index"]) =>
   [

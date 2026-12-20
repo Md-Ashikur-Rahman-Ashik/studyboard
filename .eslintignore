@@ -5,7 +5,7 @@ package-lock.json
 firebase/
 dist/
 public/workbox
-packages/excalidraw/types
+packages/studyboard/types
 scripts/examples/**/public
 dev-dist
 coverage

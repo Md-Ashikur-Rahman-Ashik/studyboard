@@ -8,8 +8,8 @@
           {
             "patterns": [
               {
-                "group": ["../../excalidraw", "../../../packages/excalidraw", "@excalidraw/excalidraw"],
-                "message": "Do not import from '@excalidraw/excalidraw' package anything but types, as this package must be independent.",
+                "group": ["../../studyboard", "../../../packages/studyboard", "@studyboard/studyboard"],
+                "message": "Do not import from '@studyboard/studyboard' package anything but types, as this package must be independent.",
                 "allowTypeImports": true
               }
             ]

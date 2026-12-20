@@ -1,6 +1,6 @@
 /**
  * Generates the Google Fonts catalog shipped with the package
- * (`packages/excalidraw/fonts/google/catalog.json`), which the Google font
+ * (`packages/studyboard/fonts/google/catalog.json`), which the Google font
  * resolver reads its family names and metrics from.
  *
  *   yarn gen:google-fonts             # add newly offered families, report drift
@@ -68,7 +68,7 @@ const wawoff2 = require("wawoff2");
 
 const CATALOG_PATH = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
-  "../packages/excalidraw/fonts/google/catalog.json",
+  "../packages/studyboard/fonts/google/catalog.json",
 );
 
 const METADATA_URL = "https://fonts.google.com/metadata/fonts";

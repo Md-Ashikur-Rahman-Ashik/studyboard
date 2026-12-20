@@ -1,6 +1,6 @@
 import { vi } from "vitest";
 
-// Import directly to avoid the @excalidraw/common throttleRAF mock from setupTests.ts.
+// Import directly to avoid the @studyboard/common throttleRAF mock from setupTests.ts.
 import { throttleRAF } from "./utils";
 
 import {
@@ -17,7 +17,7 @@ import {
 
 type RafCallback = FrameRequestCallback;
 
-describe("@excalidraw/common/utils", () => {
+describe("@studyboard/common/utils", () => {
   describe("isDeepEqual", () => {
     it("compares arrays and plain objects by content, at any depth", () => {
       expect(

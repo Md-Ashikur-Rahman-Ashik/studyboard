@@ -1,4 +1,4 @@
-import { rough } from "@excalidraw/sloppy";
+import { rough } from "@studyboard/sloppy";
 import {
   arrayToMap,
   type Bounds,
@@ -6,7 +6,7 @@ import {
   rescalePoints,
   sizeOf,
   getCenterForBounds,
-} from "@excalidraw/common";
+} from "@studyboard/common";
 import {
   clamp,
   degreesToRadians,
@@ -18,7 +18,7 @@ import {
   vectorDot,
   vectorFromPoint,
   pointsOnBezierCurves,
-} from "@excalidraw/math";
+} from "@studyboard/math";
 
 import type {
   Curve,
@@ -27,12 +27,12 @@ import type {
   LineSegment,
   LocalPoint,
   Radians,
-} from "@excalidraw/math";
-import type { Mutable } from "@excalidraw/common/utility-types";
+} from "@studyboard/math";
+import type { Mutable } from "@studyboard/common/utility-types";
 
-import type { Drawable, Op } from "@excalidraw/sloppy";
+import type { Drawable, Op } from "@studyboard/sloppy";
 
-import type { RoughPoint } from "@excalidraw/sloppy";
+import type { RoughPoint } from "@studyboard/sloppy";
 
 import { getCurvePathOps, type GeometricShape } from "./geometricShapes";
 
@@ -50,7 +50,7 @@ import {
   isLinearElement,
   isLineElement,
   isTextElement,
-  isExcalidrawElement,
+  isStudyBoardElement,
 } from "./typeChecks";
 import { getElementShape } from "./shape";
 import {
@@ -69,30 +69,30 @@ import type {
   CardinalityArrowhead,
   ElementsMap,
   ElementsMapOrArray,
-  ExcalidrawElement,
-  ExcalidrawEllipseElement,
-  ExcalidrawFreeDrawElement,
-  ExcalidrawLinearElement,
-  ExcalidrawRectanguloidElement,
-  ExcalidrawTextElementWithContainer,
+  StudyBoardElement,
+  StudyBoardEllipseElement,
+  StudyBoardFreeDrawElement,
+  StudyBoardLinearElement,
+  StudyBoardRectanguloidElement,
+  StudyBoardTextElementWithContainer,
   NonDeleted,
-  NonDeletedExcalidrawElement,
+  NonDeletedStudyBoardElement,
 } from "./types";
 import type { ElementsState } from "./types";
 
-// moved to @excalidraw/common; re-exported for existing importers
-export { getCenterForBounds } from "@excalidraw/common";
+// moved to @studyboard/common; re-exported for existing importers
+export { getCenterForBounds } from "@studyboard/common";
 /**
  * this file defines pure geometric shapes
  *
  * for instance, a cubic bezier curve is specified by its four control points and
  * an ellipse is defined by its center, angle, semi major axis and semi minor axis
- * (but in semi-width and semi-height so it's more relevant to Excalidraw)
+ * (but in semi-width and semi-height so it's more relevant to StudyBoard)
  *
  * the idea with pure shapes is so that we can provide collision and other geoemtric methods not depending on
- * the specifics of roughjs or elements in Excalidraw; instead, we can focus on the pure shapes themselves
+ * the specifics of roughjs or elements in StudyBoard; instead, we can focus on the pure shapes themselves
  *
- * also included in this file are methods for converting an Excalidraw element or a Drawable from roughjs
+ * also included in this file are methods for converting an StudyBoard element or a Drawable from roughjs
  * to pure shapes
  */
 
@@ -115,22 +115,22 @@ export type SceneBounds = readonly [
 
 export class ElementBounds {
   private static boundsCache = new WeakMap<
-    ExcalidrawElement,
+    StudyBoardElement,
     {
       bounds: Bounds;
-      version: ExcalidrawElement["version"];
+      version: StudyBoardElement["version"];
     }
   >();
   private static nonRotatedBoundsCache = new WeakMap<
-    ExcalidrawElement,
+    StudyBoardElement,
     {
       bounds: Bounds;
-      version: ExcalidrawElement["version"];
+      version: StudyBoardElement["version"];
     }
   >();
 
   static getBounds(
-    element: ExcalidrawElement,
+    element: StudyBoardElement,
     elementsMap: ElementsMap,
     nonRotated: boolean = false,
   ) {
@@ -176,7 +176,7 @@ export class ElementBounds {
   }
 
   private static calculateBounds(
-    element: ExcalidrawElement,
+    element: StudyBoardElement,
     elementsMap: ElementsMap,
   ): Bounds {
     let bounds: Bounds;
@@ -275,7 +275,7 @@ export class ElementBounds {
 // If the element is created from right to left, the width is going to be negative
 // This set of functions retrieves the absolute position of the 4 points.
 export const getElementAbsoluteCoords = (
-  element: ExcalidrawElement,
+  element: StudyBoardElement,
   elementsMap: ElementsMap,
   includeBoundText: boolean = false,
 ): [number, number, number, number, number, number] => {
@@ -294,7 +294,7 @@ export const getElementAbsoluteCoords = (
     if (isArrowElement(container)) {
       const { x, y } = LinearElementEditor.getBoundTextElementPosition(
         container,
-        element as ExcalidrawTextElementWithContainer,
+        element as StudyBoardTextElementWithContainer,
         elementsMap,
       );
       return [
@@ -328,7 +328,7 @@ export const getElementAbsoluteCoords = (
  * Uses helpers from /math
  */
 export const getElementLineSegments = (
-  element: ExcalidrawElement,
+  element: StudyBoardElement,
   elementsMap: ElementsMap,
 ): LineSegment<GlobalPoint>[] => {
   const shape = getElementShape(element, elementsMap);
@@ -417,7 +417,7 @@ export const getElementLineSegments = (
     }
     return segments;
   } else if (shape.type === "ellipse") {
-    return getSegmentsOnEllipse(element as ExcalidrawEllipseElement);
+    return getSegmentsOnEllipse(element as StudyBoardEllipseElement);
   }
 
   const [nw, ne, sw, se, , , w, e] = (
@@ -446,8 +446,8 @@ export const getElementLineSegments = (
 };
 
 const _isRectanguloidElement = (
-  element: ExcalidrawElement,
-): element is ExcalidrawRectanguloidElement => {
+  element: StudyBoardElement,
+): element is StudyBoardRectanguloidElement => {
   return (
     element != null &&
     (element.type === "rectangle" ||
@@ -510,7 +510,7 @@ const getSegmentsOnCurve = (
  * selecting goes by what's there to see.
  */
 export const getElementVisibleBounds = (
-  element: ExcalidrawElement,
+  element: StudyBoardElement,
   elementsMap: ElementsMap,
 ): Bounds => {
   if (!isEllipseArcElement(element)) {
@@ -529,7 +529,7 @@ export const getElementVisibleBounds = (
 };
 
 const getSegmentsOnEllipse = (
-  ellipse: ExcalidrawEllipseElement,
+  ellipse: StudyBoardEllipseElement,
 ): LineSegment<GlobalPoint>[] => {
   const center = pointFrom<GlobalPoint>(
     ellipse.x + ellipse.width / 2,
@@ -576,7 +576,7 @@ const getSegmentsOnEllipse = (
 /**
  * Scene -> Scene coords, but in x1,x2,y1,y2 format.
  *
- * Rectangle here means any rectangular frame, not an excalidraw element.
+ * Rectangle here means any rectangular frame, not an studyboard element.
  */
 export const getRectangleBoxAbsoluteCoords = (boxSceneCoords: RectangleBox) => {
   return [
@@ -589,7 +589,7 @@ export const getRectangleBoxAbsoluteCoords = (boxSceneCoords: RectangleBox) => {
   ];
 };
 
-export const getDiamondPoints = (element: ExcalidrawElement) => {
+export const getDiamondPoints = (element: StudyBoardElement) => {
   // Here we add +1 to avoid these numbers to be 0
   // otherwise rough.js will throw an error complaining about it
   const topX = Math.floor(element.width / 2) + 1;
@@ -767,7 +767,7 @@ export const getBoundsFromPoints = <P extends GlobalPoint | LocalPoint>(
 };
 
 const getFreeDrawElementAbsoluteCoords = (
-  element: ExcalidrawFreeDrawElement,
+  element: StudyBoardFreeDrawElement,
 ): [number, number, number, number, number, number] => {
   const [minX, minY, maxX, maxY] = getBoundsFromPoints(element.points);
   const x1 = minX + element.x;
@@ -846,7 +846,7 @@ export const getArrowheadAngle = (
  * @returns null if there's no previous segment
  */
 const getArrowheadCorner = (
-  element: ExcalidrawLinearElement,
+  element: StudyBoardLinearElement,
   position: "start" | "end",
 ) => {
   const { points } = element;
@@ -973,7 +973,7 @@ const getCardinalityMarkerScale = (
  * @returns 0 if the arrowhead shouldn't grow
  */
 const getArrowheadSizeBeyondLastSegment = (
-  element: ExcalidrawLinearElement,
+  element: StudyBoardLinearElement,
   position: "start" | "end",
   arrowhead: Arrowhead,
 ): number => {
@@ -1054,7 +1054,7 @@ const getArrowheadSizeBeyondLastSegment = (
 };
 
 export const getArrowheadPoints = (
-  element: ExcalidrawLinearElement,
+  element: StudyBoardLinearElement,
   shape: Drawable[],
   position: "start" | "end",
   arrowhead: Arrowhead,
@@ -1229,7 +1229,7 @@ export const getArrowheadPoints = (
 
 // TODO reuse shape.ts
 const generateLinearElementShape = (
-  element: ExcalidrawLinearElement,
+  element: StudyBoardLinearElement,
 ): Drawable => {
   const generator = rough.generator();
   const options = generateRoughOptions(element);
@@ -1251,7 +1251,7 @@ const generateLinearElementShape = (
 };
 
 const getLinearElementRotatedBounds = (
-  element: ExcalidrawLinearElement,
+  element: StudyBoardLinearElement,
   cx: number,
   cy: number,
   elementsMap: ElementsMap,
@@ -1314,7 +1314,7 @@ const getLinearElementRotatedBounds = (
 };
 
 export const getElementBounds = (
-  element: ExcalidrawElement,
+  element: StudyBoardElement,
   elementsMap: ElementsMap,
   nonRotated: boolean = false,
 ): Bounds => {
@@ -1348,7 +1348,7 @@ export const getCommonBounds = (
 };
 
 export const getDraggedElementsBounds = (
-  elements: readonly NonDeletedExcalidrawElement[],
+  elements: readonly NonDeletedStudyBoardElement[],
   dragOffset: { x: number; y: number },
 ) => {
   const [minX, minY, maxX, maxY] = getCommonBounds(elements);
@@ -1361,7 +1361,7 @@ export const getDraggedElementsBounds = (
 };
 
 export const getResizedElementAbsoluteCoords = (
-  element: ExcalidrawElement,
+  element: StudyBoardElement,
   nextWidth: number,
   nextHeight: number,
   normalizePoints: boolean,
@@ -1411,7 +1411,7 @@ export const getResizedElementAbsoluteCoords = (
 };
 
 export const getElementPointsCoords = (
-  element: ExcalidrawLinearElement,
+  element: StudyBoardLinearElement,
   points: readonly (readonly [number, number])[],
 ): Bounds => {
   // This might be computationally heavey
@@ -1446,8 +1446,8 @@ export interface BoundingBox {
 
 export const getCommonBoundingBox = (
   elements:
-    | readonly ExcalidrawElement[]
-    | readonly NonDeleted<ExcalidrawElement>[],
+    | readonly StudyBoardElement[]
+    | readonly NonDeleted<StudyBoardElement>[],
 ): BoundingBox => {
   const [minX, minY, maxX, maxY] = getCommonBounds(elements);
   return {
@@ -1487,7 +1487,7 @@ export const getVisibleSceneBounds = ({
  * Get the axis-aligned bounding box for a given element
  */
 export const aabbForElement = (
-  element: Readonly<ExcalidrawElement>,
+  element: Readonly<StudyBoardElement>,
   elementsMap: ElementsMap,
   offset?: [number, number, number, number],
 ) => {
@@ -1604,7 +1604,7 @@ export const boundsContainBounds = (outerBounds: Bounds, innerBounds: Bounds) =>
  * It can be used to get elements overlapping a selection box, for example.
  *
  */
-export const elementsOverlappingBBox = <T extends ExcalidrawElement>({
+export const elementsOverlappingBBox = <T extends StudyBoardElement>({
   elements,
   elementsMap,
   bounds,
@@ -1616,7 +1616,7 @@ export const elementsOverlappingBBox = <T extends ExcalidrawElement>({
 }: {
   elements: readonly T[];
   elementsMap?: ElementsMap;
-  bounds: Bounds | ExcalidrawElement;
+  bounds: Bounds | StudyBoardElement;
   /**
    * - overlap: elements overlapping or inside bounds
    * - contain: elements inside bounds
@@ -1635,7 +1635,7 @@ export const elementsOverlappingBBox = <T extends ExcalidrawElement>({
   if (!elementsMap) {
     elementsMap = arrayToMap(elements) as ElementsMap;
   }
-  const selectionBounds = isExcalidrawElement(bounds)
+  const selectionBounds = isStudyBoardElement(bounds)
     ? getElementBounds(bounds, elementsMap)
     : bounds;
   const [selectionX1, selectionY1, selectionX2, selectionY2] = selectionBounds;
@@ -1659,7 +1659,7 @@ export const elementsOverlappingBBox = <T extends ExcalidrawElement>({
   ];
 
   const framesInSelection = excludeElementsInFrames
-    ? new Set<ExcalidrawElement["id"]>()
+    ? new Set<StudyBoardElement["id"]>()
     : null;
   const groups: Record<string, T[]> = {};
   const elementsInSelection: Set<T> = new Set();
@@ -1882,7 +1882,7 @@ export const elementsOverlappingBBox = <T extends ExcalidrawElement>({
     elementsInSelection.forEach((element) => {
       // note: currently we only support top-level group handling since
       // we don't support box selecting while editing the group/subgroup
-      // see https://github.com/excalidraw/excalidraw/pull/11234#issuecomment-4387654451
+      // see 
       const groupId = element.groupIds.at(-1);
 
       const group = groupId ? groups[groupId] : null;
@@ -1901,7 +1901,7 @@ export const elementsOverlappingBBox = <T extends ExcalidrawElement>({
 };
 
 export const elementCenterPoint = (
-  element: ExcalidrawElement,
+  element: StudyBoardElement,
   elementsMap: ElementsMap,
   xOffset: number = 0,
   yOffset: number = 0,
@@ -1920,7 +1920,7 @@ export const elementCenterPoint = (
 
 // return the selection box for an element, possibly rotated as well
 export const getSelectionBoxShape = <Point extends GlobalPoint | LocalPoint>(
-  element: ExcalidrawElement,
+  element: StudyBoardElement,
   elementsMap: ElementsMap,
   padding = 10,
 ) => {

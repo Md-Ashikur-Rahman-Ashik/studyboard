@@ -4,17 +4,17 @@ import {
   isTestEnv,
   randomId,
   Emitter,
-} from "@excalidraw/common";
+} from "@studyboard/common";
 
-import { syncInvalidIndicesImmutable } from "@excalidraw/element";
+import { syncInvalidIndicesImmutable } from "@studyboard/element";
 
-import type { DTO } from "@excalidraw/common/utility-types";
+import type { DTO } from "@studyboard/common/utility-types";
 
 import type {
-  ExcalidrawElement,
-  OrderedExcalidrawElement,
+  StudyBoardElement,
+  OrderedStudyBoardElement,
   SceneElementsMap,
-} from "@excalidraw/element/types";
+} from "@studyboard/element/types";
 
 import { ElementsDelta, AppStateDelta } from "./delta";
 
@@ -76,7 +76,7 @@ export class Store {
     params:
       | {
           action: CaptureUpdateActionType;
-          elements: readonly ExcalidrawElement[] | undefined;
+          elements: readonly StudyBoardElement[] | undefined;
           appState: HistoryAppState | ObservedAppState | undefined;
         }
       | {
@@ -391,7 +391,7 @@ export class StoreChange {
   // so figuring out what has changed should ideally be just quick reference checks
   // TODO: we might need to have binary files here as well, in order to be drop-in replacement for `onChange`
   private constructor(
-    public readonly elements: Record<string, OrderedExcalidrawElement>,
+    public readonly elements: Record<string, OrderedStudyBoardElement>,
     public readonly appState: Partial<ObservedAppState>,
   ) {}
 

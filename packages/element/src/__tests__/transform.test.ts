@@ -5,11 +5,11 @@ import {
   STICKY_NOTE_MIN_FONT_SIZE,
   STICKY_NOTE_MIN_SIZE,
   getUpdatedTimestamp,
-} from "@excalidraw/common";
-import { pointDistance, pointFrom } from "@excalidraw/math";
+} from "@studyboard/common";
+import { pointDistance, pointFrom } from "@studyboard/math";
 import { vi } from "vitest";
 
-import type { GlobalPoint, LocalPoint } from "@excalidraw/math";
+import type { GlobalPoint, LocalPoint } from "@studyboard/math";
 
 import {
   newElement,
@@ -25,17 +25,17 @@ import { getBoundTextElement } from "../boundText";
 import * as textMeasurements from "../textMeasurements";
 import * as textWrapping from "../textWrapping";
 import {
-  convertToExcalidrawElements,
-  type ExcalidrawElementSkeleton,
+  convertToStudyBoardElements,
+  type StudyBoardElementSkeleton,
 } from "../transform";
 
 import type { RenderEnvironment } from "../renderEnvironment";
 
 import type {
-  ExcalidrawArrowElement,
-  ExcalidrawStickyNoteElement,
-  ExcalidrawTextElement,
-  ExcalidrawTextElementWithContainer,
+  StudyBoardArrowElement,
+  StudyBoardStickyNoteElement,
+  StudyBoardTextElement,
+  StudyBoardTextElementWithContainer,
 } from "../types";
 
 const opts = { regenerateIds: false };
@@ -50,14 +50,14 @@ describe("Test Transform", () => {
         id: "rect-1",
       },
     ];
-    let data = convertToExcalidrawElements(
-      elements as ExcalidrawElementSkeleton[],
+    let data = convertToStudyBoardElements(
+      elements as StudyBoardElementSkeleton[],
     );
     expect(data.length).toBe(1);
     expect(data[0].id).toBe("id0");
 
-    data = convertToExcalidrawElements(
-      elements as ExcalidrawElementSkeleton[],
+    data = convertToStudyBoardElements(
+      elements as StudyBoardElementSkeleton[],
       opts,
     );
     expect(data[0].id).toBe("rect-1");
@@ -114,8 +114,8 @@ describe("Test Transform", () => {
       },
     ];
 
-    convertToExcalidrawElements(
-      elements as ExcalidrawElementSkeleton[],
+    convertToStudyBoardElements(
+      elements as StudyBoardElementSkeleton[],
       opts,
     ).forEach((ele) => {
       expect(ele).toMatchSnapshot({
@@ -143,8 +143,8 @@ describe("Test Transform", () => {
         strokeColor: "#5f3dc4",
       },
     ];
-    convertToExcalidrawElements(
-      elements as ExcalidrawElementSkeleton[],
+    convertToStudyBoardElements(
+      elements as StudyBoardElementSkeleton[],
       opts,
     ).forEach((ele) => {
       expect(ele).toMatchSnapshot({
@@ -185,14 +185,14 @@ describe("Test Transform", () => {
         strokeStyle: "dotted",
       },
     ];
-    const excalidrawElements = convertToExcalidrawElements(
-      elements as ExcalidrawElementSkeleton[],
+    const studyboardElements = convertToStudyBoardElements(
+      elements as StudyBoardElementSkeleton[],
       opts,
     );
 
-    expect(excalidrawElements.length).toBe(4);
+    expect(studyboardElements.length).toBe(4);
 
-    excalidrawElements.forEach((ele) => {
+    studyboardElements.forEach((ele) => {
       expect(ele).toMatchSnapshot({
         seed: expect.any(Number),
         versionNonce: expect.any(Number),
@@ -268,14 +268,14 @@ describe("Test Transform", () => {
         },
       },
     ];
-    const excalidrawElements = convertToExcalidrawElements(
-      elements as ExcalidrawElementSkeleton[],
+    const studyboardElements = convertToStudyBoardElements(
+      elements as StudyBoardElementSkeleton[],
       opts,
     );
 
-    expect(excalidrawElements.length).toBe(12);
+    expect(studyboardElements.length).toBe(12);
 
-    excalidrawElements.forEach((ele) => {
+    studyboardElements.forEach((ele) => {
       expect(ele).toMatchSnapshot({
         seed: expect.any(Number),
         versionNonce: expect.any(Number),
@@ -326,14 +326,14 @@ describe("Test Transform", () => {
         },
       },
     ];
-    const excalidrawElements = convertToExcalidrawElements(
-      elements as ExcalidrawElementSkeleton[],
+    const studyboardElements = convertToStudyBoardElements(
+      elements as StudyBoardElementSkeleton[],
       opts,
     );
 
-    expect(excalidrawElements.length).toBe(8);
+    expect(studyboardElements.length).toBe(8);
 
-    excalidrawElements.forEach((ele) => {
+    studyboardElements.forEach((ele) => {
       expect(ele).toMatchSnapshot({
         seed: expect.any(Number),
         versionNonce: expect.any(Number),
@@ -343,7 +343,7 @@ describe("Test Transform", () => {
   });
 
   describe("Test Frames", () => {
-    const elements: ExcalidrawElementSkeleton[] = [
+    const elements: StudyBoardElementSkeleton[] = [
       {
         type: "rectangle",
         x: 10,
@@ -358,7 +358,7 @@ describe("Test Transform", () => {
         backgroundColor: "#fff3bf",
         strokeWidth: 2,
         label: {
-          text: "HELLO EXCALIDRAW",
+          text: "HELLO STUDYBOARD",
           strokeColor: "#099268",
           fontSize: 30,
         },
@@ -367,7 +367,7 @@ describe("Test Transform", () => {
     ];
 
     it("should transform frames and update frame ids when regenerated", () => {
-      const elementsSkeleton: ExcalidrawElementSkeleton[] = [
+      const elementsSkeleton: StudyBoardElementSkeleton[] = [
         ...elements,
         {
           type: "frame",
@@ -375,13 +375,13 @@ describe("Test Transform", () => {
           name: "My frame",
         },
       ];
-      const excalidrawElements = convertToExcalidrawElements(
+      const studyboardElements = convertToStudyBoardElements(
         elementsSkeleton,
         opts,
       );
-      expect(excalidrawElements.length).toBe(4);
+      expect(studyboardElements.length).toBe(4);
 
-      excalidrawElements.forEach((ele) => {
+      studyboardElements.forEach((ele) => {
         expect(ele).toMatchObject({
           seed: expect.any(Number),
           versionNonce: expect.any(Number),
@@ -391,7 +391,7 @@ describe("Test Transform", () => {
     });
 
     it("should consider user defined frame dimensions over calculated when provided", () => {
-      const elementsSkeleton: ExcalidrawElementSkeleton[] = [
+      const elementsSkeleton: StudyBoardElementSkeleton[] = [
         ...elements,
         {
           type: "frame",
@@ -401,17 +401,17 @@ describe("Test Transform", () => {
           height: 100,
         },
       ];
-      const excalidrawElements = convertToExcalidrawElements(
+      const studyboardElements = convertToStudyBoardElements(
         elementsSkeleton,
         opts,
       );
-      const frame = excalidrawElements.find((ele) => ele.type === "frame")!;
+      const frame = studyboardElements.find((ele) => ele.type === "frame")!;
       expect(frame.width).toBe(800);
       expect(frame.height).toBe(100);
     });
 
     it("should consider user defined frame coordinates calculated when provided", () => {
-      const elementsSkeleton: ExcalidrawElementSkeleton[] = [
+      const elementsSkeleton: StudyBoardElementSkeleton[] = [
         ...elements,
         {
           type: "frame",
@@ -421,11 +421,11 @@ describe("Test Transform", () => {
           y: 300,
         },
       ];
-      const excalidrawElements = convertToExcalidrawElements(
+      const studyboardElements = convertToStudyBoardElements(
         elementsSkeleton,
         opts,
       );
-      const frame = excalidrawElements.find((ele) => ele.type === "frame")!;
+      const frame = studyboardElements.find((ele) => ele.type === "frame")!;
       expect(frame.x).toBe(100);
       expect(frame.y).toBe(300);
     });
@@ -449,13 +449,13 @@ describe("Test Transform", () => {
           },
         },
       ];
-      const excalidrawElements = convertToExcalidrawElements(
-        elements as ExcalidrawElementSkeleton[],
+      const studyboardElements = convertToStudyBoardElements(
+        elements as StudyBoardElementSkeleton[],
         opts,
       );
 
-      expect(excalidrawElements.length).toBe(4);
-      const [arrow, text, rectangle, ellipse] = excalidrawElements;
+      expect(studyboardElements.length).toBe(4);
+      const [arrow, text, rectangle, ellipse] = studyboardElements;
       // placed where binding puts bound arrows: off the shape by the gap
       expect(arrow.y).toBeCloseTo(239, 1);
       expect(arrow).toMatchObject({
@@ -503,7 +503,7 @@ describe("Test Transform", () => {
         ],
       });
 
-      excalidrawElements.forEach((ele) => {
+      studyboardElements.forEach((ele) => {
         expect(ele).toMatchSnapshot({
           seed: expect.any(Number),
           versionNonce: expect.any(Number),
@@ -532,13 +532,13 @@ describe("Test Transform", () => {
         },
       ];
 
-      const excalidrawElements = convertToExcalidrawElements(
-        elements as ExcalidrawElementSkeleton[],
+      const studyboardElements = convertToStudyBoardElements(
+        elements as StudyBoardElementSkeleton[],
         opts,
       );
 
-      expect(excalidrawElements.length).toBe(4);
-      const [arrow, text1, text2, text3] = excalidrawElements;
+      expect(studyboardElements.length).toBe(4);
+      const [arrow, text1, text2, text3] = studyboardElements;
 
       // placed where binding puts bound arrows: off the text by the gap
       expect(arrow.y).toBeCloseTo(239, 1);
@@ -587,7 +587,7 @@ describe("Test Transform", () => {
         ],
       });
 
-      excalidrawElements.forEach((ele) => {
+      studyboardElements.forEach((ele) => {
         expect(ele).toMatchSnapshot({
           seed: expect.any(Number),
           versionNonce: expect.any(Number),
@@ -647,14 +647,14 @@ describe("Test Transform", () => {
         },
       ];
 
-      const excalidrawElements = convertToExcalidrawElements(
-        elements as ExcalidrawElementSkeleton[],
+      const studyboardElements = convertToStudyBoardElements(
+        elements as StudyBoardElementSkeleton[],
         opts,
       );
 
-      expect(excalidrawElements.length).toBe(5);
+      expect(studyboardElements.length).toBe(5);
 
-      excalidrawElements.forEach((ele) => {
+      studyboardElements.forEach((ele) => {
         expect(ele).toMatchSnapshot({
           seed: expect.any(Number),
           versionNonce: expect.any(Number),
@@ -698,14 +698,14 @@ describe("Test Transform", () => {
         },
       ];
 
-      const excalidrawElements = convertToExcalidrawElements(
-        elements as ExcalidrawElementSkeleton[],
+      const studyboardElements = convertToStudyBoardElements(
+        elements as StudyBoardElementSkeleton[],
         opts,
       );
 
-      expect(excalidrawElements.length).toBe(4);
+      expect(studyboardElements.length).toBe(4);
 
-      excalidrawElements.forEach((ele) => {
+      studyboardElements.forEach((ele) => {
         expect(ele).toMatchSnapshot({
           seed: expect.any(Number),
           versionNonce: expect.any(Number),
@@ -752,13 +752,13 @@ describe("Test Transform", () => {
         },
       ];
 
-      const excalidrawElements = convertToExcalidrawElements(
-        elements as ExcalidrawElementSkeleton[],
+      const studyboardElements = convertToStudyBoardElements(
+        elements as StudyBoardElementSkeleton[],
         opts,
       );
 
-      expect(excalidrawElements.length).toBe(4);
-      const [, , arrow, text] = excalidrawElements;
+      expect(studyboardElements.length).toBe(4);
+      const [, , arrow, text] = studyboardElements;
       expect(arrow).toMatchObject({
         type: "arrow",
         x: 255,
@@ -804,13 +804,13 @@ describe("Test Transform", () => {
           backgroundColor: "#bac8ff",
         },
       ];
-      const excalidrawElements = convertToExcalidrawElements(
-        elements as ExcalidrawElementSkeleton[],
+      const studyboardElements = convertToStudyBoardElements(
+        elements as StudyBoardElementSkeleton[],
         opts,
       );
-      expect(excalidrawElements.length).toBe(2);
-      const [arrow, rect] = excalidrawElements;
-      expect((arrow as ExcalidrawArrowElement).endBinding).toStrictEqual({
+      expect(studyboardElements.length).toBe(2);
+      const [arrow, rect] = studyboardElements;
+      expect((arrow as StudyBoardArrowElement).endBinding).toStrictEqual({
         elementId: "rect-1",
         fixedPoint: [0, 0.5001],
         mode: "orbit",
@@ -847,13 +847,13 @@ describe("Test Transform", () => {
         height: 200,
       },
     ];
-    const excalidrawElements = convertToExcalidrawElements(
-      elements as ExcalidrawElementSkeleton[],
+    const studyboardElements = convertToStudyBoardElements(
+      elements as StudyBoardElementSkeleton[],
       opts,
     );
 
-    expect(excalidrawElements.length).toBe(1);
-    expect(excalidrawElements[0]).toMatchSnapshot({
+    expect(studyboardElements.length).toBe(1);
+    expect(studyboardElements[0]).toMatchSnapshot({
       seed: expect.any(Number),
       versionNonce: expect.any(Number),
     });
@@ -871,8 +871,8 @@ describe("Test Transform", () => {
         customData: { createdBy: "user01" },
       },
     ];
-    const convertedElements = convertToExcalidrawElements(
-      rawData as ExcalidrawElementSkeleton[],
+    const convertedElements = convertToStudyBoardElements(
+      rawData as StudyBoardElementSkeleton[],
       opts,
     );
     expect(convertedElements[0].customData).toStrictEqual({
@@ -881,7 +881,7 @@ describe("Test Transform", () => {
   });
 
   it("should transform the elements correctly when linear elements have single point", () => {
-    const elements: ExcalidrawElementSkeleton[] = [
+    const elements: StudyBoardElementSkeleton[] = [
       {
         id: "B",
         type: "rectangle",
@@ -992,9 +992,9 @@ describe("Test Transform", () => {
       },
     ];
 
-    const excalidrawElements = convertToExcalidrawElements(elements, opts);
-    expect(excalidrawElements.length).toBe(12);
-    excalidrawElements.forEach((ele) => {
+    const studyboardElements = convertToStudyBoardElements(elements, opts);
+    expect(studyboardElements.length).toBe(12);
+    studyboardElements.forEach((ele) => {
       expect(ele).toMatchSnapshot({
         seed: expect.any(Number),
         versionNonce: expect.any(Number),
@@ -1024,7 +1024,7 @@ describe("Test Transform", () => {
         ...element,
         created: 123,
       }));
-      const converted = convertToExcalidrawElements(elements);
+      const converted = convertToStudyBoardElements(elements);
 
       expect(converted).toHaveLength(elements.length);
       converted.forEach((element, index) => {
@@ -1041,7 +1041,7 @@ describe("Test Transform", () => {
           ...element,
           created,
         }));
-        const converted = convertToExcalidrawElements(elements, opts);
+        const converted = convertToStudyBoardElements(elements, opts);
 
         converted.forEach((element, index) => {
           expect(element.id).toBe(elements[index].id);
@@ -1055,8 +1055,8 @@ describe("Test Transform", () => {
       // skeleton type is a complete element
       const elements = createElements().map(
         ({ created, ...element }) => element,
-      ) as unknown as ExcalidrawElementSkeleton[];
-      const converted = convertToExcalidrawElements(elements, opts);
+      ) as unknown as StudyBoardElementSkeleton[];
+      const converted = convertToStudyBoardElements(elements, opts);
 
       converted.forEach((element, index) => {
         expect(element.id).toBe(elements[index].id);
@@ -1066,7 +1066,7 @@ describe("Test Transform", () => {
     });
 
     it("assigns fresh timestamps to generated labels and binding endpoints", () => {
-      const elements: ExcalidrawElementSkeleton[] = [
+      const elements: StudyBoardElementSkeleton[] = [
         {
           type: "arrow",
           x: 100,
@@ -1078,7 +1078,7 @@ describe("Test Transform", () => {
           end: { type: "text", text: "end" },
         },
       ];
-      const converted = convertToExcalidrawElements(elements);
+      const converted = convertToStudyBoardElements(elements);
 
       expect(converted).toHaveLength(4);
       expect(converted.map((element) => element.created)).toEqual(
@@ -1089,18 +1089,18 @@ describe("Test Transform", () => {
 
   describe("sticky notes", () => {
     const find = <
-      T extends ExcalidrawStickyNoteElement | ExcalidrawTextElement,
+      T extends StudyBoardStickyNoteElement | StudyBoardTextElement,
     >(
       elements: readonly { type: string }[],
       type: T["type"],
     ) => elements.find((element) => element.type === type) as T;
 
     it("creates a finalized note with the sticky defaults", () => {
-      const elements = convertToExcalidrawElements(
+      const elements = convertToStudyBoardElements(
         [{ type: "stickynote", x: 100, y: 100 }],
         opts,
       );
-      const note = find<ExcalidrawStickyNoteElement>(elements, "stickynote");
+      const note = find<StudyBoardStickyNoteElement>(elements, "stickynote");
 
       expect(elements).toHaveLength(1);
       expect(note.width).toBe(DEFAULT_STICKY_NOTE_SIZE);
@@ -1111,8 +1111,8 @@ describe("Test Transform", () => {
     });
 
     it("enforces the note invariants on the given properties", () => {
-      const note = find<ExcalidrawStickyNoteElement>(
-        convertToExcalidrawElements(
+      const note = find<StudyBoardStickyNoteElement>(
+        convertToStudyBoardElements(
           [
             {
               type: "stickynote",
@@ -1137,7 +1137,7 @@ describe("Test Transform", () => {
     });
 
     it("gives the note the color of a label that sets its own", () => {
-      const elements = convertToExcalidrawElements(
+      const elements = convertToStudyBoardElements(
         [
           {
             type: "stickynote",
@@ -1149,15 +1149,15 @@ describe("Test Transform", () => {
         ],
         opts,
       );
-      const note = find<ExcalidrawStickyNoteElement>(elements, "stickynote");
-      const label = find<ExcalidrawTextElement>(elements, "text");
+      const note = find<StudyBoardStickyNoteElement>(elements, "stickynote");
+      const label = find<StudyBoardTextElement>(elements, "text");
 
       expect(label.strokeColor).toBe("#e03131");
       expect(note.strokeColor).toBe("#e03131");
     });
 
     it("binds a label whose font size becomes the note's ceiling", () => {
-      const elements = convertToExcalidrawElements(
+      const elements = convertToStudyBoardElements(
         [
           {
             type: "stickynote",
@@ -1169,8 +1169,8 @@ describe("Test Transform", () => {
         ],
         opts,
       );
-      const note = find<ExcalidrawStickyNoteElement>(elements, "stickynote");
-      const label = find<ExcalidrawTextElement>(elements, "text");
+      const note = find<StudyBoardStickyNoteElement>(elements, "stickynote");
+      const label = find<StudyBoardTextElement>(elements, "text");
 
       expect(elements).toHaveLength(2);
       expect(label.containerId).toBe(note.id);
@@ -1183,7 +1183,7 @@ describe("Test Transform", () => {
     });
 
     it("grows the note for a label that overflows at the minimum font size", () => {
-      const elements = convertToExcalidrawElements(
+      const elements = convertToStudyBoardElements(
         [
           {
             type: "stickynote",
@@ -1197,8 +1197,8 @@ describe("Test Transform", () => {
         ],
         opts,
       );
-      const note = find<ExcalidrawStickyNoteElement>(elements, "stickynote");
-      const label = find<ExcalidrawTextElement>(elements, "text");
+      const note = find<StudyBoardStickyNoteElement>(elements, "stickynote");
+      const label = find<StudyBoardTextElement>(elements, "text");
 
       expect(label.fontSize).toBe(STICKY_NOTE_MIN_FONT_SIZE);
       expect(label.baseFontSize).toBe(28);
@@ -1208,7 +1208,7 @@ describe("Test Transform", () => {
   });
 
   it("should position arrow labels along the arrow when labelPosition provided", () => {
-    const elements = convertToExcalidrawElements(
+    const elements = convertToStudyBoardElements(
       [
         {
           type: "arrow",
@@ -1234,7 +1234,7 @@ describe("Test Transform", () => {
       elements.find(
         (element) =>
           element.type === "text" && element.containerId === containerId,
-      ) as ExcalidrawTextElement;
+      ) as StudyBoardTextElement;
 
     expect(getLabel(arrow.id).labelPosition).toBe(0.25);
     expect(getLabel(defaultArrow.id).labelPosition).toBe(0.5);
@@ -1244,7 +1244,7 @@ describe("Test Transform", () => {
   });
 
   it("should clamp out-of-range arrow label positions as restore does", () => {
-    const elements = convertToExcalidrawElements(
+    const elements = convertToStudyBoardElements(
       [-1, 5].map((labelPosition, i) => ({
         type: "arrow" as const,
         x: 100,
@@ -1256,7 +1256,7 @@ describe("Test Transform", () => {
     );
     const labels = elements.filter(
       (element) => element.type === "text",
-    ) as ExcalidrawTextElement[];
+    ) as StudyBoardTextElement[];
 
     expect(labels.map((label) => label.labelPosition)).toEqual([0, 1]);
   });
@@ -1267,7 +1267,7 @@ describe("Test Transform", () => {
       createImage: () => ({} as HTMLImageElement),
       textMetrics: { getLineWidth: () => 42 },
     };
-    const elements = convertToExcalidrawElements(
+    const elements = convertToStudyBoardElements(
       [
         { type: "rectangle", id: "A", x: 0, y: 0, width: 100, height: 100 },
         { type: "rectangle", id: "B", x: 400, y: 0, width: 100, height: 100 },
@@ -1285,13 +1285,13 @@ describe("Test Transform", () => {
     );
     const label = elements.find(
       (element) => element.type === "text",
-    ) as ExcalidrawTextElement;
+    ) as StudyBoardTextElement;
 
     expect(label.width).toBe(42);
   });
 
   it("should size frames around bound arrows as placed by their bindings", () => {
-    const elements = convertToExcalidrawElements(
+    const elements = convertToStudyBoardElements(
       [
         { type: "rectangle", id: "A", x: 0, y: 0, width: 100, height: 20 },
         { type: "rectangle", id: "B", x: 500, y: 0, width: 100, height: 20 },
@@ -1314,7 +1314,7 @@ describe("Test Transform", () => {
     const frame = elements.find((element) => element.type === "frame")!;
     const label = elements.find(
       (element) => element.type === "text",
-    ) as ExcalidrawTextElement;
+    ) as StudyBoardTextElement;
 
     expect(label.text).toContain("\n");
     const [, minY, , maxY] = getCommonBounds(
@@ -1325,7 +1325,7 @@ describe("Test Transform", () => {
   });
 
   it("should keep bound arrows sized by their points when labels rewrap", () => {
-    const elements = convertToExcalidrawElements(
+    const elements = convertToStudyBoardElements(
       [
         { type: "rectangle", id: "A", x: 0, y: 0, width: 100, height: 20 },
         { type: "rectangle", id: "B", x: 500, y: 0, width: 100, height: 20 },
@@ -1344,10 +1344,10 @@ describe("Test Transform", () => {
     );
     const arrow = elements.find(
       (element) => element.type === "arrow",
-    ) as ExcalidrawArrowElement;
+    ) as StudyBoardArrowElement;
     const label = elements.find(
       (element) => element.type === "text",
-    ) as ExcalidrawTextElement;
+    ) as StudyBoardTextElement;
 
     expect(label.text).toContain("\n");
     expect(arrow.points.every(([, y]) => y === 0)).toBe(true);
@@ -1356,7 +1356,7 @@ describe("Test Transform", () => {
 
   it("should place bound arrows listed by elements they aren't bound to", () => {
     const convert = (stale: boolean) =>
-      convertToExcalidrawElements(
+      convertToStudyBoardElements(
         [
           // lists the arrow without it being bound to it
           ...(stale
@@ -1398,7 +1398,7 @@ describe("Test Transform", () => {
   });
 
   it("should keep arrow labels where labelPosition puts them on the arrow as given", () => {
-    const elements = convertToExcalidrawElements(
+    const elements = convertToStudyBoardElements(
       [
         { type: "rectangle", id: "A", x: 0, y: 0, width: 100, height: 100 },
         { type: "rectangle", id: "B", x: 400, y: 0, width: 100, height: 100 },
@@ -1419,10 +1419,10 @@ describe("Test Transform", () => {
     );
     const arrow = elements.find(
       (element) => element.type === "arrow",
-    ) as ExcalidrawArrowElement;
+    ) as StudyBoardArrowElement;
     const label = elements.find(
       (element) => element.type === "text",
-    ) as ExcalidrawTextElementWithContainer;
+    ) as StudyBoardTextElementWithContainer;
 
     // placed off A by the binding gap
     expect(arrow.x).toBeGreaterThan(100);
@@ -1436,7 +1436,7 @@ describe("Test Transform", () => {
   });
 
   it("should place arrow labels with no labelPosition as with the default one given", () => {
-    const elements = convertToExcalidrawElements(
+    const elements = convertToStudyBoardElements(
       [undefined, 0.5].flatMap((labelPosition, i) => [
         {
           type: "rectangle" as const,
@@ -1472,11 +1472,11 @@ describe("Test Transform", () => {
     );
     const elementsMap = arrayToMap(elements);
     const [defaultLabel, givenLabel] = ["arrow0", "arrow1"].map((id) => {
-      const arrow = elementsMap.get(id) as ExcalidrawArrowElement;
+      const arrow = elementsMap.get(id) as StudyBoardArrowElement;
       const label = getBoundTextElement(
         arrow,
         elementsMap,
-      ) as ExcalidrawTextElementWithContainer;
+      ) as StudyBoardTextElementWithContainer;
       const { x } = LinearElementEditor.getBoundTextElementPosition(
         arrow,
         label,
@@ -1493,7 +1493,7 @@ describe("Test Transform", () => {
   });
 
   it("should keep arrow labels clear of the arrow's ends when labelPosition puts them on a stretch placing trimmed off", () => {
-    const elements = convertToExcalidrawElements(
+    const elements = convertToStudyBoardElements(
       [0.05, 0.95].flatMap((labelPosition, i) => [
         {
           type: "rectangle" as const,
@@ -1528,11 +1528,11 @@ describe("Test Transform", () => {
     );
     const elementsMap = arrayToMap(elements);
     const [startLabel, endLabel] = ["arrow0", "arrow1"].map((id) => {
-      const arrow = elementsMap.get(id) as ExcalidrawArrowElement;
+      const arrow = elementsMap.get(id) as StudyBoardArrowElement;
       const label = getBoundTextElement(
         arrow,
         elementsMap,
-      ) as ExcalidrawTextElementWithContainer;
+      ) as StudyBoardTextElementWithContainer;
       const { x } = LinearElementEditor.getBoundTextElementPosition(
         arrow,
         label,
@@ -1556,7 +1556,7 @@ describe("Test Transform", () => {
   });
 
   it("should store bound arrow labels' x/y where the placed arrows put them", () => {
-    const elements = convertToExcalidrawElements(
+    const elements = convertToStudyBoardElements(
       [undefined, 0.25].flatMap((labelPosition, i) => [
         {
           type: "rectangle" as const,
@@ -1590,13 +1590,13 @@ describe("Test Transform", () => {
     const elementsMap = arrayToMap(elements);
     const labels = elements.filter(
       (element) => element.type === "text",
-    ) as ExcalidrawTextElementWithContainer[];
+    ) as StudyBoardTextElementWithContainer[];
 
     expect(labels).toHaveLength(2);
     for (const label of labels) {
       const arrow = elementsMap.get(
         label.containerId,
-      ) as ExcalidrawArrowElement;
+      ) as StudyBoardArrowElement;
       expect(label.text).toContain("\n");
       const { x, y } = LinearElementEditor.getBoundTextElementPosition(
         arrow,
@@ -1609,7 +1609,7 @@ describe("Test Transform", () => {
   });
 
   it("should keep arrows' unbound ends where they're given", () => {
-    const elements = convertToExcalidrawElements(
+    const elements = convertToStudyBoardElements(
       [
         { type: "rectangle", id: "A", x: 0, y: 0, width: 100, height: 100 },
         {
@@ -1634,8 +1634,8 @@ describe("Test Transform", () => {
       opts,
     );
     const elementsMap = arrayToMap(elements);
-    const halfBound = elementsMap.get("half-bound") as ExcalidrawArrowElement;
-    const unbound = elementsMap.get("unbound") as ExcalidrawArrowElement;
+    const halfBound = elementsMap.get("half-bound") as StudyBoardArrowElement;
+    const unbound = elementsMap.get("unbound") as StudyBoardArrowElement;
 
     // placed off A by the binding gap
     expect(halfBound.x).toBeGreaterThan(100);
@@ -1659,7 +1659,7 @@ describe("Test Transform", () => {
 
   it("should unbind arrow ends given beyond the binding areas of the elements they're bound to", () => {
     // e.g. a sequence diagram's messages, bound to their participants' headers
-    const elements = convertToExcalidrawElements(
+    const elements = convertToStudyBoardElements(
       [
         { type: "rectangle", id: "A", x: 0, y: 0, width: 100, height: 20 },
         { type: "rectangle", id: "B", x: 500, y: 0, width: 100, height: 20 },
@@ -1700,9 +1700,9 @@ describe("Test Transform", () => {
       opts,
     );
     const elementsMap = arrayToMap(elements);
-    const near = elementsMap.get("near") as ExcalidrawArrowElement;
-    const beyond = elementsMap.get("beyond") as ExcalidrawArrowElement;
-    const halfFar = elementsMap.get("half-far") as ExcalidrawArrowElement;
+    const near = elementsMap.get("near") as StudyBoardArrowElement;
+    const beyond = elementsMap.get("beyond") as StudyBoardArrowElement;
+    const halfFar = elementsMap.get("half-far") as StudyBoardArrowElement;
 
     expect(beyond).toMatchObject({
       startBinding: null,
@@ -1740,7 +1740,7 @@ describe("Test Transform", () => {
   });
 
   it("should frame arrows unbound from a frame's children with them", () => {
-    const elements = convertToExcalidrawElements(
+    const elements = convertToStudyBoardElements(
       [
         { type: "rectangle", id: "A", x: 0, y: 0, width: 100, height: 20 },
         { type: "rectangle", id: "B", x: 500, y: 0, width: 100, height: 20 },
@@ -1761,7 +1761,7 @@ describe("Test Transform", () => {
     const frame = elements.find((element) => element.type === "frame")!;
     const arrow = elements.find(
       (element) => element.id === "arrow",
-    ) as ExcalidrawArrowElement;
+    ) as StudyBoardArrowElement;
 
     expect(arrow.startBinding).toBeNull();
     expect(arrow.endBinding).toBeNull();
@@ -1771,7 +1771,7 @@ describe("Test Transform", () => {
   });
 
   it("should extend arrow ends falling short of the elements they're bound to onto them", () => {
-    const elements = convertToExcalidrawElements(
+    const elements = convertToStudyBoardElements(
       [
         { type: "rectangle", id: "A", x: 0, y: 0, width: 100, height: 20 },
         { type: "rectangle", id: "B", x: 500, y: 0, width: 100, height: 20 },
@@ -1806,9 +1806,9 @@ describe("Test Transform", () => {
       opts,
     );
     const elementsMap = arrayToMap(elements);
-    const short = elementsMap.get("short") as ExcalidrawArrowElement;
-    const stub = elementsMap.get("stub") as ExcalidrawArrowElement;
-    const tooShort = elementsMap.get("too-short") as ExcalidrawArrowElement;
+    const short = elementsMap.get("short") as StudyBoardArrowElement;
+    const stub = elementsMap.get("stub") as StudyBoardArrowElement;
+    const tooShort = elementsMap.get("too-short") as StudyBoardArrowElement;
 
     expect(short.endBinding?.elementId).toBe("B");
     const [shortEndX, shortEndY] =
@@ -1849,7 +1849,7 @@ describe("Test Transform", () => {
 
   it("should keep arrow ends bound to frame children where given, whether frameId or children is given", () => {
     for (const byFrameId of [true, false]) {
-      const elements = convertToExcalidrawElements(
+      const elements = convertToStudyBoardElements(
         [
           // not sized yet when arrow ends are checked
           {
@@ -1893,7 +1893,7 @@ describe("Test Transform", () => {
         opts,
       );
       const elementsMap = arrayToMap(elements);
-      const arrow = elementsMap.get("arrow") as ExcalidrawArrowElement;
+      const arrow = elementsMap.get("arrow") as StudyBoardArrowElement;
 
       expect(elementsMap.get("A")?.frameId).toBe("frame");
       expect(elementsMap.get("B")?.frameId).toBe("frame");
@@ -1929,13 +1929,13 @@ describe("Test Transform", () => {
         points: [pointFrom<LocalPoint>(0, 0), pointFrom<LocalPoint>(300, 0)],
         end: { id: "B" },
       } as const;
-      const elements = convertToExcalidrawElements(
+      const elements = convertToStudyBoardElements(
         rectangleFirst ? [rectangle, arrow] : [arrow, rectangle],
         opts,
       );
       return elements.find(
         (element) => element.id === "arrow",
-      ) as ExcalidrawArrowElement;
+      ) as StudyBoardArrowElement;
     };
     const arrowFirst = convert(false);
     const rectangleFirst = convert(true);
@@ -1984,7 +1984,7 @@ describe("Test Transform", () => {
           start: { id: "A" },
           end: { id: "B" },
         } as const;
-        const elements = convertToExcalidrawElements(
+        const elements = convertToStudyBoardElements(
           rectangleFirst
             ? [rectangleA, rectangleB, arrow]
             : [rectangleA, arrow, rectangleB],
@@ -1992,7 +1992,7 @@ describe("Test Transform", () => {
         );
         return elements.find(
           (element) => element.id === "arrow",
-        ) as ExcalidrawArrowElement;
+        ) as StudyBoardArrowElement;
       };
       const arrowFirst = convert(false);
       const rectangleFirst = convert(true);
@@ -2025,12 +2025,12 @@ describe("Test Transform", () => {
         [{ type: "rectangle" }, { type: "ellipse" }],
         [{ type: "diamond" }, { type: "text", text: "end" }],
       ] as const) {
-        const elements = convertToExcalidrawElements(
+        const elements = convertToStudyBoardElements(
           [{ type: "arrow", id, x: 0, y: 0, points, start, end }],
           opts,
         );
         const elementsMap = arrayToMap(elements);
-        const arrow = elementsMap.get(id) as ExcalidrawArrowElement;
+        const arrow = elementsMap.get(id) as StudyBoardArrowElement;
         const [, startElement, endElement] = elements;
 
         expect(arrow.startBinding?.elementId).toBe(startElement.id);
@@ -2060,7 +2060,7 @@ describe("Test Transform", () => {
   it("should wrap and measure arrow labels once, along the arrows as placed", () => {
     const wrapTextSpy = vi.spyOn(textWrapping, "wrapText");
     const measureTextSpy = vi.spyOn(textMeasurements, "measureText");
-    const elements = convertToExcalidrawElements(
+    const elements = convertToStudyBoardElements(
       [
         { type: "rectangle", id: "A", x: 0, y: 0, width: 100, height: 20 },
         { type: "rectangle", id: "B", x: 500, y: 0, width: 100, height: 20 },
@@ -2088,7 +2088,7 @@ describe("Test Transform", () => {
     const labelOf = (arrowId: string) =>
       elements.find(
         (element) => element.type === "text" && element.containerId === arrowId,
-      ) as ExcalidrawTextElement;
+      ) as StudyBoardTextElement;
 
     // wrapped along the bound arrow shortened by its binding gaps, and along
     // the unbound one as given

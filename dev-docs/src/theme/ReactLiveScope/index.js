@@ -3,37 +3,32 @@ import ExecutionEnvironment from "@docusaurus/ExecutionEnvironment";
 import initialData from "@site/src/initialData";
 import { useColorMode } from "@docusaurus/theme-common";
 
-import "@excalidraw/excalidraw/index.css";
+import "@studyboard/studyboard/index.css";
 
-let ExcalidrawComp = {};
+let StudyBoardComp = {};
 if (ExecutionEnvironment.canUseDOM) {
-  ExcalidrawComp = require("@excalidraw/excalidraw");
+  StudyBoardComp = require("@studyboard/studyboard");
 }
-const Excalidraw = React.forwardRef((props, ref) => {
-  if (!window.EXCALIDRAW_ASSET_PATH) {
-    window.EXCALIDRAW_ASSET_PATH =
-      "https://esm.sh/@excalidraw/excalidraw@0.18.0/dist/prod/";
-  }
-
+const StudyBoard = React.forwardRef((props, ref) => {
   const { colorMode } = useColorMode();
-  return <ExcalidrawComp.Excalidraw theme={colorMode} {...props} ref={ref} />;
+  return <StudyBoardComp.StudyBoard theme={colorMode} {...props} ref={ref} />;
 });
 // Add react-live imports you need here
-const ExcalidrawScope = {
+const StudyBoardScope = {
   React,
   ...React,
-  Excalidraw,
-  Footer: ExcalidrawComp.Footer,
-  useDevice: ExcalidrawComp.useDevice,
-  MainMenu: ExcalidrawComp.MainMenu,
-  WelcomeScreen: ExcalidrawComp.WelcomeScreen,
-  LiveCollaborationTrigger: ExcalidrawComp.LiveCollaborationTrigger,
-  Sidebar: ExcalidrawComp.Sidebar,
-  exportToCanvas: ExcalidrawComp.exportToCanvas,
+  StudyBoard,
+  Footer: StudyBoardComp.Footer,
+  useDevice: StudyBoardComp.useDevice,
+  MainMenu: StudyBoardComp.MainMenu,
+  WelcomeScreen: StudyBoardComp.WelcomeScreen,
+  LiveCollaborationTrigger: StudyBoardComp.LiveCollaborationTrigger,
+  Sidebar: StudyBoardComp.Sidebar,
+  exportToCanvas: StudyBoardComp.exportToCanvas,
   initialData,
-  useI18n: ExcalidrawComp.useI18n,
-  convertToExcalidrawElements: ExcalidrawComp.convertToExcalidrawElements,
-  CaptureUpdateAction: ExcalidrawComp.CaptureUpdateAction,
+  useI18n: StudyBoardComp.useI18n,
+  convertToStudyBoardElements: StudyBoardComp.convertToStudyBoardElements,
+  CaptureUpdateAction: StudyBoardComp.CaptureUpdateAction,
 };
 
-export default ExcalidrawScope;
+export default StudyBoardScope;

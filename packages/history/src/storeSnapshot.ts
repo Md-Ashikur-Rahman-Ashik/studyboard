@@ -1,6 +1,6 @@
 // Snapshots of the scene and observed app state that the store diffs into deltas.
 
-import { toIterable } from "@excalidraw/common";
+import { toIterable } from "@studyboard/common";
 import {
   deepCopyElement,
   newElementWith,
@@ -8,14 +8,14 @@ import {
   hashString,
   isInitializedImageElement,
   isImageElement,
-} from "@excalidraw/element";
+} from "@studyboard/element";
 
-import { COLOR_PALETTE } from "@excalidraw/common";
+import { COLOR_PALETTE } from "@studyboard/common";
 
 import type {
-  OrderedExcalidrawElement,
+  OrderedStudyBoardElement,
   SceneElementsMap,
-} from "@excalidraw/element/types";
+} from "@studyboard/element/types";
 
 import { Delta } from "./deltaBase";
 
@@ -79,7 +79,7 @@ export class StoreSnapshot {
   }
 
   public getChangedElements(prevSnapshot: StoreSnapshot) {
-    const changedElements: Record<string, OrderedExcalidrawElement> = {};
+    const changedElements: Record<string, OrderedStudyBoardElement> = {};
 
     for (const prevElement of toIterable(prevSnapshot.elements)) {
       const nextElement = this.elements.get(prevElement.id);

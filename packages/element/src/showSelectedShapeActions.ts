@@ -1,6 +1,6 @@
 import { getSelectedElements } from "./selection";
 
-import type { NonDeletedExcalidrawElement } from "./types";
+import type { NonDeletedStudyBoardElement } from "./types";
 import type { ElementsState } from "./types";
 
 export const showSelectedShapeActions = (
@@ -12,7 +12,7 @@ export const showSelectedShapeActions = (
     | "editingTextElement"
     | "selectedElementIds"
   >,
-  elements: readonly NonDeletedExcalidrawElement[],
+  elements: readonly NonDeletedStudyBoardElement[],
 ) =>
   Boolean(
     !appState.viewModeEnabled &&

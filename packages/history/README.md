@@ -1,15 +1,15 @@
-# @excalidraw/history
+# @studyboard/history
 
-Store, deltas and undo / redo history of the Excalidraw editor.
+Store, deltas and undo / redo history of the StudyBoard editor.
 
 ## Install
 
 ```bash
-npm install @excalidraw/history
+npm install @studyboard/history
 ```
 
 With PNPM:
 
 ```bash
-pnpm add @excalidraw/history
+pnpm add @studyboard/history
 ```

@@ -6,18 +6,18 @@ import {
   getFontString,
   isTestEnv,
   normalizeEOL,
-} from "@excalidraw/common";
+} from "@studyboard/common";
 
 import { getRenderEnvironment } from "./renderEnvironment";
 
 import type { RenderEnvironment } from "./renderEnvironment";
 
-import type { FontString, ExcalidrawTextElement } from "./types";
+import type { FontString, StudyBoardTextElement } from "./types";
 
 export const measureText = (
   text: string,
   font: FontString,
-  lineHeight: ExcalidrawTextElement["lineHeight"],
+  lineHeight: StudyBoardTextElement["lineHeight"],
   env?: RenderEnvironment,
 ) => {
   const _text = text
@@ -37,7 +37,7 @@ const DUMMY_TEXT = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789".toLocaleUpperCase();
 // FIXME rename to getApproxMinContainerWidth
 export const getApproxMinLineWidth = (
   font: FontString,
-  lineHeight: ExcalidrawTextElement["lineHeight"],
+  lineHeight: StudyBoardTextElement["lineHeight"],
   env?: RenderEnvironment,
 ) => {
   const maxCharWidth = getMaxCharWidth(font, env);
@@ -53,7 +53,7 @@ export const getApproxMinLineWidth = (
 
 export const getMinTextElementWidth = (
   font: FontString,
-  lineHeight: ExcalidrawTextElement["lineHeight"],
+  lineHeight: StudyBoardTextElement["lineHeight"],
   env?: RenderEnvironment,
 ) => {
   return measureText("", font, lineHeight, env).width + BOUND_TEXT_PADDING * 2;
@@ -86,11 +86,11 @@ const splitIntoLines = (text: string) => {
  * To get unitless line-height (if unknown) we can calculate it by dividing
  * height-per-line by fontSize.
  */
-export const detectLineHeight = (textElement: ExcalidrawTextElement) => {
+export const detectLineHeight = (textElement: StudyBoardTextElement) => {
   const lineCount = splitIntoLines(textElement.text).length;
   return (textElement.height /
     lineCount /
-    textElement.fontSize) as ExcalidrawTextElement["lineHeight"];
+    textElement.fontSize) as StudyBoardTextElement["lineHeight"];
 };
 
 /**
@@ -98,16 +98,16 @@ export const detectLineHeight = (textElement: ExcalidrawTextElement) => {
  * aligning with the W3C spec.
  */
 export const getLineHeightInPx = (
-  fontSize: ExcalidrawTextElement["fontSize"],
-  lineHeight: ExcalidrawTextElement["lineHeight"],
+  fontSize: StudyBoardTextElement["fontSize"],
+  lineHeight: StudyBoardTextElement["lineHeight"],
 ) => {
   return fontSize * lineHeight;
 };
 
 // FIXME rename to getApproxMinContainerHeight
 export const getApproxMinLineHeight = (
-  fontSize: ExcalidrawTextElement["fontSize"],
-  lineHeight: ExcalidrawTextElement["lineHeight"],
+  fontSize: StudyBoardTextElement["fontSize"],
+  lineHeight: StudyBoardTextElement["lineHeight"],
 ) => {
   return getLineHeightInPx(fontSize, lineHeight) + BOUND_TEXT_PADDING * 2;
 };
@@ -216,7 +216,7 @@ export const getTextWidth = (
 export const getTextHeight = (
   text: string,
   fontSize: number,
-  lineHeight: ExcalidrawTextElement["lineHeight"],
+  lineHeight: StudyBoardTextElement["lineHeight"],
 ) => {
   const lineCount = splitIntoLines(text).length;
   return getLineHeightInPx(fontSize, lineHeight) * lineCount;

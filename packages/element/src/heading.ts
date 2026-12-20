@@ -3,7 +3,7 @@ import {
   isDevEnv,
   isTestEnv,
   type Bounds,
-} from "@excalidraw/common";
+} from "@studyboard/common";
 
 import {
   pointFrom,
@@ -15,18 +15,18 @@ import {
   vectorCross,
   vectorFromPoint,
   vectorScale,
-} from "@excalidraw/math";
+} from "@studyboard/math";
 
-import { getCenterForBounds } from "@excalidraw/common";
+import { getCenterForBounds } from "@studyboard/common";
 
 import type {
   LocalPoint,
   GlobalPoint,
   Triangle,
   Vector,
-} from "@excalidraw/math";
+} from "@studyboard/math";
 
-import type { ExcalidrawBindableElement } from "./types";
+import type { StudyBoardBindableElement } from "./types";
 
 export const HEADING_RIGHT = [1, 0] as Heading;
 export const HEADING_DOWN = [0, 1] as Heading;
@@ -67,7 +67,7 @@ export const headingIsHorizontal = (a: Heading) =>
 export const headingIsVertical = (a: Heading) => !headingIsHorizontal(a);
 
 const headingForPointFromDiamondElement = (
-  element: Readonly<ExcalidrawBindableElement>,
+  element: Readonly<StudyBoardBindableElement>,
   aabb: Readonly<Bounds>,
   point: Readonly<GlobalPoint>,
 ): Heading => {
@@ -229,7 +229,7 @@ const headingForPointFromDiamondElement = (
 // close fitting bounding box, then creating 4 search cones around the center of
 // the external bbox.
 export const headingForPointFromElement = <Point extends GlobalPoint>(
-  element: Readonly<ExcalidrawBindableElement>,
+  element: Readonly<StudyBoardBindableElement>,
   aabb: Readonly<Bounds>,
   p: Readonly<Point>,
 ): Heading => {

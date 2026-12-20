@@ -8,7 +8,7 @@ import { getNonDeletedElements } from "./sceneElements";
 import type { RenderEnvironment } from "./renderEnvironment";
 import type { Scene } from "./Scene";
 
-import type { ElementsMap, NonDeletedExcalidrawElement } from "./types";
+import type { ElementsMap, NonDeletedStudyBoardElement } from "./types";
 import type { ElementsState } from "./types";
 
 export interface Distribution {
@@ -17,7 +17,7 @@ export interface Distribution {
 }
 
 export const distributeElements = (
-  selectedElements: NonDeletedExcalidrawElement[],
+  selectedElements: NonDeletedStudyBoardElement[],
   elementsMap: ElementsMap,
   distribution: Distribution,
   appState: Readonly<
@@ -26,7 +26,7 @@ export const distributeElements = (
   scene: Scene,
   /** measures the labels of the bound arrows the distribution moves */
   renderEnvironment?: RenderEnvironment,
-): NonDeletedExcalidrawElement[] => {
+): NonDeletedStudyBoardElement[] => {
   const [start, mid, end, extent] =
     distribution.axis === "x"
       ? (["minX", "midX", "maxX", "width"] as const)

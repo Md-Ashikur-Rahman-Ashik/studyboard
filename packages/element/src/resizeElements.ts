@@ -5,7 +5,7 @@ import {
   pointRotateRads,
   type Radians,
   type LocalPoint,
-} from "@excalidraw/math";
+} from "@studyboard/math";
 
 import {
   MIN_FONT_SIZE,
@@ -13,11 +13,11 @@ import {
   STICKY_NOTE_MIN_SIZE,
   rescalePoints,
   getFontString,
-} from "@excalidraw/common";
+} from "@studyboard/common";
 
-import type { GlobalPoint } from "@excalidraw/math";
+import type { GlobalPoint } from "@studyboard/math";
 
-import type { Mutable } from "@excalidraw/common/utility-types";
+import type { Mutable } from "@studyboard/common/utility-types";
 
 import {
   flipBindingsToElement,
@@ -85,17 +85,17 @@ import type {
   TransformHandleDirection,
 } from "./transformHandles";
 import type {
-  ExcalidrawLinearElement,
-  ExcalidrawTextElement,
-  NonDeletedExcalidrawElement,
+  StudyBoardLinearElement,
+  StudyBoardTextElement,
+  NonDeletedStudyBoardElement,
   NonDeleted,
-  ExcalidrawElement,
-  ExcalidrawTextElementWithContainer,
-  ExcalidrawImageElement,
+  StudyBoardElement,
+  StudyBoardTextElementWithContainer,
+  StudyBoardImageElement,
   ElementsMap,
-  ExcalidrawElbowArrowElement,
-  ExcalidrawEllipseElement,
-  ExcalidrawArrowElement,
+  StudyBoardElbowArrowElement,
+  StudyBoardEllipseElement,
+  StudyBoardArrowElement,
 } from "./types";
 import type { ElementUpdate } from "./mutateElement";
 import type { OriginalElementsMap } from "./types";
@@ -104,7 +104,7 @@ import type { OriginalElementsMap } from "./types";
 export const transformElements = (
   originalElements: OriginalElementsMap,
   transformHandleType: MaybeTransformHandleType,
-  selectedElements: readonly NonDeletedExcalidrawElement[],
+  selectedElements: readonly NonDeletedStudyBoardElement[],
   scene: Scene,
   shouldRotateWithDiscreteAngle: boolean,
   shouldResizeFromCenter: boolean,
@@ -222,7 +222,7 @@ export const transformElements = (
 };
 
 const rotateSingleElement = (
-  element: NonDeletedExcalidrawElement,
+  element: NonDeletedStudyBoardElement,
   scene: Scene,
   pointerX: number,
   pointerY: number,
@@ -248,14 +248,14 @@ const rotateSingleElement = (
   }
   const boundTextElementId = getBoundTextElementId(element);
 
-  let update: ElementUpdate<NonDeletedExcalidrawElement> = {
+  let update: ElementUpdate<NonDeletedStudyBoardElement> = {
     angle,
   };
 
   if (isBindingElement(element)) {
     update = {
       ...update,
-    } as ElementUpdate<NonDeletedExcalidrawElement>;
+    } as ElementUpdate<NonDeletedStudyBoardElement>;
 
     if (element.startBinding) {
       unbindBindingElement(element, "start", scene);
@@ -269,7 +269,7 @@ const rotateSingleElement = (
 
   if (boundTextElementId) {
     const textElement =
-      scene.getElement<ExcalidrawTextElementWithContainer>(boundTextElementId);
+      scene.getElement<StudyBoardTextElementWithContainer>(boundTextElementId);
 
     if (textElement && !isArrowElement(element)) {
       const { x, y } = computeBoundTextPosition(
@@ -287,7 +287,7 @@ const rotateSingleElement = (
 };
 
 export const rescalePointsInElement = (
-  element: NonDeletedExcalidrawElement,
+  element: NonDeletedStudyBoardElement,
   width: number,
   height: number,
   normalizePoints: boolean,
@@ -304,7 +304,7 @@ export const rescalePointsInElement = (
     : {};
 
 export const measureFontSizeFromWidth = (
-  element: NonDeleted<ExcalidrawTextElement>,
+  element: NonDeleted<StudyBoardTextElement>,
   elementsMap: ElementsMap,
   nextWidth: number,
 ): { size: number } | null => {
@@ -329,8 +329,8 @@ export const measureFontSizeFromWidth = (
 };
 
 export const resizeSingleTextElement = (
-  origElement: NonDeleted<ExcalidrawTextElement>,
-  element: NonDeleted<ExcalidrawTextElement>,
+  origElement: NonDeleted<StudyBoardTextElement>,
+  element: NonDeleted<StudyBoardTextElement>,
   scene: Scene,
   transformHandleType: TransformHandleDirection,
   shouldResizeFromCenter: boolean,
@@ -422,7 +422,7 @@ export const resizeSingleTextElement = (
       shouldResizeFromCenter,
     );
 
-    const resizedElement: Partial<NonDeleted<ExcalidrawTextElement>> = {
+    const resizedElement: Partial<NonDeleted<StudyBoardTextElement>> = {
       width: Math.abs(newWidth),
       height: Math.abs(metrics.height),
       x: newOrigin.x,
@@ -437,7 +437,7 @@ export const resizeSingleTextElement = (
 
 const rotateMultipleElements = (
   originalElements: OriginalElementsMap,
-  elements: readonly NonDeletedExcalidrawElement[],
+  elements: readonly NonDeletedStudyBoardElement[],
   scene: Scene,
   pointerX: number,
   pointerY: number,
@@ -455,8 +455,8 @@ const rotateMultipleElements = (
   }
 
   const rotatedElementsMap = new Map<
-    ExcalidrawElement["id"],
-    NonDeletedExcalidrawElement
+    StudyBoardElement["id"],
+    NonDeletedStudyBoardElement
   >(elements.map((element) => [element.id, element]));
 
   const arrowsLast = elements
@@ -529,7 +529,7 @@ const rotateMultipleElements = (
 
 export const getResizeOffsetXY = (
   transformHandleType: MaybeTransformHandleType,
-  selectedElements: NonDeletedExcalidrawElement[],
+  selectedElements: NonDeletedStudyBoardElement[],
   elementsMap: ElementsMap,
   x: number,
   y: number,
@@ -588,7 +588,7 @@ export const getResizeOffsetXY = (
 
 export const getResizeArrowDirection = (
   transformHandleType: MaybeTransformHandleType,
-  element: NonDeleted<ExcalidrawLinearElement>,
+  element: NonDeleted<StudyBoardLinearElement>,
 ): "origin" | "end" => {
   const [, [px, py]] = element.points;
   const isResizeEnd =
@@ -762,8 +762,8 @@ const getResizedOrigin = (
 export const resizeSingleElement = (
   nextWidth: number,
   nextHeight: number,
-  latestElement: NonDeletedExcalidrawElement,
-  origElement: NonDeletedExcalidrawElement,
+  latestElement: NonDeletedStudyBoardElement,
+  origElement: NonDeletedStudyBoardElement,
   originalElementsMap: ElementsMap,
   scene: Scene,
   handleDirection: TransformHandleDirection,
@@ -957,7 +957,7 @@ export const resizeSingleElement = (
     Number.isFinite(newOrigin.x) &&
     Number.isFinite(newOrigin.y)
   ) {
-    let updates: ElementUpdate<ExcalidrawElement> = {
+    let updates: ElementUpdate<StudyBoardElement> = {
       ...newOrigin,
       width: Math.abs(nextWidth),
       height: Math.abs(nextHeight),
@@ -968,14 +968,14 @@ export const resizeSingleElement = (
       updates = {
         ...updates,
         arc: flipEllipseArc(origElement.arc, nextWidth < 0, nextHeight < 0),
-      } as ElementUpdate<ExcalidrawEllipseElement>;
+      } as ElementUpdate<StudyBoardEllipseElement>;
     }
 
     if (isBindingElement(latestElement)) {
       if (latestElement.startBinding) {
         updates = {
           ...updates,
-        } as ElementUpdate<ExcalidrawArrowElement>;
+        } as ElementUpdate<StudyBoardArrowElement>;
 
         if (latestElement.startBinding) {
           unbindBindingElement(latestElement, "start", scene);
@@ -986,7 +986,7 @@ export const resizeSingleElement = (
         updates = {
           ...updates,
           endBinding: null,
-        } as ElementUpdate<ExcalidrawArrowElement>;
+        } as ElementUpdate<StudyBoardArrowElement>;
       }
     }
 
@@ -1041,8 +1041,8 @@ export const resizeSingleElement = (
 };
 
 export const getNextSingleWidthAndHeightFromPointer = (
-  latestElement: ExcalidrawElement,
-  origElement: ExcalidrawElement,
+  latestElement: StudyBoardElement,
+  origElement: StudyBoardElement,
   handleDirection: TransformHandleDirection,
   pointerX: number,
   pointerY: number,
@@ -1135,7 +1135,7 @@ export const getNextSingleWidthAndHeightFromPointer = (
 };
 
 const getNextMultipleWidthAndHeightFromPointer = (
-  selectedElements: readonly NonDeletedExcalidrawElement[],
+  selectedElements: readonly NonDeletedStudyBoardElement[],
   originalElementsMap: ElementsMap,
   elementsMap: ElementsMap,
   handleDirection: TransformHandleDirection,
@@ -1180,7 +1180,7 @@ const getNextMultipleWidthAndHeightFromPointer = (
         ),
       },
     ];
-  }, [] as ExcalidrawTextElementWithContainer[]);
+  }, [] as StudyBoardTextElementWithContainer[]);
 
   const originalBoundingBox = getCommonBoundingBox(
     originalElementsArray.map((orig) => orig).concat(boundTextElements),
@@ -1262,7 +1262,7 @@ const getNextMultipleWidthAndHeightFromPointer = (
 };
 
 export const resizeMultipleElements = (
-  selectedElements: readonly NonDeletedExcalidrawElement[],
+  selectedElements: readonly NonDeletedStudyBoardElement[],
   elementsMap: ElementsMap,
   handleDirection: TransformHandleDirection,
   scene: Scene,
@@ -1311,15 +1311,15 @@ export const resizeMultipleElements = (
     (
       acc: {
         /** element at resize start */
-        orig: NonDeletedExcalidrawElement;
+        orig: NonDeletedStudyBoardElement;
         /** latest element */
-        latest: NonDeletedExcalidrawElement;
+        latest: NonDeletedStudyBoardElement;
       }[],
       element,
     ) => {
       // originalElementsMap holds snapshots of the (non-deleted) selection
       const origElement = originalElementsMap!.get(element.id) as
-        | NonDeletedExcalidrawElement
+        | NonDeletedStudyBoardElement
         | undefined;
       if (origElement) {
         acc.push({ orig: origElement, latest: element });
@@ -1357,7 +1357,7 @@ export const resizeMultipleElements = (
           ),
         },
       ];
-    }, [] as ExcalidrawTextElementWithContainer[]);
+    }, [] as StudyBoardTextElementWithContainer[]);
 
     boundingBox = getCommonBoundingBox([
       ...targetElements
@@ -1451,18 +1451,18 @@ export const resizeMultipleElements = (
     const [flipFactorX, flipFactorY] = [flipByX ? -1 : 1, flipByY ? -1 : 1];
 
     const elementsAndUpdates: {
-      element: NonDeletedExcalidrawElement;
+      element: NonDeletedStudyBoardElement;
       update: Mutable<
-        Pick<ExcalidrawElement, "x" | "y" | "width" | "height" | "angle">
+        Pick<StudyBoardElement, "x" | "y" | "width" | "height" | "angle">
       > & {
-        points?: ExcalidrawLinearElement["points"];
-        fontSize?: ExcalidrawTextElement["fontSize"];
-        scale?: ExcalidrawImageElement["scale"];
-        boundTextFontSize?: ExcalidrawTextElement["fontSize"];
-        startBinding?: ExcalidrawElbowArrowElement["startBinding"];
-        endBinding?: ExcalidrawElbowArrowElement["endBinding"];
-        fixedSegments?: ExcalidrawElbowArrowElement["fixedSegments"];
-        arc?: ExcalidrawEllipseElement["arc"];
+        points?: StudyBoardLinearElement["points"];
+        fontSize?: StudyBoardTextElement["fontSize"];
+        scale?: StudyBoardImageElement["scale"];
+        boundTextFontSize?: StudyBoardTextElement["fontSize"];
+        startBinding?: StudyBoardElbowArrowElement["startBinding"];
+        endBinding?: StudyBoardElbowArrowElement["endBinding"];
+        fixedSegments?: StudyBoardElbowArrowElement["fixedSegments"];
+        arc?: StudyBoardEllipseElement["arc"];
       };
     }[] = [];
 
@@ -1563,7 +1563,7 @@ export const resizeMultipleElements = (
 
       const boundTextElement = originalElementsMap.get(
         getBoundTextElementId(orig) ?? "",
-      ) as ExcalidrawTextElementWithContainer | undefined;
+      ) as StudyBoardTextElementWithContainer | undefined;
 
       // sticky notes derive their label's size from the layout below
       if (boundTextElement && !isStickyNoteElement(orig)) {
@@ -1591,8 +1591,8 @@ export const resizeMultipleElements = (
 
     const elementsToUpdate = elementsAndUpdates.map(({ element }) => element);
     const resizedElementsMap = new Map<
-      ExcalidrawElement["id"],
-      NonDeletedExcalidrawElement
+      StudyBoardElement["id"],
+      NonDeletedStudyBoardElement
     >(elementsAndUpdates.map(({ element }) => [element.id, element]));
 
     for (const {

@@ -1,7 +1,7 @@
-import { pointDistance, pointFrom, type GlobalPoint } from "@excalidraw/math";
-import { invariant } from "@excalidraw/common";
+import { pointDistance, pointFrom, type GlobalPoint } from "@studyboard/math";
+import { invariant } from "@studyboard/common";
 
-import type { NullableGridSize } from "@excalidraw/common";
+import type { NullableGridSize } from "@studyboard/common";
 
 import {
   bindBindingElement,
@@ -24,8 +24,8 @@ import { moveArrowAboveBindable } from "../arrowStacking";
 
 import type {
   ElementsMap,
-  ExcalidrawArrowElement,
-  ExcalidrawBindableElement,
+  StudyBoardArrowElement,
+  StudyBoardBindableElement,
   NonDeleted,
   FixedPointBinding,
   NonDeletedSceneElementsMap,
@@ -37,8 +37,8 @@ import type { ElementsState } from "../types";
 
 export const isFocusPointVisible = (
   focusPoint: GlobalPoint,
-  arrow: ExcalidrawArrowElement,
-  bindableElement: ExcalidrawBindableElement,
+  arrow: StudyBoardArrowElement,
+  bindableElement: StudyBoardBindableElement,
   elementsMap: ElementsMap,
   appState: {
     isBindingEnabled: ElementsState["isBindingEnabled"];
@@ -102,8 +102,8 @@ export const isFocusPointVisible = (
 
 // Updates the arrow endpoints in "orbit" configuration
 const focusPointUpdate = (
-  arrow: NonDeleted<ExcalidrawArrowElement>,
-  bindableElement: ExcalidrawBindableElement | null,
+  arrow: NonDeleted<StudyBoardArrowElement>,
+  bindableElement: StudyBoardBindableElement | null,
   isStartBinding: boolean,
   elementsMap: NonDeletedSceneElementsMap,
   scene: Scene,
@@ -162,7 +162,7 @@ const focusPointUpdate = (
   if (adjacentBinding && adjacentBinding.mode === "orbit") {
     const adjacentBindableElement = elementsMap.get(
       adjacentBinding.elementId,
-    ) as ExcalidrawBindableElement;
+    ) as StudyBoardBindableElement;
 
     if (
       adjacentBindableElement &&
@@ -337,7 +337,7 @@ export const handleFocusPointDrag = (
 };
 
 export const handleFocusPointPointerDown = (
-  arrow: ExcalidrawArrowElement,
+  arrow: StudyBoardArrowElement,
   pointerDownState: { origin: { x: number; y: number } },
   elementsMap: NonDeletedSceneElementsMap,
   appState: Pick<ElementsState, "isBindingEnabled" | "zoom">,
@@ -440,7 +440,7 @@ export const handleFocusPointPointerUp = (
     "Must have a dragged focus point at pointer release",
   );
 
-  const arrow = LinearElementEditor.getElement<ExcalidrawArrowElement>(
+  const arrow = LinearElementEditor.getElement<StudyBoardArrowElement>(
     linearElementEditor.elementId,
     scene.getNonDeletedElementsMap(),
   );
@@ -499,7 +499,7 @@ export const handleFocusPointPointerUp = (
 };
 
 export const handleFocusPointHover = (
-  arrow: ExcalidrawArrowElement,
+  arrow: StudyBoardArrowElement,
   scenePointerX: number,
   scenePointerY: number,
   scene: Scene,

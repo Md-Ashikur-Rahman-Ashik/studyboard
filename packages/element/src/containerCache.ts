@@ -1,16 +1,16 @@
-import type { ExcalidrawTextContainer } from "./types";
+import type { StudyBoardTextContainer } from "./types";
 
 export const originalContainerCache: {
-  [id: ExcalidrawTextContainer["id"]]:
+  [id: StudyBoardTextContainer["id"]]:
     | {
-        height: ExcalidrawTextContainer["height"];
+        height: StudyBoardTextContainer["height"];
       }
     | undefined;
 } = {};
 
 export const updateOriginalContainerCache = (
-  id: ExcalidrawTextContainer["id"],
-  height: ExcalidrawTextContainer["height"],
+  id: StudyBoardTextContainer["id"],
+  height: StudyBoardTextContainer["height"],
 ) => {
   const data =
     originalContainerCache[id] || (originalContainerCache[id] = { height });
@@ -19,7 +19,7 @@ export const updateOriginalContainerCache = (
 };
 
 export const resetOriginalContainerCache = (
-  id: ExcalidrawTextContainer["id"],
+  id: StudyBoardTextContainer["id"],
 ) => {
   if (originalContainerCache[id]) {
     delete originalContainerCache[id];
@@ -27,7 +27,7 @@ export const resetOriginalContainerCache = (
 };
 
 export const getOriginalContainerHeightFromCache = (
-  id: ExcalidrawTextContainer["id"],
+  id: StudyBoardTextContainer["id"],
 ) => {
   return originalContainerCache[id]?.height ?? null;
 };

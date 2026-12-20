@@ -1,6 +1,6 @@
-import { invariant, toBrandedType, type Bounds } from "@excalidraw/common";
+import { invariant, toBrandedType, type Bounds } from "@studyboard/common";
 
-import { clamp, pointFrom, PRECISION } from "@excalidraw/math";
+import { clamp, pointFrom, PRECISION } from "@studyboard/math";
 
 import { bindBindingElement } from "./binding";
 import { updateElbowArrowPoints } from "./elbowArrow";
@@ -22,17 +22,17 @@ import {
 import {
   type NonDeleted,
   type ElementsMap,
-  type ExcalidrawBindableElement,
-  type ExcalidrawElement,
-  type ExcalidrawFlowchartNodeElement,
-  type NonDeletedExcalidrawElement,
+  type StudyBoardBindableElement,
+  type StudyBoardElement,
+  type StudyBoardFlowchartNodeElement,
+  type NonDeletedStudyBoardElement,
   type NonDeletedSceneElementsMap,
   type Ordered,
-  type OrderedExcalidrawElement,
+  type OrderedStudyBoardElement,
 } from "./types";
 
 import type { Scene } from "./Scene";
-import type { PendingExcalidrawElements } from "./types";
+import type { PendingStudyBoardElements } from "./types";
 import type { ElementsState } from "./types";
 
 export type LinkDirection = "up" | "right" | "down" | "left";
@@ -96,9 +96,9 @@ const findNearestFreeSlot = (
 // flowchart as `node` — the whole connected component acts as the obstacle
 // set during placement (#8518).
 const getConnectedFlowchartNodes = (
-  node: ExcalidrawBindableElement,
+  node: StudyBoardBindableElement,
   elementsMap: ElementsMap,
-): ExcalidrawBindableElement[] => {
+): StudyBoardBindableElement[] => {
   // one pass over the scene, so the walk below costs the size of the chart,
   // not chart nodes × all arrows in the scene
   const neighbors = new Map<string, string[]>();
@@ -119,7 +119,7 @@ const getConnectedFlowchartNodes = (
 
   const visited = new Set<string>([node.id]);
   const queue: string[] = [node.id];
-  const connected: ExcalidrawBindableElement[] = [];
+  const connected: StudyBoardBindableElement[] = [];
 
   for (let i = 0; i < queue.length; i++) {
     for (const neighborId of neighbors.get(queue[i]) ?? []) {
@@ -149,7 +149,7 @@ const getConnectedFlowchartNodes = (
 //   existing pending nodes keep their positions, unless the grown cluster
 //   centers on the parent again or no longer fits there
 const placeCluster = (
-  parent: ExcalidrawFlowchartNodeElement,
+  parent: StudyBoardFlowchartNodeElement,
   direction: LinkDirection,
   count: number,
   obstacles: readonly Bounds[],
@@ -231,7 +231,7 @@ const placeCluster = (
 };
 
 const cloneFlowchartNode = (
-  template: ExcalidrawFlowchartNodeElement,
+  template: StudyBoardFlowchartNodeElement,
   x: number,
   y: number,
 ) => {
@@ -264,14 +264,14 @@ const cloneFlowchartNode = (
 
   invariant(
     isFlowchartNodeElement(node),
-    "not an ExcalidrawFlowchartNodeElement",
+    "not an StudyBoardFlowchartNodeElement",
   );
 
   return node;
 };
 
 export const addNewNodes = (
-  startNode: NonDeleted<ExcalidrawFlowchartNodeElement>,
+  startNode: NonDeleted<StudyBoardFlowchartNodeElement>,
   appState: Pick<ElementsState, "currentItemEndArrowhead" | "zoom">,
   direction: LinkDirection,
   scene: Scene,
@@ -291,7 +291,7 @@ export const addNewNodes = (
     stickyCrossStart,
   );
 
-  const nodes: NonDeletedExcalidrawElement[] = [];
+  const nodes: NonDeletedStudyBoardElement[] = [];
   for (const position of positions) {
     const nextNode = cloneFlowchartNode(startNode, position.x, position.y);
     const bindingArrow = createBindingArrow(
@@ -309,8 +309,8 @@ export const addNewNodes = (
 };
 
 const createBindingArrow = (
-  startBindingElement: NonDeleted<ExcalidrawFlowchartNodeElement>,
-  endBindingElement: NonDeleted<ExcalidrawFlowchartNodeElement>,
+  startBindingElement: NonDeleted<StudyBoardFlowchartNodeElement>,
+  endBindingElement: NonDeleted<StudyBoardFlowchartNodeElement>,
   direction: LinkDirection,
   appState: Pick<ElementsState, "currentItemEndArrowhead" | "zoom">,
   scene: Scene,
@@ -403,18 +403,18 @@ const createBindingArrow = (
     appState.zoom,
   );
 
-  const changedElements = new Map<string, OrderedExcalidrawElement>();
+  const changedElements = new Map<string, OrderedStudyBoardElement>();
   changedElements.set(
     startBindingElement.id,
-    startBindingElement as OrderedExcalidrawElement,
+    startBindingElement as OrderedStudyBoardElement,
   );
   changedElements.set(
     endBindingElement.id,
-    endBindingElement as OrderedExcalidrawElement,
+    endBindingElement as OrderedStudyBoardElement,
   );
   changedElements.set(
     bindingArrow.id,
-    bindingArrow as OrderedExcalidrawElement,
+    bindingArrow as OrderedStudyBoardElement,
   );
 
   LinearElementEditor.movePoints(
@@ -438,7 +438,7 @@ const createBindingArrow = (
         [startBindingElement.id, startBindingElement],
         [endBindingElement.id, endBindingElement],
         [bindingArrow.id, bindingArrow],
-      ] as [string, Ordered<NonDeletedExcalidrawElement>][]),
+      ] as [string, Ordered<NonDeletedStudyBoardElement>][]),
     ),
     { points: bindingArrow.points },
   );
@@ -489,10 +489,10 @@ export class FlowChartNavigator {
   }
 
   exploreByDirection(
-    element: ExcalidrawElement,
+    element: StudyBoardElement,
     elementsMap: ElementsMap,
     direction: LinkDirection,
-  ): ExcalidrawElement["id"] | null {
+  ): StudyBoardElement["id"] | null {
     if (!isBindableElement(element)) {
       return null;
     }
@@ -513,7 +513,7 @@ export class FlowChartNavigator {
   }
 
   private static findNodeInDirection(
-    node: ExcalidrawBindableElement,
+    node: StudyBoardBindableElement,
     elementsMap: ElementsMap,
     direction: LinkDirection,
   ) {
@@ -620,10 +620,10 @@ export class FlowChartCreator {
   // cross-axis anchor of the pending cluster, so growing it keeps the
   // already-visible pending nodes in place
   private clusterCrossStart: number | null = null;
-  pendingNodes: PendingExcalidrawElements | null = null;
+  pendingNodes: PendingStudyBoardElements | null = null;
 
   createNodes(
-    startNode: NonDeleted<ExcalidrawFlowchartNodeElement>,
+    startNode: NonDeleted<StudyBoardFlowchartNodeElement>,
     appState: Pick<ElementsState, "currentItemEndArrowhead" | "zoom">,
     direction: LinkDirection,
     scene: Scene,
@@ -658,7 +658,7 @@ export class FlowChartCreator {
 
       invariant(
         frame && isFrameElement(frame),
-        "not an ExcalidrawFrameElement",
+        "not an StudyBoardFrameElement",
       );
 
       if (
@@ -688,7 +688,7 @@ export class FlowChartCreator {
 }
 
 export const isNodeInFlowchart = (
-  element: ExcalidrawFlowchartNodeElement,
+  element: StudyBoardFlowchartNodeElement,
   elementsMap: ElementsMap,
 ) => {
   for (const [, el] of elementsMap) {

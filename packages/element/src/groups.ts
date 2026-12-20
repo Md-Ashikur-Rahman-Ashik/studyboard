@@ -4,11 +4,11 @@ import { isBoundToContainer } from "./typeChecks";
 
 import type {
   GroupId,
-  ExcalidrawElement,
+  StudyBoardElement,
   NonDeleted,
   ElementsMapOrArray,
   ElementsMap,
-  NonDeletedExcalidrawElement,
+  NonDeletedStudyBoardElement,
   NonDeletedElementsMapOrArray,
 } from "./types";
 import type { ElementsState } from "./types";
@@ -19,7 +19,7 @@ export const selectGroup = (
     ElementsState,
     "selectedGroupIds" | "selectedElementIds" | "editingGroupId"
   >,
-  elements: readonly NonDeletedExcalidrawElement[],
+  elements: readonly NonDeletedStudyBoardElement[],
 ): Pick<
   ElementsState,
   "selectedGroupIds" | "selectedElementIds" | "editingGroupId"
@@ -64,12 +64,12 @@ export const selectGroup = (
  */
 export const isSelectedViaGroup = (
   appState: Pick<ElementsState, "editingGroupId" | "selectedGroupIds">,
-  element: ExcalidrawElement,
+  element: StudyBoardElement,
 ) => getSelectedGroupForElement(appState, element) != null;
 
 export const getSelectedGroupForElement = (
   appState: Pick<ElementsState, "editingGroupId" | "selectedGroupIds">,
-  element: ExcalidrawElement,
+  element: StudyBoardElement,
 ) =>
   element.groupIds
     .filter((groupId) => groupId !== appState.editingGroupId)
@@ -85,7 +85,7 @@ export const getSelectedGroupIds = (
 // given a list of elements, return the the actual group ids that should be selected
 // or used to update the elements
 export const selectGroupsFromGivenElements = (
-  elements: readonly NonDeletedExcalidrawElement[],
+  elements: readonly NonDeletedStudyBoardElement[],
   appState: Pick<
     ElementsState,
     "selectedGroupIds" | "selectedElementIds" | "editingGroupId"
@@ -129,7 +129,7 @@ export const editGroupForSelectedElement = <
   >,
 >(
   appState: T,
-  element: NonDeleted<ExcalidrawElement>,
+  element: NonDeleted<StudyBoardElement>,
 ): T => {
   return {
     ...appState,
@@ -141,13 +141,13 @@ export const editGroupForSelectedElement = <
   };
 };
 
-export const isElementInGroup = (element: ExcalidrawElement, groupId: string) =>
+export const isElementInGroup = (element: StudyBoardElement, groupId: string) =>
   element.groupIds.includes(groupId);
 
 export const getElementsInGroup = <
-  P extends NonDeletedExcalidrawElement | ExcalidrawElement,
+  P extends NonDeletedStudyBoardElement | StudyBoardElement,
 >(
-  elements: P extends NonDeletedExcalidrawElement
+  elements: P extends NonDeletedStudyBoardElement
     ? NonDeletedElementsMapOrArray
     : ElementsMapOrArray,
   groupId: string,
@@ -162,12 +162,12 @@ export const getElementsInGroup = <
 };
 
 export const getSelectedGroupIdForElement = (
-  element: ExcalidrawElement,
+  element: StudyBoardElement,
   selectedGroupIds: { [groupId: string]: boolean },
 ) => element.groupIds.find((groupId) => selectedGroupIds[groupId]);
 
 export const addToGroup = (
-  prevGroupIds: ExcalidrawElement["groupIds"],
+  prevGroupIds: StudyBoardElement["groupIds"],
   newGroupId: GroupId,
   editingGroupId: ElementsState["editingGroupId"],
 ) => {
@@ -183,12 +183,12 @@ export const addToGroup = (
 };
 
 export const removeFromSelectedGroups = (
-  groupIds: ExcalidrawElement["groupIds"],
+  groupIds: StudyBoardElement["groupIds"],
   selectedGroupIds: { [groupId: string]: boolean },
 ) => groupIds.filter((groupId) => !selectedGroupIds[groupId]);
 
 export const getMaximumGroups = <
-  T extends NonDeletedExcalidrawElement | ExcalidrawElement,
+  T extends NonDeletedStudyBoardElement | StudyBoardElement,
 >(
   elements: T[],
   elementsMap: ElementsMap,
@@ -232,7 +232,7 @@ export const getNonDeletedGroupIds = (elements: ElementsMap) => {
 };
 
 export const elementsAreInSameGroup = (
-  elements: readonly ExcalidrawElement[],
+  elements: readonly StudyBoardElement[],
 ) => {
   const allGroups = elements.flatMap((element) => element.groupIds);
   const groupCount = new Map<string, number>();
@@ -248,12 +248,12 @@ export const elementsAreInSameGroup = (
   return maxGroup === elements.length;
 };
 
-export const isInGroup = (element: ExcalidrawElement) => {
+export const isInGroup = (element: StudyBoardElement) => {
   return element.groupIds.length > 0;
 };
 
 export const getNewGroupIdsForDuplication = (
-  groupIds: ExcalidrawElement["groupIds"],
+  groupIds: StudyBoardElement["groupIds"],
   editingGroupId: ElementsState["editingGroupId"],
   mapper: (groupId: GroupId) => GroupId,
 ) => {
@@ -273,13 +273,13 @@ export const getNewGroupIdsForDuplication = (
 // given a list of selected elements, return the element grouped by their immediate group selected state
 // in the case if only one group is selected and all elements selected are within the group, it will respect group hierarchy in accordance to their nested grouping order
 export const getSelectedElementsByGroup = (
-  selectedElements: NonDeletedExcalidrawElement[],
+  selectedElements: NonDeletedStudyBoardElement[],
   elementsMap: ElementsMap,
   appState: Readonly<
     Pick<ElementsState, "selectedGroupIds" | "editingGroupId">
   >,
-): NonDeletedExcalidrawElement[][] => {
-  const buckets: Map<string, NonDeletedExcalidrawElement[]> = new Map();
+): NonDeletedStudyBoardElement[][] => {
+  const buckets: Map<string, NonDeletedStudyBoardElement[]> = new Map();
   const selectedGroupIds = getSelectedGroupIds(appState);
   const isSingleSelectedGroupCase =
     selectedGroupIds.length === 1 &&

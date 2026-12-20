@@ -52,7 +52,7 @@ const toRepoPath = (id: string) => {
 };
 
 /**
- * The package a module comes from: its npm package, `@excalidraw/<name>` for
+ * The package a module comes from: its npm package, `@studyboard/<name>` for
  * the monorepo's packages, the app, or the bundler's own helpers.
  */
 const getPackage = (moduleId: string) => {
@@ -69,7 +69,7 @@ const getPackage = (moduleId: string) => {
     return "(bundler)";
   }
   const [dir, name] = toRepoPath(id).split("/");
-  return dir === "packages" ? `@excalidraw/${name}` : dir;
+  return dir === "packages" ? `@studyboard/${name}` : dir;
 };
 
 const getSizes = (source: string | Uint8Array) => {
@@ -112,12 +112,12 @@ const getInitialFiles = (chunks: Rollup.OutputChunk[]) => {
  * maps aside) with its minified, gzip and Brotli (maximum compression) sizes,
  * whether the page loads it initially and, for chunks, the bytes per source
  * package. Master CI (`.github/workflows/stats.yml`) posts it to the
- * Excalidraw+ admin (`scripts/stats/post.mjs`); applied by
+ * stats admin (`scripts/stats/post.mjs`); applied by
  * `scripts/stats/vite.config.mts`, not by the app's own builds.
  */
 export const bundleStatsPlugin = (): Plugin => {
   return {
-    name: "excalidraw-bundle-stats",
+    name: "studyboard-bundle-stats",
     apply: "build",
     enforce: "post",
     writeBundle(options, bundle) {

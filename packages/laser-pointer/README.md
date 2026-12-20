@@ -2,7 +2,7 @@
 
 ## Usage
 
-    import { LaserPointer } from '@excalidraw/laser-pointer'
+    import { LaserPointer } from '@studyboard/laser-pointer'
 
     const stroke = new LaserPointer(options)
 

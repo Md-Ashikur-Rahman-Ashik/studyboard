@@ -9,15 +9,15 @@ const getConfig = (outdir) => ({
   entryNames: "[name]",
   assetNames: "[dir]/[name]",
   // resolve workspace packages (linked through node_modules) to their
-  // sources: see the "excalidraw-source" condition in their `exports`
-  conditions: ["excalidraw-source"],
+  // sources: see the "studyboard-source" condition in their `exports`
+  conditions: ["studyboard-source"],
   external: [
-    "@excalidraw/common",
-    "@excalidraw/element",
-    "@excalidraw/history",
-    "@excalidraw/math",
-    "@excalidraw/sloppy",
-    "@excalidraw/fractional-indexing",
+    "@studyboard/common",
+    "@studyboard/element",
+    "@studyboard/history",
+    "@studyboard/math",
+    "@studyboard/sloppy",
+    "@studyboard/fractional-indexing",
   ],
 });
 

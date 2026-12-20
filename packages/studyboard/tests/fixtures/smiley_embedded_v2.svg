@@ -1,0 +1,16 @@
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 77">
+  <!-- svg-source:studyboard -->
+  <!-- payload-type:application/vnd.studyboard+json --><!-- payload-version:2 --><!-- payload-start -->eyJ2ZXJzaW9uIjogIjEiLCAiZW5jb2RpbmciOiAiYnN0cmluZyIsICJjb21wcmVzc2VkIjogdHJ1ZSwgImVuY29kZWQiOiAieJxlUstOwzBcdTAwMTC881x1MDAxNZG5XCLUpqRcdTAwMGZuUFx1MDAxZeLCpVx1MDAxMlxiIYTcZJtYNbZlbygpQuIzuPGLfFx1MDAwMl63xGnJIdLO7s6sd/b9IElcdTAwMTg2XHUwMDA22GnCXHUwMDFj1kUz19xcdTAwMTbsiPBXsE5o5VNpiJ2ubVx1MDAxZSqlzrncXHUwMDE0gYRcdTAwMTdQ6Dz86OMkeVx1MDAwZn+fXHUwMDExXHUwMDA1lc6m47yRV9dmfd67Wa2bi1x1MDAwN3i+XHUwMDBiraHoT1x1MDAxYuFcciP65qHxeNjGjY9cdTAwMDfZ6DhrkZUosFwiNFx1MDAxNlUgylxuPZaNWoyrUlx1MDAxMn+vRVx1MDAxY1q9hKmW2pLuYT5Jecqj9Jzny9LqWlx1MDAxNW1cclqunOHWPzPWLYSUM2xcdTAwMDI7q3he1Vx1MDAxNtieyv12yP5cdTAwMWXe9jktRVx1MDAxMbu8bFkpcG6nR1x1MDAxYp5cdTAwMGKkXHUwMDE19HvxXHUwMDFkNKO5KcLen/b5K27Nloc5XG46k1x1MDAwMZAvadpcdTAwMWKNXHUwMDA2w0mU6bg92Fx1MDAwN2+1XG7GZ5NskFxyY1q4XHUwMDBi7z9cdTAwMDbGXHUwMDA1l1x1MDAwZeJcdTAwMWFpg5eb29hMqWopo+1kt1x1MDAxZu7n++uzs1OtcCbWsOsroVf8RchmZy1EcSZFqcJBwqLjjZ9cdTAwMWGFv9A2jdp0XHUwMDFkdiCFXCKVk35cdTAwMDA//D/skHFjZsiRcps7Zq9cdTAwMDJW5/9v4nBcdTAwMTG+Lat3Q1x1MDAxNNvJ6Z1cdTAwMDfE+fFcdTAwMGIvO+LLIn0=<!-- payload-end -->
+  <defs>
+    <style>
+      @font-face {
+        font-family: "Virgil";
+        src: url("https://studyboard.com/Virgil.woff2");
+      }
+      @font-face {
+        font-family: "Cascadia";
+        src: url("https://studyboard.com/Cascadia.woff2");
+      }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="56" height="77" fill="#ffffff"></rect><g transform="translate(10 10) rotate(0 18 28.5)"><text x="0" y="41" font-family="Virgil, Segoe UI Emoji" font-size="36px" fill="#c92a2a" text-anchor="start" style="white-space: pre;" direction="ltr">😀</text></g></svg>

@@ -1,18 +1,18 @@
-// Re-export from @excalidraw/excalidraw for backwards compatibility
+// Re-export from @studyboard/studyboard for backwards compatibility
 export {
   exportScene,
   exportToClipboard,
   MIME_TYPES,
-} from "@excalidraw/excalidraw/scene/export";
+} from "@studyboard/studyboard/scene/export";
 
-export { registerFontResolvers } from "@excalidraw/excalidraw/fonts/resolvers";
+export { registerFontResolvers } from "@studyboard/studyboard/fonts/resolvers";
 
 export type {
   ExportSceneData,
   ExportSceneConfig,
   ExportSceneOptions,
-} from "@excalidraw/excalidraw/scene/export";
+} from "@studyboard/studyboard/scene/export";
 
-export { elementsOverlappingBBox } from "@excalidraw/element";
-export { getCommonBounds } from "@excalidraw/element";
-export type { RenderEnvironment } from "@excalidraw/element";
+export { elementsOverlappingBBox } from "@studyboard/element";
+export { getCommonBounds } from "@studyboard/element";
+export type { RenderEnvironment } from "@studyboard/element";

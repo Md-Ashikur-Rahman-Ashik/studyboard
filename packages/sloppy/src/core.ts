@@ -1,7 +1,7 @@
 // Ported from roughjs@4.6.4 (src/core.ts): https://github.com/pshihn/rough/blob/7944f1c/src/core.ts
 // MIT License, Copyright (c) 2019 Preet Shihn. See LICENSE.
 
-import type { Random } from "@excalidraw/math";
+import type { Random } from "@studyboard/math";
 
 import type { Point } from "./geometry";
 

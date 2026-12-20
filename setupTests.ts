@@ -7,13 +7,13 @@ import { configure } from "@testing-library/react";
 import { diffStringsUnified } from "jest-diff";
 import { vi } from "vitest";
 
-import polyfill from "./packages/excalidraw/polyfill";
-import { mockThrottleRAF } from "./packages/excalidraw/tests/helpers/mocks";
-import { yellow } from "./packages/excalidraw/tests/helpers/colorize";
+import polyfill from "./packages/studyboard/polyfill";
+import { mockThrottleRAF } from "./packages/studyboard/tests/helpers/mocks";
+import { yellow } from "./packages/studyboard/tests/helpers/colorize";
 import {
   PolyfillLocalStorage,
   testPolyfills,
-} from "./packages/excalidraw/tests/helpers/polyfills";
+} from "./packages/studyboard/tests/helpers/polyfills";
 
 Object.assign(globalThis, testPolyfills);
 PolyfillLocalStorage();
@@ -26,7 +26,7 @@ CanvasRenderingContext2D.prototype.getImageData = (_x, _y, width, height) => {
   return image;
 };
 
-// typed in packages/excalidraw/global.d.ts
+// typed in packages/studyboard/global.d.ts
 expect.extend({
   toCloselyEqualPoints(received, expected, precision) {
     if (!Array.isArray(received) || !Array.isArray(expected)) {
@@ -74,8 +74,8 @@ if (!debugDom) {
   });
 }
 
-vi.mock("@excalidraw/common", async (importOriginal) => {
-  const module = await importOriginal<typeof import("@excalidraw/common")>();
+vi.mock("@studyboard/common", async (importOriginal) => {
+  const module = await importOriginal<typeof import("@studyboard/common")>();
 
   return {
     ...module,
@@ -143,22 +143,22 @@ Object.defineProperty(document, "fonts", {
   },
 });
 
-Object.defineProperty(window, "EXCALIDRAW_ASSET_PATH", {
+Object.defineProperty(window, "STUDYBOARD_ASSET_PATH", {
   value: `file://${__dirname}/`,
 });
 
 // mock the font fetch only, so that everything else, as font subsetting, can run inside of the (snapshot) tests
 vi.mock(
-  "./packages/excalidraw/fonts/ExcalidrawFontFace",
+  "./packages/studyboard/fonts/StudyBoardFontFace",
   async (importOriginal) => {
     const mod = await importOriginal<
-      typeof import("./packages/excalidraw/fonts/ExcalidrawFontFace")
+      typeof import("./packages/studyboard/fonts/StudyBoardFontFace")
     >();
-    const ExcalidrawFontFaceImpl = mod.ExcalidrawFontFace;
+    const StudyBoardFontFaceImpl = mod.StudyBoardFontFace;
 
     return {
       ...mod,
-      ExcalidrawFontFace: class extends ExcalidrawFontFaceImpl {
+      StudyBoardFontFace: class extends StudyBoardFontFaceImpl {
         public async fetchFont(url: URL): Promise<ArrayBuffer> {
           if (!url.toString().startsWith("file://")) {
             return super.fetchFont(url);

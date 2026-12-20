@@ -21,7 +21,7 @@ export interface FontMetadata {
     ascender: number;
     /** hhea.descender metric */
     descender: number;
-    /** harcoded unitless line-height, https://github.com/excalidraw/excalidraw/pull/6360#issuecomment-1477635971 */
+    /** harcoded unitless line-height,  */
     lineHeight: number;
   };
   /** flag to indicate a deprecated font */
@@ -148,7 +148,7 @@ Object.freeze(FONT_METADATA);
  * Metrics for custom (provider-qualified) families, registered at runtime by
  * the editor's font registry - the single seam through which they reach the
  * metric helpers below, keeping {@link FONT_METADATA} frozen. Those helpers
- * must live in this package, as `@excalidraw/element` consumes them.
+ * must live in this package, as `@studyboard/element` consumes them.
  *
  * Page-global, never per editor: a qualified family identifies exactly one
  * definition, so its metrics are a fact about the family.

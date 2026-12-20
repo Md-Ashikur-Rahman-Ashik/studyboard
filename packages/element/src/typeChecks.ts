@@ -1,112 +1,112 @@
-import { ROUNDNESS, assertNever } from "@excalidraw/common";
+import { ROUNDNESS, assertNever } from "@studyboard/common";
 
-import { pointsEqual } from "@excalidraw/math";
+import { pointsEqual } from "@studyboard/math";
 
-import type { MarkNonNullable } from "@excalidraw/common/utility-types";
+import type { MarkNonNullable } from "@studyboard/common/utility-types";
 
 import { isPartialEllipseArc } from "./ellipseArc";
 
 import type {
-  ExcalidrawElement,
-  ExcalidrawTextElement,
-  ExcalidrawEmbeddableElement,
-  ExcalidrawLinearElement,
-  ExcalidrawBindableElement,
-  ExcalidrawEllipseArcElement,
-  ExcalidrawFreeDrawElement,
-  InitializedExcalidrawImageElement,
-  ExcalidrawImageElement,
-  ExcalidrawTextElementWithContainer,
-  ExcalidrawTextContainer,
-  ExcalidrawFrameElement,
+  StudyBoardElement,
+  StudyBoardTextElement,
+  StudyBoardEmbeddableElement,
+  StudyBoardLinearElement,
+  StudyBoardBindableElement,
+  StudyBoardEllipseArcElement,
+  StudyBoardFreeDrawElement,
+  InitializedStudyBoardImageElement,
+  StudyBoardImageElement,
+  StudyBoardTextElementWithContainer,
+  StudyBoardTextContainer,
+  StudyBoardFrameElement,
   RoundnessType,
-  ExcalidrawFrameLikeElement,
-  ExcalidrawElementType,
-  ExcalidrawIframeElement,
-  ExcalidrawIframeLikeElement,
-  ExcalidrawMagicFrameElement,
-  ExcalidrawArrowElement,
-  ExcalidrawElbowArrowElement,
-  ExcalidrawLineElement,
-  ExcalidrawFlowchartNodeElement,
-  ExcalidrawLinearElementSubType,
-  ExcalidrawStickyNoteElement,
+  StudyBoardFrameLikeElement,
+  StudyBoardElementType,
+  StudyBoardIframeElement,
+  StudyBoardIframeLikeElement,
+  StudyBoardMagicFrameElement,
+  StudyBoardArrowElement,
+  StudyBoardElbowArrowElement,
+  StudyBoardLineElement,
+  StudyBoardFlowchartNodeElement,
+  StudyBoardLinearElementSubType,
+  StudyBoardStickyNoteElement,
 } from "./types";
 import type { ElementOrToolType } from "./types";
 
-export const isInitializedImageElement = <T extends ExcalidrawElement>(
+export const isInitializedImageElement = <T extends StudyBoardElement>(
   element: T | null,
-): element is T & InitializedExcalidrawImageElement => {
+): element is T & InitializedStudyBoardImageElement => {
   return !!element && element.type === "image" && !!element.fileId;
 };
 
-export const isImageElement = <T extends ExcalidrawElement>(
+export const isImageElement = <T extends StudyBoardElement>(
   element: T | null,
-): element is T & ExcalidrawImageElement => {
+): element is T & StudyBoardImageElement => {
   return !!element && element.type === "image";
 };
 
-export const isEmbeddableElement = <T extends ExcalidrawElement>(
+export const isEmbeddableElement = <T extends StudyBoardElement>(
   element: T | null | undefined,
-): element is T & ExcalidrawEmbeddableElement => {
+): element is T & StudyBoardEmbeddableElement => {
   return !!element && element.type === "embeddable";
 };
 
-export const isIframeElement = <T extends ExcalidrawElement>(
+export const isIframeElement = <T extends StudyBoardElement>(
   element: T | null,
-): element is T & ExcalidrawIframeElement => {
+): element is T & StudyBoardIframeElement => {
   return !!element && element.type === "iframe";
 };
 
-export const isIframeLikeElement = <T extends ExcalidrawElement>(
+export const isIframeLikeElement = <T extends StudyBoardElement>(
   element: T | null,
-): element is T & ExcalidrawIframeLikeElement => {
+): element is T & StudyBoardIframeLikeElement => {
   return (
     !!element && (element.type === "iframe" || element.type === "embeddable")
   );
 };
 
-export const isTextElement = <T extends ExcalidrawElement>(
+export const isTextElement = <T extends StudyBoardElement>(
   element: T | null,
-): element is T & ExcalidrawTextElement => {
+): element is T & StudyBoardTextElement => {
   return element != null && element.type === "text";
 };
 
-export const isStickyNoteElement = <T extends ExcalidrawElement>(
+export const isStickyNoteElement = <T extends StudyBoardElement>(
   element: T | null | undefined,
-): element is T & ExcalidrawStickyNoteElement => {
+): element is T & StudyBoardStickyNoteElement => {
   return element != null && element.type === "stickynote";
 };
 
-export const isFrameElement = <T extends ExcalidrawElement>(
+export const isFrameElement = <T extends StudyBoardElement>(
   element: T | null,
-): element is T & ExcalidrawFrameElement => {
+): element is T & StudyBoardFrameElement => {
   return element != null && element.type === "frame";
 };
 
-export const isMagicFrameElement = <T extends ExcalidrawElement>(
+export const isMagicFrameElement = <T extends StudyBoardElement>(
   element: T | null,
-): element is T & ExcalidrawMagicFrameElement => {
+): element is T & StudyBoardMagicFrameElement => {
   return element != null && element.type === "magicframe";
 };
 
-export const isFrameLikeElement = <T extends ExcalidrawElement>(
+export const isFrameLikeElement = <T extends StudyBoardElement>(
   element: T | null,
-): element is T & ExcalidrawFrameLikeElement => {
+): element is T & StudyBoardFrameLikeElement => {
   return (
     element != null &&
     (element.type === "frame" || element.type === "magicframe")
   );
 };
 
-export const isFreeDrawElement = <T extends ExcalidrawElement>(
+export const isFreeDrawElement = <T extends StudyBoardElement>(
   element?: T | null,
-): element is T & ExcalidrawFreeDrawElement => {
+): element is T & StudyBoardFreeDrawElement => {
   return element != null && isFreeDrawElementType(element.type);
 };
 
 export const isFreeDrawElementType = (
-  elementType: ExcalidrawElementType,
+  elementType: StudyBoardElementType,
 ): boolean => {
   return elementType === "freedraw";
 };
@@ -116,8 +116,8 @@ export const isFreeDrawElementType = (
  * arc sweeps all of it, which draws as any whole ellipse.
  */
 export const isEllipseArcElement = (
-  element?: ExcalidrawElement | null,
-): element is ExcalidrawEllipseArcElement => {
+  element?: StudyBoardElement | null,
+): element is StudyBoardEllipseArcElement => {
   return (
     element != null &&
     element.type === "ellipse" &&
@@ -126,48 +126,48 @@ export const isEllipseArcElement = (
   );
 };
 
-export const isLinearElement = <T extends ExcalidrawElement>(
+export const isLinearElement = <T extends StudyBoardElement>(
   element?: T | null,
-): element is T & ExcalidrawLinearElement => {
+): element is T & StudyBoardLinearElement => {
   return element != null && isLinearElementType(element.type);
 };
 
-export const isLineElement = <T extends ExcalidrawElement>(
+export const isLineElement = <T extends StudyBoardElement>(
   element?: T | null,
-): element is T & ExcalidrawLineElement => {
+): element is T & StudyBoardLineElement => {
   return element != null && element.type === "line";
 };
 
-export const isArrowElement = <T extends ExcalidrawElement>(
+export const isArrowElement = <T extends StudyBoardElement>(
   element?: T | null,
-): element is T & ExcalidrawArrowElement => {
+): element is T & StudyBoardArrowElement => {
   return element != null && element.type === "arrow";
 };
 
-export const isElbowArrow = <T extends ExcalidrawElement>(
+export const isElbowArrow = <T extends StudyBoardElement>(
   element?: T,
-): element is T & ExcalidrawElbowArrowElement => {
+): element is T & StudyBoardElbowArrowElement => {
   return isArrowElement(element) && element.elbowed;
 };
 
 /**
  * sharp or curved arrow, but not elbow
  */
-export const isSimpleArrow = <T extends ExcalidrawElement>(
+export const isSimpleArrow = <T extends StudyBoardElement>(
   element?: T,
-): element is T & ExcalidrawArrowElement => {
+): element is T & StudyBoardArrowElement => {
   return isArrowElement(element) && !element.elbowed;
 };
 
-export const isSharpArrow = <T extends ExcalidrawElement>(
+export const isSharpArrow = <T extends StudyBoardElement>(
   element?: T,
-): element is T & ExcalidrawArrowElement => {
+): element is T & StudyBoardArrowElement => {
   return isArrowElement(element) && !element.elbowed && !element.roundness;
 };
 
-export const isCurvedArrow = <T extends ExcalidrawElement>(
+export const isCurvedArrow = <T extends StudyBoardElement>(
   element?: T,
-): element is T & ExcalidrawArrowElement => {
+): element is T & StudyBoardArrowElement => {
   return (
     isArrowElement(element) && !element.elbowed && element.roundness !== null
   );
@@ -181,10 +181,10 @@ export const isLinearElementType = (
   );
 };
 
-export const isBindingElement = <T extends ExcalidrawElement>(
+export const isBindingElement = <T extends StudyBoardElement>(
   element?: T | null,
   includeLocked = true,
-): element is T & ExcalidrawArrowElement => {
+): element is T & StudyBoardArrowElement => {
   return (
     element != null &&
     (!element.locked || includeLocked === true) &&
@@ -198,10 +198,10 @@ export const isBindingElementType = (
   return elementType === "arrow";
 };
 
-export const isBindableElement = <T extends ExcalidrawElement>(
+export const isBindableElement = <T extends StudyBoardElement>(
   element: T | null | undefined,
   includeLocked = true,
-): element is T & ExcalidrawBindableElement => {
+): element is T & StudyBoardBindableElement => {
   return (
     element != null &&
     (!element.locked || includeLocked === true) &&
@@ -218,9 +218,9 @@ export const isBindableElement = <T extends ExcalidrawElement>(
   );
 };
 
-export const isRectanguloidElement = <T extends ExcalidrawElement>(
+export const isRectanguloidElement = <T extends StudyBoardElement>(
   element?: T | null,
-): element is T & ExcalidrawBindableElement => {
+): element is T & StudyBoardBindableElement => {
   return (
     element != null &&
     (element.type === "rectangle" ||
@@ -237,9 +237,9 @@ export const isRectanguloidElement = <T extends ExcalidrawElement>(
 
 // TODO: Remove this when proper distance calculation is introduced
 // @see binding.ts:distanceToBindableElement()
-export const isRectangularElement = <T extends ExcalidrawElement>(
+export const isRectangularElement = <T extends StudyBoardElement>(
   element?: T | null,
-): element is T & ExcalidrawBindableElement => {
+): element is T & StudyBoardBindableElement => {
   return (
     element != null &&
     (element.type === "rectangle" ||
@@ -254,10 +254,10 @@ export const isRectangularElement = <T extends ExcalidrawElement>(
   );
 };
 
-export const isTextBindableContainer = <T extends ExcalidrawElement>(
+export const isTextBindableContainer = <T extends StudyBoardElement>(
   element: T | null,
   includeLocked = true,
-): element is T & ExcalidrawTextContainer => {
+): element is T & StudyBoardTextContainer => {
   return (
     element != null &&
     (!element.locked || includeLocked === true) &&
@@ -269,10 +269,10 @@ export const isTextBindableContainer = <T extends ExcalidrawElement>(
   );
 };
 
-export const isExcalidrawElement = (
+export const isStudyBoardElement = (
   element: any,
-): element is ExcalidrawElement => {
-  const type: ExcalidrawElementType | undefined = element?.type;
+): element is StudyBoardElement => {
+  const type: StudyBoardElementType | undefined = element?.type;
   if (!type) {
     return false;
   }
@@ -300,9 +300,9 @@ export const isExcalidrawElement = (
   }
 };
 
-export const isFlowchartNodeElement = <T extends ExcalidrawElement>(
+export const isFlowchartNodeElement = <T extends StudyBoardElement>(
   element: T,
-): element is T & ExcalidrawFlowchartNodeElement => {
+): element is T & StudyBoardFlowchartNodeElement => {
   return (
     element.type === "rectangle" ||
     element.type === "stickynote" ||
@@ -311,19 +311,19 @@ export const isFlowchartNodeElement = <T extends ExcalidrawElement>(
   );
 };
 
-export const hasBoundTextElement = <T extends ExcalidrawElement>(
+export const hasBoundTextElement = <T extends StudyBoardElement>(
   element: T | null,
 ): element is T &
-  MarkNonNullable<ExcalidrawBindableElement, "boundElements"> => {
+  MarkNonNullable<StudyBoardBindableElement, "boundElements"> => {
   return (
     isTextBindableContainer(element) &&
     !!element.boundElements?.some(({ type }) => type === "text")
   );
 };
 
-export const isBoundToContainer = <T extends ExcalidrawElement>(
+export const isBoundToContainer = <T extends StudyBoardElement>(
   element: T | null,
-): element is T & ExcalidrawTextElementWithContainer => {
+): element is T & StudyBoardTextElementWithContainer => {
   return (
     element !== null &&
     "containerId" in element &&
@@ -332,7 +332,7 @@ export const isBoundToContainer = <T extends ExcalidrawElement>(
   );
 };
 
-export const isArrowBoundToElement = (element: ExcalidrawArrowElement) => {
+export const isArrowBoundToElement = (element: StudyBoardArrowElement) => {
   return !!element.startBinding || !!element.endBinding;
 };
 
@@ -350,7 +350,7 @@ export const isUsingProportionalRadius = (type: string) =>
 
 export const canApplyRoundnessTypeToElement = (
   roundnessType: RoundnessType,
-  element: ExcalidrawElement,
+  element: StudyBoardElement,
 ) => {
   if (
     (roundnessType === ROUNDNESS.ADAPTIVE_RADIUS ||
@@ -372,7 +372,7 @@ export const canApplyRoundnessTypeToElement = (
 };
 
 export const getDefaultRoundnessTypeForElement = (
-  element: ExcalidrawElement,
+  element: StudyBoardElement,
 ) => {
   if (isUsingProportionalRadius(element.type)) {
     return {
@@ -390,8 +390,8 @@ export const getDefaultRoundnessTypeForElement = (
 };
 
 export const getLinearElementSubType = (
-  element: ExcalidrawLinearElement,
-): ExcalidrawLinearElementSubType => {
+  element: StudyBoardLinearElement,
+): StudyBoardLinearElementSubType => {
   if (isSharpArrow(element)) {
     return "sharpArrow";
   }
@@ -412,13 +412,13 @@ export const getLinearElementSubType = (
  *  canBecomePolygon(points).
  */
 export const isValidPolygon = (
-  points: ExcalidrawLineElement["points"],
+  points: StudyBoardLineElement["points"],
 ): boolean => {
   return points.length > 3 && pointsEqual(points[0], points[points.length - 1]);
 };
 
 export const canBecomePolygon = (
-  points: ExcalidrawLineElement["points"],
+  points: StudyBoardLineElement["points"],
 ): boolean => {
   return (
     points.length > 3 ||

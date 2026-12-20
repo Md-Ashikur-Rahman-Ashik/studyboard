@@ -5,23 +5,23 @@ import { isNonDeletedElement } from "./sceneElements";
 
 import type {
   ElementsMap,
-  ExcalidrawElement,
-  ExcalidrawTextContainer,
-  ExcalidrawTextElement,
-  ExcalidrawTextElementWithContainer,
+  StudyBoardElement,
+  StudyBoardTextContainer,
+  StudyBoardTextElement,
+  StudyBoardTextElementWithContainer,
   NonDeleted,
 } from "./types";
 
-export const getBoundTextElementId = (container: ExcalidrawElement | null) => {
+export const getBoundTextElementId = (container: StudyBoardElement | null) => {
   return container?.boundElements?.length
     ? container?.boundElements?.find((ele) => ele.type === "text")?.id || null
     : null;
 };
 
 export const getBoundTextElement = (
-  element: ExcalidrawElement | null,
+  element: StudyBoardElement | null,
   elementsMap: ElementsMap,
-): NonDeleted<ExcalidrawTextElementWithContainer> | null => {
+): NonDeleted<StudyBoardTextElementWithContainer> | null => {
   if (!element) {
     return null;
   }
@@ -29,7 +29,7 @@ export const getBoundTextElement = (
 
   if (boundTextElementId) {
     const boundTextElement = (elementsMap.get(boundTextElementId) ||
-      null) as NonDeleted<ExcalidrawTextElementWithContainer> | null;
+      null) as NonDeleted<StudyBoardTextElementWithContainer> | null;
 
     // SAFETY: This should never happen, but log it just in case
     if (boundTextElement && !isNonDeletedElement(boundTextElement)) {
@@ -44,8 +44,8 @@ export const getBoundTextElement = (
 };
 
 export const getContainerElement = <
-  T extends ExcalidrawTextElement,
-  R extends ExcalidrawTextContainer,
+  T extends StudyBoardTextElement,
+  R extends StudyBoardTextContainer,
 >(
   element: T | null,
   elementsMap: ElementsMap,

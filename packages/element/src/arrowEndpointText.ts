@@ -7,7 +7,7 @@
  * points) lives in `App.arrowText.ts`; the generic binding bookkeeping these
  * helpers rely on stays in `binding.ts`.
  */
-import { TEXT_ALIGN, VERTICAL_ALIGN } from "@excalidraw/common";
+import { TEXT_ALIGN, VERTICAL_ALIGN } from "@studyboard/common";
 
 import {
   pointDistance,
@@ -18,9 +18,9 @@ import {
   vectorFromPoint,
   vectorNormalize,
   vectorScale,
-} from "@excalidraw/math";
+} from "@studyboard/math";
 
-import type { GlobalPoint } from "@excalidraw/math";
+import type { GlobalPoint } from "@studyboard/math";
 
 import { getBindingGap, normalizeFixedPoint } from "./binding";
 import {
@@ -37,18 +37,18 @@ import { isArrowElement, isElbowArrow } from "./typeChecks";
 import type { Heading } from "./heading";
 import type {
   ElementsMap,
-  ExcalidrawArrowElement,
-  ExcalidrawTextElement,
+  StudyBoardArrowElement,
+  StudyBoardTextElement,
   FixedPoint,
   NonDeleted,
-  NonDeletedExcalidrawElement,
+  NonDeletedStudyBoardElement,
   TextAlign,
   VerticalAlign,
 } from "./types";
 import type { ElementsState } from "./types";
 
 export type ArrowEndpoint = {
-  arrow: NonDeleted<ExcalidrawArrowElement>;
+  arrow: NonDeleted<StudyBoardArrowElement>;
   startOrEnd: "start" | "end";
 };
 
@@ -59,7 +59,7 @@ export type ArrowEndpoint = {
  */
 export const getUnboundArrowEndpointAtPoint = (
   scenePointer: GlobalPoint,
-  elements: readonly NonDeletedExcalidrawElement[],
+  elements: readonly NonDeletedStudyBoardElement[],
   elementsMap: ElementsMap,
   zoom: ElementsState["zoom"],
 ): ArrowEndpoint | null => {
@@ -130,7 +130,7 @@ export const getUnboundArrowEndpointAtPoint = (
  * typed, so the arrow doesn't swing around during editing.
  */
 export const getTextBindingForArrowEndpoint = (
-  arrow: NonDeleted<ExcalidrawArrowElement>,
+  arrow: NonDeleted<StudyBoardArrowElement>,
   startOrEnd: "start" | "end",
   elementsMap: ElementsMap,
   /**
@@ -257,7 +257,7 @@ export const getTextBindingForArrowEndpoint = (
  * arrow is the authoritative side of the relationship.
  */
 export const isEndpointBoundText = (
-  text: ExcalidrawTextElement,
+  text: StudyBoardTextElement,
   elementsMap: ElementsMap,
 ): boolean =>
   !!text.boundElements?.some(({ id, type }) => {
@@ -276,7 +276,7 @@ export const isEndpointBoundText = (
 
 /** the anchor a text bound to an arrow endpoint grows away from */
 export const getEndpointBoundTextDragAnchor = (
-  newElement: ExcalidrawTextElement,
+  newElement: StudyBoardTextElement,
 ) => {
   const anchorRatio = getTextAnchorRatios(newElement).x;
 

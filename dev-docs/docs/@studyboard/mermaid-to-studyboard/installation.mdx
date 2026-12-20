@@ -1,0 +1,45 @@
+# Installation
+
+`@excalidraw/mermaid-to-excalidraw` is published to npm. This library transforms mermaid syntax to StudyBoard diagrams.
+
+Using `npm`
+
+```bash
+npm install @excalidraw/mermaid-to-excalidraw
+```
+
+Using `yarn`
+
+```bash
+yarn add @excalidraw/mermaid-to-excalidraw
+```
+
+Using `pnpm`
+
+```bash
+pnpm add @excalidraw/mermaid-to-excalidraw
+```
+
+## Usage
+
+Once the library is installed, it is ready to use.
+
+```js
+import { parseMermaidToExcalidraw } from "@excalidraw/mermaid-to-excalidraw";
+import { convertToStudyBoardElements}  from "@studyboard/studyboard"
+
+try {
+  const { elements, files } = await parseMermaid(diagramDefinition, {
+    fontSize: DEFAULT_FONT_SIZE,
+  });
+  // currently the elements returned from the parser are in a "skeleton" format
+  // which we need to convert to fully qualified studyboard elements first
+  const studyboardElements = convertToStudyBoardElements(elements);
+
+  // Render elements and files on StudyBoard
+} catch (e) {
+  // Error handling
+}
+```
+
+

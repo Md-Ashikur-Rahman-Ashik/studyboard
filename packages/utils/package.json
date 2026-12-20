@@ -1,5 +1,5 @@
 {
-  "name": "@excalidraw/utils",
+  "name": "@studyboard/utils",
   "version": "0.1.2",
   "type": "module",
   "types": "./dist/types/utils/src/index.d.ts",
@@ -7,21 +7,21 @@
   "module": "./dist/prod/index.js",
   "exports": {
     ".": {
-      "excalidraw-source": "./src/index.ts",
+      "studyboard-source": "./src/index.ts",
       "types": "./dist/types/utils/src/index.d.ts",
       "development": "./dist/dev/index.js",
       "production": "./dist/prod/index.js",
       "default": "./dist/prod/index.js"
     },
     "./*": {
-      "excalidraw-source": "./src/*.js",
+      "studyboard-source": "./src/*.js",
       "types": "./dist/types/utils/src/*.d.ts"
     }
   },
   "files": [
     "dist/*"
   ],
-  "description": "Excalidraw utility functions",
+  "description": "StudyBoard utility functions",
   "publishConfig": {
     "access": "public",
     "exports": {
@@ -38,8 +38,8 @@
   },
   "license": "MIT",
   "keywords": [
-    "excalidraw",
-    "excalidraw-utils"
+    "studyboard",
+    "studyboard-utils"
   ],
   "browserslist": {
     "production": [
@@ -62,7 +62,7 @@
   },
   "dependencies": {
     "@braintree/sanitize-url": "6.0.2",
-    "@excalidraw/laser-pointer": "workspace:*",
+    "@studyboard/laser-pointer": "workspace:*",
     "browser-fs-access": "0.38.0",
     "crc-32": "0.3.0",
     "pako": "2.0.3",
@@ -71,18 +71,16 @@
     "png-chunks-extract": "1.0.0"
   },
   "devDependencies": {
-    "@excalidraw/common": "workspace:*",
-    "@excalidraw/element": "workspace:*",
-    "@excalidraw/excalidraw": "workspace:*",
-    "@excalidraw/math": "workspace:*",
-    "@excalidraw/sloppy": "workspace:*",
+    "@studyboard/common": "workspace:*",
+    "@studyboard/element": "workspace:*",
+    "@studyboard/studyboard": "workspace:*",
+    "@studyboard/math": "workspace:*",
+    "@studyboard/sloppy": "workspace:*",
     "cross-env": "7.0.3",
     "typescript": "5.9.3",
     "wawoff2": "2.0.1",
     "which": "4.0.0"
   },
-  "bugs": "https://github.com/excalidraw/excalidraw/issues",
-  "repository": "https://github.com/excalidraw/excalidraw",
   "scripts": {
     "gen:types": "rimraf types && tsc",
     "build:esm": "rimraf dist && node ../../scripts/buildUtils.js && pnpm gen:types && node ../../scripts/finalizeUtilsTypes.js",

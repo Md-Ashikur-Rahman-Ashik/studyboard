@@ -1,5 +1,5 @@
 packages:
-  - excalidraw-app
+  - studyboard-app
   - packages/*
   - scripts/examples/*
 
@@ -13,6 +13,7 @@ saveExact: true
 minimumReleaseAge: 10080
 # our own packages, which we upgrade as soon as we publish them
 minimumReleaseAgeExclude:
+  - "@studyboard/*"
   - "@excalidraw/*"
 
 # dependencies allowed to run install scripts (pnpm blocks them by default)

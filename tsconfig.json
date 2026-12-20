@@ -18,8 +18,8 @@
     "noEmit": true,
     "jsx": "react-jsx",
     "baseUrl": ".",
-    "customConditions": ["excalidraw-source"]
+    "customConditions": ["studyboard-source"]
   },
-  "include": ["packages", "excalidraw-app"],
+  "include": ["packages", "studyboard-app"],
   "exclude": ["examples", "dist", "types", "tests"]
 }

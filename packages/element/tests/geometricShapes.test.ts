@@ -5,14 +5,14 @@ import {
   pointOnLineSegment,
   polygonIncludesPoint,
   segmentsIntersectAt,
-} from "@excalidraw/math";
+} from "@studyboard/math";
 
 import type {
   GlobalPoint,
   LineSegment,
   Polygon,
   Radians,
-} from "@excalidraw/math";
+} from "@studyboard/math";
 
 import {
   pointInEllipse,

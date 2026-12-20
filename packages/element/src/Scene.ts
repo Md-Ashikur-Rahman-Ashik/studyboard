@@ -7,13 +7,13 @@ import {
   isDevEnv,
   isTestEnv,
   toArray,
-} from "@excalidraw/common";
+} from "@studyboard/common";
 
 import type {
   Assert,
   Mutable,
   SameType,
-} from "@excalidraw/common/utility-types";
+} from "@studyboard/common/utility-types";
 
 import { isFrameLikeElement } from "./typeChecks";
 import { getElementsInGroup } from "./groups";
@@ -33,14 +33,14 @@ import { ShapeCache } from "./shape";
 import { isNonDeletedElement } from "./sceneElements";
 
 import type {
-  ExcalidrawElement,
-  NonDeletedExcalidrawElement,
+  StudyBoardElement,
+  NonDeletedStudyBoardElement,
   NonDeleted,
-  ExcalidrawFrameLikeElement,
+  StudyBoardFrameLikeElement,
   ElementsMapOrArray,
   SceneElementsMap,
   NonDeletedSceneElementsMap,
-  OrderedExcalidrawElement,
+  OrderedStudyBoardElement,
   Ordered,
 } from "./types";
 
@@ -51,7 +51,7 @@ type SceneStateCallbackRemover = () => void;
 
 type SelectionHash = string & { __brand: "selectionHash" };
 
-const getNonDeletedElements = <T extends ExcalidrawElement>(
+const getNonDeletedElements = <T extends StudyBoardElement>(
   allElements: readonly T[],
 ) => {
   const elementsMap = new Map() as NonDeletedSceneElementsMap;
@@ -61,7 +61,7 @@ const getNonDeletedElements = <T extends ExcalidrawElement>(
       elements.push(element as NonDeleted<T>);
       elementsMap.set(
         element.id,
-        element as Ordered<NonDeletedExcalidrawElement>,
+        element as Ordered<NonDeletedStudyBoardElement>,
       );
     }
   }
@@ -69,7 +69,7 @@ const getNonDeletedElements = <T extends ExcalidrawElement>(
 };
 
 const validateIndicesThrottled = throttle(
-  (elements: readonly ExcalidrawElement[]) => {
+  (elements: readonly StudyBoardElement[]) => {
     if (isDevEnv() || isTestEnv() || window?.DEBUG_FRACTIONAL_INDICES) {
       validateFractionalIndices(elements, {
         // throw only in dev & test, to remain functional on `DEBUG_FRACTIONAL_INDICES`
@@ -107,7 +107,7 @@ const hashSelectionOpts = (
 
 // ideally this would be a branded type but it'd be insanely hard to work with
 // in our codebase
-export type ExcalidrawElementsIncludingDeleted = readonly ExcalidrawElement[];
+export type StudyBoardElementsIncludingDeleted = readonly StudyBoardElement[];
 
 export class Scene {
   // ---------------------------------------------------------------------------
@@ -116,21 +116,21 @@ export class Scene {
 
   private callbacks: Set<SceneStateCallback> = new Set();
 
-  private nonDeletedElements: readonly Ordered<NonDeletedExcalidrawElement>[] =
+  private nonDeletedElements: readonly Ordered<NonDeletedStudyBoardElement>[] =
     [];
   private nonDeletedElementsMap = toBrandedType<NonDeletedSceneElementsMap>(
     new Map(),
   );
   // ideally all elements within the scene should be wrapped around with `Ordered` type, but right now there is no real benefit doing so
-  private elements: readonly OrderedExcalidrawElement[] = [];
-  private nonDeletedFramesLikes: readonly NonDeleted<ExcalidrawFrameLikeElement>[] =
+  private elements: readonly OrderedStudyBoardElement[] = [];
+  private nonDeletedFramesLikes: readonly NonDeleted<StudyBoardFrameLikeElement>[] =
     [];
-  private frames: readonly ExcalidrawFrameLikeElement[] = [];
+  private frames: readonly StudyBoardFrameLikeElement[] = [];
   private elementsMap = toBrandedType<SceneElementsMap>(new Map());
   private selectedElementsCache: {
     selectedElementIds: ElementsState["selectedElementIds"] | null;
-    elements: readonly NonDeletedExcalidrawElement[] | null;
-    cache: Map<SelectionHash, NonDeletedExcalidrawElement[]>;
+    elements: readonly NonDeletedStudyBoardElement[] | null;
+    cache: Map<SelectionHash, NonDeletedStudyBoardElement[]>;
   } = {
     selectedElementIds: null,
     elements: null,
@@ -191,7 +191,7 @@ export class Scene {
     // selection-related options
     includeBoundTextElement?: boolean;
     includeElementsInFrames?: boolean;
-  }): NonDeletedExcalidrawElement[] {
+  }): NonDeletedStudyBoardElement[] {
     const hash = hashSelectionOpts(opts);
 
     const elements = opts?.elements || this.nonDeletedElements;
@@ -225,17 +225,17 @@ export class Scene {
     return selectedElements;
   }
 
-  getNonDeletedFramesLikes(): readonly NonDeleted<ExcalidrawFrameLikeElement>[] {
+  getNonDeletedFramesLikes(): readonly NonDeleted<StudyBoardFrameLikeElement>[] {
     return this.nonDeletedFramesLikes;
   }
 
-  getElement<T extends ExcalidrawElement>(id: T["id"]): T | null {
+  getElement<T extends StudyBoardElement>(id: T["id"]): T | null {
     return (this.elementsMap.get(id) as T | undefined) || null;
   }
 
   getNonDeletedElement(
-    id: ExcalidrawElement["id"],
-  ): NonDeleted<ExcalidrawElement> | null {
+    id: StudyBoardElement["id"],
+  ): NonDeleted<StudyBoardElement> | null {
     const element = this.getElement(id);
     if (element && isNonDeletedElement(element)) {
       return element;
@@ -247,7 +247,7 @@ export class Scene {
    * A utility method to help with updating all scene elements, with the added
    * performance optimization of not renewing the array if no change is made.
    *
-   * Maps all current excalidraw elements, invoking the callback for each
+   * Maps all current studyboard elements, invoking the callback for each
    * element. The callback should either return a new mapped element, or the
    * original element if no changes are made. If no changes are made to any
    * element, this results in a no-op. Otherwise, the newly mapped elements
@@ -256,7 +256,7 @@ export class Scene {
    * @returns whether a change was made
    */
   mapElements(
-    iteratee: (element: ExcalidrawElement) => ExcalidrawElement,
+    iteratee: (element: StudyBoardElement) => StudyBoardElement,
   ): boolean {
     let didChange = false;
     const newElements = this.elements.map((element) => {
@@ -280,7 +280,7 @@ export class Scene {
   ) {
     // we do trust the insertion order on the map, though maybe we shouldn't and should prefer order defined by fractional indices
     const _nextElements = toArray(nextElements);
-    const nextFrameLikes: ExcalidrawFrameLikeElement[] = [];
+    const nextFrameLikes: StudyBoardFrameLikeElement[] = [];
 
     if (!options?.skipValidation) {
       validateIndicesThrottled(_nextElements);
@@ -351,7 +351,7 @@ export class Scene {
 
   /** low-level - generally use app.insertNewElements() */
   insertElementsAtIndex(
-    elements: ExcalidrawElement[],
+    elements: StudyBoardElement[],
     /** null indicates end of the array */
     index: number | null,
   ) {
@@ -381,7 +381,7 @@ export class Scene {
   }
 
   /** low-level - generally use app.insertNewElement() */
-  insertElement = (element: ExcalidrawElement) => {
+  insertElement = (element: StudyBoardElement) => {
     this.insertElementsAtIndex([element], null);
   };
 
@@ -391,8 +391,8 @@ export class Scene {
 
   getContainerElement = (
     element:
-      | (ExcalidrawElement & {
-          containerId: ExcalidrawElement["id"] | null;
+      | (StudyBoardElement & {
+          containerId: StudyBoardElement["id"] | null;
         })
       | null,
   ) => {
@@ -405,7 +405,7 @@ export class Scene {
     return null;
   };
 
-  getElementsFromId = (id: string): ExcalidrawElement[] => {
+  getElementsFromId = (id: string): StudyBoardElement[] => {
     const elementsMap = this.getNonDeletedElementsMap();
     // first check if the id is an element
     const el = elementsMap.get(id);
@@ -419,7 +419,7 @@ export class Scene {
 
   // Mutate an element with passed updates and trigger the component to update. Make sure you
   // are calling it either from a React event handler or within unstable_batchedUpdates().
-  mutateElement<TElement extends Mutable<ExcalidrawElement>>(
+  mutateElement<TElement extends Mutable<StudyBoardElement>>(
     element: TElement,
     updates: ElementUpdate<TElement>,
     options: {

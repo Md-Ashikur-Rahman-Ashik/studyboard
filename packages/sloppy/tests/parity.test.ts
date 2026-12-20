@@ -12,7 +12,7 @@ import { RoughCanvas as UpstreamCanvas } from "roughjs/bin/canvas";
 import { RoughGenerator as UpstreamGenerator } from "roughjs/bin/generator";
 import { RoughSVG as UpstreamSVG } from "roughjs/bin/svg";
 
-import { Random } from "@excalidraw/math";
+import { Random } from "@studyboard/math";
 
 import { RoughCanvas, RoughGenerator, RoughSVG } from "../src";
 
@@ -100,7 +100,7 @@ const SHAPES: Shape[] = [
     draw: (g, o) => g.curve(copy(CURVE_POINTS_12), o),
   },
   {
-    // the shape of an Excalidraw rounded rectangle
+    // the shape of an StudyBoard rounded rectangle
     name: "path (rounded rectangle)",
     draw: (g, o) =>
       g.path(
@@ -163,7 +163,7 @@ const OPTION_SETS: Options[] = [
     fill: "#a5d8ff",
     fillStyle,
     fillWeight: 1,
-    // Excalidraw doesn't use these three, and they're expensive with a dense gap
+    // StudyBoard doesn't use these three, and they're expensive with a dense gap
     hachureGap: ["dots", "dashed", "zigzag-line"].includes(fillStyle) ? 24 : 8,
   })),
   {
@@ -185,7 +185,7 @@ const OPTION_SETS: Options[] = [
     fillLineDashOffset: 1,
   },
   { fill: "red", stroke: "none" },
-  // what Excalidraw passes for a dashed, hachure-filled shape
+  // what StudyBoard passes for a dashed, hachure-filled shape
   {
     strokeLineDash: [8, 12],
     disableMultiStroke: true,

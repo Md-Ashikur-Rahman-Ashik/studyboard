@@ -13,7 +13,8 @@ export type EditorInterface = Readonly<{
 }>;
 
 // storage key
-const DESKTOP_UI_MODE_STORAGE_KEY = "excalidraw.desktopUIMode";
+const DESKTOP_UI_MODE_STORAGE_KEY = "studyboard.desktopUIMode";
+const LEGACY_DESKTOP_UI_MODE_STORAGE_KEY = "excalidraw.desktopUIMode";
 
 // breakpoints
 export const MQ_MAX_MOBILE = 599;
@@ -197,7 +198,17 @@ export const loadDesktopUIModePreference = () => {
   }
 
   try {
-    const stored = window.localStorage.getItem(DESKTOP_UI_MODE_STORAGE_KEY);
+    let stored = window.localStorage.getItem(DESKTOP_UI_MODE_STORAGE_KEY);
+    if (!stored) {
+      const legacyStored = window.localStorage.getItem(
+        LEGACY_DESKTOP_UI_MODE_STORAGE_KEY,
+      );
+      if (legacyStored) {
+        window.localStorage.setItem(DESKTOP_UI_MODE_STORAGE_KEY, legacyStored);
+        window.localStorage.removeItem(LEGACY_DESKTOP_UI_MODE_STORAGE_KEY);
+        stored = legacyStored;
+      }
+    }
     if (stored === "compact" || stored === "full") {
       return stored as EditorInterface["desktopUIMode"];
     }

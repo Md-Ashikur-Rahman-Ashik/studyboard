@@ -6,17 +6,17 @@ import {
   type GlobalPoint,
   type LocalPoint,
   type LineSegment,
-} from "@excalidraw/math";
-import { type Bounds, isBounds } from "@excalidraw/common";
+} from "@studyboard/math";
+import { type Bounds, isBounds } from "@studyboard/common";
 
-import type { Curve } from "@excalidraw/math";
+import type { Curve } from "@studyboard/math";
 
 import { getElementBounds } from "./bounds";
 import { intersectElementWithLineSegment } from "./collision";
 import { isFreeDrawElement, isLinearElement } from "./typeChecks";
 import { isPathALoop } from "./utils";
 
-import type { ElementsMap, ExcalidrawElement } from "./types";
+import type { ElementsMap, StudyBoardElement } from "./types";
 
 // The global data holder to collect the debug operations
 declare global {
@@ -42,7 +42,7 @@ export type DebugPolygon = {
 };
 
 export const debugDrawHitVolume = (
-  element: ExcalidrawElement,
+  element: StudyBoardElement,
   elementsMap: ElementsMap,
   options?: {
     rays?: number;

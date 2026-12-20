@@ -13,7 +13,7 @@ const PACKAGES = [
   "sloppy",
   "element",
   "history",
-  "excalidraw",
+  "studyboard",
 ];
 const PACKAGES_DIR = path.resolve(__dirname, "../packages");
 
@@ -22,11 +22,11 @@ const PACKAGES_DIR = path.resolve(__dirname, "../packages");
  *
  * Usage examples:
  * - pnpm release --help                          -> prints this help message
- * - pnpm release                                 -> publishes `@excalidraw` packages with "test" tag and "-[hash]" version suffix
+ * - pnpm release                                 -> publishes `@studyboard` packages with "test" tag and "-[hash]" version suffix
  * - pnpm release --tag=test                      -> same as above
- * - pnpm release --tag=next                      -> publishes `@excalidraw` packages with "next" tag and version "-[hash]" suffix
+ * - pnpm release --tag=next                      -> publishes `@studyboard` packages with "next" tag and version "-[hash]" suffix
  * - pnpm release --tag=next --non-interactive    -> skips interactive prompts (runs on CI/CD), otherwise same as above
- * - pnpm release --tag=latest --version=0.19.0   -> publishes `@excalidraw` packages with "latest" tag and version "0.19.0" & prepares changelog for the release
+ * - pnpm release --tag=latest --version=0.19.0   -> publishes `@studyboard` packages with "latest" tag and version "0.19.0" & prepares changelog for the release
  *
  * @returns [tag, version, nonInteractive]
  */
@@ -43,11 +43,11 @@ const getArguments = () => {
   --non-interactive                              -> (optional) disables interactive prompts`);
 
       console.info(`\nUsage examples:
-  - pnpm release                                 -> publishes \`@excalidraw\` packages with "test" tag and "-[hash]" version suffix
+  - pnpm release                                 -> publishes \`@studyboard\` packages with "test" tag and "-[hash]" version suffix
   - pnpm release --tag=test                      -> same as above
-  - pnpm release --tag=next                      -> publishes \`@excalidraw\` packages with "next" tag and version "-[hash]" suffix
+  - pnpm release --tag=next                      -> publishes \`@studyboard\` packages with "next" tag and version "-[hash]" suffix
   - pnpm release --tag=next --non-interactive    -> skips interactive prompts (runs on CI/CD), otherwise same as above
-  - pnpm release --tag=latest --version=0.19.0   -> publishes \`@excalidraw\` packages with "latest" tag and version "0.19.0" & prepares changelog for the release`);
+  - pnpm release --tag=latest --version=0.19.0   -> publishes \`@studyboard\` packages with "latest" tag and version "0.19.0" & prepares changelog for the release`);
 
       process.exit(0);
     }
@@ -76,18 +76,18 @@ const getArguments = () => {
   }
 
   if (!version) {
-    // set the next version based on the excalidraw package version + commit hash
-    const excalidrawPackageVersion = require(getPackageJsonPath(
-      "excalidraw",
+    // set the next version based on the studyboard package version + commit hash
+    const studyboardPackageVersion = require(getPackageJsonPath(
+      "studyboard",
     )).version;
 
     const hash = getShortCommitHash();
 
-    if (!excalidrawPackageVersion.includes(hash)) {
-      version = `${excalidrawPackageVersion}-${hash}`;
+    if (!studyboardPackageVersion.includes(hash)) {
+      version = `${studyboardPackageVersion}-${hash}`;
     } else {
       // ensuring idempotency
-      version = excalidrawPackageVersion;
+      version = studyboardPackageVersion;
     }
   }
 
@@ -151,7 +151,7 @@ const askToCommit = (tag, nextVersion) => {
         if (answer.toLowerCase() === "y") {
           execSync(`git add -u`);
           execSync(
-            `git commit -m "chore: release @excalidraw/excalidraw@${nextVersion} 🎉"`,
+            `git commit -m "chore: release @studyboard/studyboard@${nextVersion} 🎉"`,
           );
         } else {
           console.warn(
@@ -173,7 +173,7 @@ const buildPackages = () => {
   execSync(`pnpm rm:build`, { stdio: "inherit" });
 
   for (const packageName of PACKAGES) {
-    console.info(`Building "@excalidraw/${packageName}"...`);
+    console.info(`Building "@studyboard/${packageName}"...`);
     execSync(`pnpm run build:esm`, {
       cwd: path.resolve(PACKAGES_DIR, packageName),
       stdio: "inherit",
@@ -215,7 +215,7 @@ const publishPackages = (tag, version) => {
     });
 
     console.info(
-      `Published "@excalidraw/${packageName}@${tag}" with version "${version}"! 🎉`,
+      `Published "@studyboard/${packageName}@${tag}" with version "${version}"! 🎉`,
     );
   }
 };

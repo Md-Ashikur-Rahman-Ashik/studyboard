@@ -2,13 +2,13 @@
 // filtering. Kept out of index.ts so modules inside this package never have
 // to import the package index (see index.ts).
 
-import { toIterable } from "@excalidraw/common";
+import { toIterable } from "@studyboard/common";
 
 import { isInvisiblySmallElement } from "./sizeHelpers";
 
 import type {
-  ExcalidrawElement,
-  NonDeletedExcalidrawElement,
+  StudyBoardElement,
+  NonDeletedStudyBoardElement,
   NonDeleted,
   ElementsMapOrArray,
 } from "./types";
@@ -16,7 +16,7 @@ import type {
 /**
  * @deprecated unsafe, use hashElementsVersion instead
  */
-export const getSceneVersion = (elements: readonly ExcalidrawElement[]) =>
+export const getSceneVersion = (elements: readonly StudyBoardElement[]) =>
   elements.reduce((acc, el) => acc + el.version, 0);
 
 /**
@@ -44,18 +44,18 @@ export const hashString = (s: string): number => {
   return hash >>> 0; // Ensure unsigned 32-bit integer
 };
 
-export const isNonDeletedElement = <T extends ExcalidrawElement>(
+export const isNonDeletedElement = <T extends StudyBoardElement>(
   element: T,
 ): element is NonDeleted<T> => !element.isDeleted;
 
 export const getVisibleElements = (
-  elements: readonly ExcalidrawElement[],
-): readonly NonDeletedExcalidrawElement[] =>
+  elements: readonly StudyBoardElement[],
+): readonly NonDeletedStudyBoardElement[] =>
   elements.filter(
-    (el): el is NonDeletedExcalidrawElement =>
+    (el): el is NonDeletedStudyBoardElement =>
       isNonDeletedElement(el) && !isInvisiblySmallElement(el),
   );
 
-export const getNonDeletedElements = <T extends ExcalidrawElement>(
+export const getNonDeletedElements = <T extends StudyBoardElement>(
   elements: readonly T[],
 ): readonly NonDeleted<T>[] => elements.filter(isNonDeletedElement);

@@ -1,7 +1,7 @@
 // Ported from points-on-path@0.2.1 (src/index.ts): https://github.com/pshihn/points-on-path
 // MIT License, Copyright (c) 2020 Preet Shihn. See LICENSE.
 
-import { pointsOnBezierCurves, simplify } from "@excalidraw/math";
+import { pointsOnBezierCurves, simplify } from "@studyboard/math";
 
 import { parsePath, absolutize, normalize } from "./pathData";
 

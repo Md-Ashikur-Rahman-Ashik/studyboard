@@ -1,5 +1,5 @@
 {
-  "name": "@excalidraw/common",
+  "name": "@studyboard/common",
   "version": "0.18.0",
   "type": "module",
   "types": "./dist/types/common/src/index.d.ts",
@@ -7,14 +7,14 @@
   "module": "./dist/prod/index.js",
   "exports": {
     ".": {
-      "excalidraw-source": "./src/index.ts",
+      "studyboard-source": "./src/index.ts",
       "types": "./dist/types/common/src/index.d.ts",
       "development": "./dist/dev/index.js",
       "production": "./dist/prod/index.js",
       "default": "./dist/prod/index.js"
     },
     "./*": {
-      "excalidraw-source": "./src/*.js",
+      "studyboard-source": "./src/*.js",
       "types": "./dist/types/common/src/*.d.ts",
       "development": "./dist/dev/index.js",
       "production": "./dist/prod/index.js",
@@ -24,7 +24,7 @@
   "files": [
     "dist/*"
   ],
-  "description": "Excalidraw common functions, constants, etc.",
+  "description": "StudyBoard common functions, constants, etc.",
   "publishConfig": {
     "access": "public",
     "exports": {
@@ -44,8 +44,8 @@
   },
   "license": "MIT",
   "keywords": [
-    "excalidraw",
-    "excalidraw-utils"
+    "studyboard",
+    "studyboard-utils"
   ],
   "browserslist": {
     "production": [
@@ -66,8 +66,6 @@
       "last 1 safari version"
     ]
   },
-  "bugs": "https://github.com/excalidraw/excalidraw/issues",
-  "repository": "https://github.com/excalidraw/excalidraw",
   "scripts": {
     "gen:types": "rimraf types && tsc",
     "build:esm": "rimraf dist && node ../../scripts/buildBase.js && pnpm gen:types",
@@ -75,7 +73,7 @@
   },
   "dependencies": {
     "@braintree/sanitize-url": "6.0.2",
-    "@excalidraw/math": "workspace:*",
+    "@studyboard/math": "workspace:*",
     "es6-promise-pool": "2.5.0",
     "nanoid": "3.3.8",
     "tinycolor2": "1.6.0"

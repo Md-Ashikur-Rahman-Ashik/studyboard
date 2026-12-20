@@ -2,11 +2,11 @@
  * Create and link between shapes.
  */
 
-import { ELEMENT_LINK_KEY, normalizeLink } from "@excalidraw/common";
+import { ELEMENT_LINK_KEY, normalizeLink } from "@studyboard/common";
 
 import { elementsAreInSameGroup } from "./groups";
 
-import type { ExcalidrawElement, GenerateLinkForSelection } from "./types";
+import type { StudyBoardElement, GenerateLinkForSelection } from "./types";
 import type { ElementsState } from "./types";
 
 export const defaultGetElementLinkFromSelection: GenerateLinkForSelection = (
@@ -28,7 +28,7 @@ export const defaultGetElementLinkFromSelection: GenerateLinkForSelection = (
 };
 
 export const getLinkIdAndTypeFromSelection = (
-  selectedElements: ExcalidrawElement[],
+  selectedElements: StudyBoardElement[],
   appState: Pick<ElementsState, "selectedGroupIds">,
 ): {
   id: string;
@@ -65,7 +65,7 @@ export const getLinkIdAndTypeFromSelection = (
 };
 
 export const canCreateLinkFromElements = (
-  selectedElements: ExcalidrawElement[],
+  selectedElements: StudyBoardElement[],
 ) => {
   if (selectedElements.length === 1) {
     return true;

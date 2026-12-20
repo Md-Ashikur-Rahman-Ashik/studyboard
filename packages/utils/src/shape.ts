@@ -1,2 +1,2 @@
-// moved to @excalidraw/element; re-exported for backwards compatibility
-export * from "@excalidraw/element/geometricShapes";
+// moved to @studyboard/element; re-exported for backwards compatibility
+export * from "@studyboard/element/geometricShapes";

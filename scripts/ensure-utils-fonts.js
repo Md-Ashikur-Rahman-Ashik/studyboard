@@ -1,4 +1,4 @@
-// Runs as `prepublishOnly` in `@excalidraw/utils`.
+// Runs as `prepublishOnly` in `@studyboard/utils`.
 //
 // The build only logs an error and skips the TTF fonts when "fonttools" isn't
 // installed. Published without them, the package breaks server-side rendering.

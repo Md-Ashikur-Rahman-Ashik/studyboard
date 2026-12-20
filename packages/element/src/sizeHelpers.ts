@@ -1,12 +1,12 @@
-import { SHIFT_LOCKING_ANGLE } from "@excalidraw/common";
+import { SHIFT_LOCKING_ANGLE } from "@studyboard/common";
 import {
   normalizeRadians,
   radiansBetweenAngles,
   radiansDifference,
   type Radians,
-} from "@excalidraw/math";
+} from "@studyboard/math";
 
-import { pointsEqual } from "@excalidraw/math";
+import { pointsEqual } from "@studyboard/math";
 
 import {
   isArrowElement,
@@ -14,14 +14,14 @@ import {
   isLinearElement,
 } from "./typeChecks";
 
-import type { ExcalidrawElement } from "./types";
+import type { StudyBoardElement } from "./types";
 import type { ElementsState } from "./types";
 
 export type VerticalResizeAnchor = "top" | "bottom" | "center";
 
 /** Keeps the chosen edge or center fixed when an element's height changes. */
 export const getPositionAfterHeightChange = (
-  element: Pick<ExcalidrawElement, "x" | "y" | "height" | "angle">,
+  element: Pick<StudyBoardElement, "x" | "y" | "height" | "angle">,
   nextHeight: number,
   anchor: VerticalResizeAnchor = "top",
 ) => {
@@ -54,7 +54,7 @@ export const INVISIBLY_SMALL_ELEMENT_SIZE = 0.1;
 //        - perhaps could be as part of a standalone 'cleanup' action, in addition to 'finalize'
 //        - could also be part of `_clearElements`
 export const isInvisiblySmallElement = (
-  element: ExcalidrawElement,
+  element: StudyBoardElement,
 ): boolean => {
   if (isLinearElement(element) || isFreeDrawElement(element)) {
     return (
@@ -174,12 +174,12 @@ export const getLockedLinearCursorAlignSize = (
 };
 
 export const getNormalizedDimensions = (
-  element: Pick<ExcalidrawElement, "width" | "height" | "x" | "y">,
+  element: Pick<StudyBoardElement, "width" | "height" | "x" | "y">,
 ): {
-  width: ExcalidrawElement["width"];
-  height: ExcalidrawElement["height"];
-  x: ExcalidrawElement["x"];
-  y: ExcalidrawElement["y"];
+  width: StudyBoardElement["width"];
+  height: StudyBoardElement["height"];
+  x: StudyBoardElement["x"];
+  y: StudyBoardElement["y"];
 } => {
   const ret = {
     width: element.width,

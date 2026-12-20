@@ -1,5 +1,5 @@
 {
-  "name": "@excalidraw/laser-pointer",
+  "name": "@studyboard/laser-pointer",
   "version": "1.3.1",
   "description": "Generate outline for laser pointer tool",
   "type": "module",
@@ -8,7 +8,7 @@
   "module": "./dist/prod/index.js",
   "exports": {
     ".": {
-      "excalidraw-source": "./src/index.ts",
+      "studyboard-source": "./src/index.ts",
       "types": "./dist/types/laser-pointer/src/index.d.ts",
       "development": "./dist/dev/index.js",
       "production": "./dist/prod/index.js",
@@ -19,11 +19,9 @@
     "dist/*"
   ],
   "keywords": [
-    "excalidraw",
+    "studyboard",
     "laserpointer"
   ],
-  "bugs": "https://github.com/excalidraw/excalidraw/issues",
-  "repository": "https://github.com/excalidraw/excalidraw",
   "license": "MIT",
   "publishConfig": {
     "access": "public",

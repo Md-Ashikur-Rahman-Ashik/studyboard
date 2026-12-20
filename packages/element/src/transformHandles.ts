@@ -1,15 +1,15 @@
 import {
   DEFAULT_TRANSFORM_HANDLE_SPACING,
   type EditorInterface,
-} from "@excalidraw/common";
+} from "@studyboard/common";
 
-import { pointFrom, pointRotateRads } from "@excalidraw/math";
+import { pointFrom, pointRotateRads } from "@studyboard/math";
 
-import type { Radians } from "@excalidraw/math";
+import type { Radians } from "@studyboard/math";
 
-import type { Bounds } from "@excalidraw/common";
+import type { Bounds } from "@studyboard/common";
 
-import type { Zoom } from "@excalidraw/common";
+import type { Zoom } from "@studyboard/common";
 
 import { getElementAbsoluteCoords } from "./bounds";
 import {
@@ -21,8 +21,8 @@ import {
 
 import type {
   ElementsMap,
-  ExcalidrawElement,
-  NonDeletedExcalidrawElement,
+  StudyBoardElement,
+  NonDeletedStudyBoardElement,
   PointerType,
 } from "./types";
 import type { ElementsState } from "./types";
@@ -269,7 +269,7 @@ export const getTransformHandlesFromCoords = (
 };
 
 export const getTransformHandles = (
-  element: ExcalidrawElement,
+  element: StudyBoardElement,
   zoom: Zoom,
   elementsMap: ElementsMap,
   pointerType: PointerType = "mouse",
@@ -325,7 +325,7 @@ export const getTransformHandles = (
 };
 
 export const hasBoundingBox = (
-  elements: readonly NonDeletedExcalidrawElement[],
+  elements: readonly NonDeletedStudyBoardElement[],
   appState: Pick<ElementsState, "selectedLinearElement">,
   editorInterface: EditorInterface,
 ) => {

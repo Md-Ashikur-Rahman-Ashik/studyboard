@@ -1,11 +1,11 @@
 // Ported from roughjs@4.6.4 (src/generator.ts): https://github.com/pshihn/rough/blob/7944f1c/src/generator.ts
 // MIT License, Copyright (c) 2019 Preet Shihn. See LICENSE.
 
-import { randomSeed } from "@excalidraw/math";
+import { randomSeed } from "@studyboard/math";
 
-import { curveToBezier } from "@excalidraw/math";
+import { curveToBezier } from "@studyboard/math";
 
-import { pointsOnBezierCurves } from "@excalidraw/math";
+import { pointsOnBezierCurves } from "@studyboard/math";
 
 import {
   line,
@@ -227,7 +227,7 @@ export class RoughGenerator {
       } else {
         // the fillers rotate the points in place and back, leaving float
         // drift in them: hand them a copy, not the caller's (e.g. an
-        // Excalidraw element's) points
+        // StudyBoard element's) points
         paths.push(
           patternFillPolygons([points.map(([x, y]): Point => [x, y])], o),
         );

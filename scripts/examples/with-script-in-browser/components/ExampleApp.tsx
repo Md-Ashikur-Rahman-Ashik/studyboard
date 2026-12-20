@@ -8,21 +8,21 @@ import React, {
   cloneElement,
 } from "react";
 
-import type * as TExcalidraw from "@excalidraw/excalidraw";
-import type { ImportedLibraryData } from "@excalidraw/excalidraw/data/types";
+import type * as TStudyBoard from "@studyboard/studyboard";
+import type { ImportedLibraryData } from "@studyboard/studyboard/data/types";
 import type {
-  NonDeletedExcalidrawElement,
+  NonDeletedStudyBoardElement,
   Theme,
-} from "@excalidraw/excalidraw/element/types";
+} from "@studyboard/studyboard/element/types";
 import type {
   AppState,
   BinaryFileData,
-  ExcalidrawImperativeAPI,
-  ExcalidrawInitialDataState,
+  StudyBoardImperativeAPI,
+  StudyBoardInitialDataState,
   Gesture,
   LibraryItems,
-  PointerDownState as ExcalidrawPointerDownState,
-} from "@excalidraw/excalidraw/types";
+  PointerDownState as StudyBoardPointerDownState,
+} from "@studyboard/studyboard/types";
 
 import initialData from "../initialData";
 import {
@@ -66,10 +66,10 @@ const COMMENT_INPUT_WIDTH = 150;
 
 export interface AppProps {
   appTitle: string;
-  useCustom: (api: ExcalidrawImperativeAPI | null, customArgs?: any[]) => void;
+  useCustom: (api: StudyBoardImperativeAPI | null, customArgs?: any[]) => void;
   customArgs?: any[];
   children: React.ReactNode;
-  excalidrawLib: typeof TExcalidraw;
+  studyboardLib: typeof TStudyBoard;
 }
 
 export default function ExampleApp({
@@ -77,7 +77,7 @@ export default function ExampleApp({
   useCustom,
   customArgs,
   children,
-  excalidrawLib,
+  studyboardLib,
 }: AppProps) {
   const {
     exportScene,
@@ -92,12 +92,12 @@ export default function ExampleApp({
     WelcomeScreen,
     MainMenu,
     LiveCollaborationTrigger,
-    convertToExcalidrawElements,
+    convertToStudyBoardElements,
     TTDDialog,
     TTDDialogTrigger,
     ROUNDNESS,
     loadSceneOrLibraryFromBlob,
-  } = excalidrawLib;
+  } = studyboardLib;
   const appRef = useRef<any>(null);
   const [viewModeEnabled, setViewModeEnabled] = useState(false);
   const [interactive, setInteractive] = useState(true);
@@ -126,22 +126,22 @@ export default function ExampleApp({
   const [comment, setComment] = useState<Comment | null>(null);
 
   const initialStatePromiseRef = useRef<{
-    promise: ResolvablePromise<ExcalidrawInitialDataState | null>;
+    promise: ResolvablePromise<StudyBoardInitialDataState | null>;
   }>({ promise: null! });
   if (!initialStatePromiseRef.current.promise) {
     initialStatePromiseRef.current.promise =
-      resolvablePromise<ExcalidrawInitialDataState | null>();
+      resolvablePromise<StudyBoardInitialDataState | null>();
   }
 
-  const [excalidrawAPI, setExcalidrawAPI] =
-    useState<ExcalidrawImperativeAPI | null>(null);
+  const [studyboardAPI, setStudyBoardAPI] =
+    useState<StudyBoardImperativeAPI | null>(null);
 
-  useCustom(excalidrawAPI, customArgs);
+  useCustom(studyboardAPI, customArgs);
 
-  useHandleLibrary({ excalidrawAPI });
+  useHandleLibrary({ studyboardAPI });
 
   useEffect(() => {
-    if (!excalidrawAPI) {
+    if (!studyboardAPI) {
       return;
     }
     const fetchData = async () => {
@@ -164,32 +164,32 @@ export default function ExampleApp({
         //@ts-ignore
         initialStatePromiseRef.current.promise.resolve({
           ...initialData,
-          elements: convertToExcalidrawElements(initialData.elements),
+          elements: convertToStudyBoardElements(initialData.elements),
         });
-        excalidrawAPI.addFiles(imagesArray);
+        studyboardAPI.addFiles(imagesArray);
       };
     };
     fetchData();
-  }, [excalidrawAPI, convertToExcalidrawElements, MIME_TYPES]);
+  }, [studyboardAPI, convertToStudyBoardElements, MIME_TYPES]);
 
-  const renderExcalidraw = (children: React.ReactNode) => {
-    const Excalidraw: any = Children.toArray(children).find(
+  const renderStudyBoard = (children: React.ReactNode) => {
+    const StudyBoard: any = Children.toArray(children).find(
       (child) =>
         React.isValidElement(child) &&
         typeof child.type !== "string" &&
         //@ts-ignore
-        child.type.displayName === "Excalidraw",
+        child.type.displayName === "StudyBoard",
     );
-    if (!Excalidraw) {
+    if (!StudyBoard) {
       return;
     }
     const newElement = cloneElement(
-      Excalidraw,
+      StudyBoard,
       {
-        excalidrawAPI: (api: ExcalidrawImperativeAPI) => setExcalidrawAPI(api),
+        studyboardAPI: (api: StudyBoardImperativeAPI) => setStudyBoardAPI(api),
         initialData: initialStatePromiseRef.current.promise,
         onChange: (
-          elements: NonDeletedExcalidrawElement[],
+          elements: NonDeletedStudyBoardElement[],
           state: AppState,
         ) => {
           console.info("Elements :", elements, "State : ", state);
@@ -229,11 +229,11 @@ export default function ExampleApp({
         validateEmbeddable: true,
       },
       <>
-        {excalidrawAPI && (
+        {studyboardAPI && (
           <Footer>
             <CustomFooter
-              excalidrawAPI={excalidrawAPI}
-              excalidrawLib={excalidrawLib}
+              studyboardAPI={studyboardAPI}
+              studyboardLib={studyboardLib}
             />
           </Footer>
         )}
@@ -263,7 +263,7 @@ export default function ExampleApp({
           Toggle Custom Sidebar
         </Sidebar.Trigger>
         {renderMenu()}
-        {excalidrawAPI && (
+        {studyboardAPI && (
           <TTDDialogTrigger icon={<span>😀</span>}>
             Text to diagram
           </TTDDialogTrigger>
@@ -303,12 +303,12 @@ export default function ExampleApp({
   };
 
   const loadSceneOrLibrary = async () => {
-    const file = await fileOpen({ description: "Excalidraw or library file" });
+    const file = await fileOpen({ description: "StudyBoard or library file" });
     const contents = await loadSceneOrLibraryFromBlob(file, null, null);
-    if (contents.type === MIME_TYPES.excalidraw) {
-      excalidrawAPI?.updateScene(contents.data as any);
-    } else if (contents.type === MIME_TYPES.excalidrawlib) {
-      excalidrawAPI?.updateLibrary({
+    if (contents.type === MIME_TYPES.studyboard) {
+      studyboardAPI?.updateScene(contents.data as any);
+    } else if (contents.type === MIME_TYPES.studyboardlib) {
+      studyboardAPI?.updateLibrary({
         libraryItems: (contents.data as ImportedLibraryData).libraryItems!,
         openLibraryMenu: true,
       });
@@ -318,7 +318,7 @@ export default function ExampleApp({
   const updateScene = () => {
     const sceneData = {
       elements: restoreElements(
-        convertToExcalidrawElements([
+        convertToStudyBoardElements([
           {
             type: "rectangle",
             id: "rect-1",
@@ -358,12 +358,12 @@ export default function ExampleApp({
         viewBackgroundColor: "#edf2ff",
       },
     };
-    excalidrawAPI?.updateScene(sceneData);
+    studyboardAPI?.updateScene(sceneData);
   };
 
   const onLinkOpen = useCallback(
     (
-      element: NonDeletedExcalidrawElement,
+      element: NonDeletedStudyBoardElement,
       event: CustomEvent<{
         nativeEvent: MouseEvent | React.PointerEvent<HTMLCanvasElement>;
       }>,
@@ -385,15 +385,15 @@ export default function ExampleApp({
   );
 
   const onCopy = async (type: "png" | "svg" | "json") => {
-    if (!excalidrawAPI) {
+    if (!studyboardAPI) {
       return false;
     }
     await exportToClipboard({
       type,
       data: {
-        elements: excalidrawAPI.getSceneElements(),
-        appState: excalidrawAPI.getAppState(),
-        files: excalidrawAPI.getFiles(),
+        elements: studyboardAPI.getSceneElements(),
+        appState: studyboardAPI.getAppState(),
+        files: studyboardAPI.getFiles(),
       },
     });
     window.alert(`Copied to clipboard as ${type} successfully`);
@@ -407,7 +407,7 @@ export default function ExampleApp({
 
   const onPointerDown = (
     activeTool: AppState["activeTool"],
-    pointerDownState: ExcalidrawPointerDownState,
+    pointerDownState: StudyBoardPointerDownState,
   ) => {
     if (activeTool.type === "custom" && activeTool.customType === "comment") {
       const { x, y } = pointerDownState.origin;
@@ -416,7 +416,7 @@ export default function ExampleApp({
   };
 
   const rerenderCommentIcons = () => {
-    if (!excalidrawAPI) {
+    if (!studyboardAPI) {
       return false;
     }
     const commentIconsElements = appRef.current.querySelectorAll(
@@ -424,7 +424,7 @@ export default function ExampleApp({
     ) as HTMLElement[];
     commentIconsElements.forEach((ele) => {
       const id = ele.id;
-      const appstate = excalidrawAPI.getAppState();
+      const appstate = studyboardAPI.getAppState();
       const { x, y } = sceneCoordsToViewportCoords(
         { sceneX: commentIcons[id].x, sceneY: commentIcons[id].y },
         appstate,
@@ -442,7 +442,7 @@ export default function ExampleApp({
     pointerDownState: PointerDownState,
   ) => {
     return withBatchedUpdatesThrottled((event) => {
-      if (!excalidrawAPI) {
+      if (!studyboardAPI) {
         return false;
       }
       const { x, y } = viewportCoordsToSceneCoords(
@@ -450,7 +450,7 @@ export default function ExampleApp({
           clientX: event.clientX - pointerDownState.hitElementOffsets.x,
           clientY: event.clientY - pointerDownState.hitElementOffsets.y,
         },
-        excalidrawAPI.getAppState(),
+        studyboardAPI.getAppState(),
       );
       setCommentIcons({
         ...commentIcons,
@@ -468,7 +468,7 @@ export default function ExampleApp({
     return withBatchedUpdates((event) => {
       window.removeEventListener("pointermove", pointerDownState.onMove);
       window.removeEventListener("pointerup", pointerDownState.onUp);
-      excalidrawAPI?.setActiveTool({ type: "selection" });
+      studyboardAPI?.setActiveTool({ type: "selection" });
       const distance = distance2d(
         pointerDownState.x,
         pointerDownState.y,
@@ -492,13 +492,13 @@ export default function ExampleApp({
 
   const renderCommentIcons = () => {
     return Object.values(commentIcons).map((commentIcon) => {
-      if (!excalidrawAPI) {
+      if (!studyboardAPI) {
         return false;
       }
-      const appState = excalidrawAPI.getAppState();
+      const appState = studyboardAPI.getAppState();
       const { x, y } = sceneCoordsToViewportCoords(
         { sceneX: commentIcon.x, sceneY: commentIcon.y },
-        excalidrawAPI.getAppState(),
+        studyboardAPI.getAppState(),
       );
       return (
         <div
@@ -537,7 +537,7 @@ export default function ExampleApp({
             pointerDownState.onMove = onPointerMove;
             pointerDownState.onUp = onPointerUp;
 
-            excalidrawAPI?.setActiveTool({
+            studyboardAPI?.setActiveTool({
               type: "custom",
               customType: "comment",
             });
@@ -576,7 +576,7 @@ export default function ExampleApp({
     if (!comment) {
       return null;
     }
-    const appState = excalidrawAPI?.getAppState()!;
+    const appState = studyboardAPI?.getAppState()!;
     const { x, y } = sceneCoordsToViewportCoords(
       { sceneX: comment.x, sceneY: comment.y },
       appState,
@@ -643,7 +643,7 @@ export default function ExampleApp({
           isCollaborating={isCollaborating}
           onSelect={() => window.alert("You clicked on collab button")}
         />
-        <MainMenu.Group title="Excalidraw links">
+        <MainMenu.Group title="StudyBoard links">
           <MainMenu.DefaultItems.Socials />
         </MainMenu.Group>
         <MainMenu.Separator />
@@ -657,10 +657,10 @@ export default function ExampleApp({
         </MainMenu.ItemCustom>
         <MainMenu.DefaultItems.Help />
 
-        {excalidrawAPI && (
+        {studyboardAPI && (
           <MobileFooter
-            excalidrawLib={excalidrawLib}
-            excalidrawAPI={excalidrawAPI}
+            studyboardLib={studyboardLib}
+            studyboardAPI={studyboardAPI}
           />
         )}
       </MainMenu>
@@ -680,7 +680,7 @@ export default function ExampleApp({
           <button
             className="reset-scene"
             onClick={() => {
-              excalidrawAPI?.resetScene();
+              studyboardAPI?.resetScene();
             }}
           >
             Reset Scene
@@ -701,7 +701,7 @@ export default function ExampleApp({
                   elements: initialData.libraryItems[1] as any,
                 },
               ];
-              excalidrawAPI?.updateLibrary({
+              studyboardAPI?.updateLibrary({
                 libraryItems,
               });
             }}
@@ -830,9 +830,9 @@ export default function ExampleApp({
                     username: "fallback",
                     avatarUrl: "https://example.com",
                   });
-                  excalidrawAPI?.updateScene({ collaborators });
+                  studyboardAPI?.updateScene({ collaborators });
                 } else {
-                  excalidrawAPI?.updateScene({
+                  studyboardAPI?.updateScene({
                     collaborators: new Map(),
                   });
                 }
@@ -864,8 +864,8 @@ export default function ExampleApp({
             <div>y: {pointerData?.pointer.y ?? 0}</div>
           </div>
         </div>
-        <div className="excalidraw-wrapper">
-          {renderExcalidraw(children)}
+        <div className="studyboard-wrapper">
+          {renderStudyBoard(children)}
           {Object.keys(commentIcons || []).length > 0 && renderCommentIcons()}
           {comment && renderComment()}
         </div>
@@ -889,15 +889,15 @@ export default function ExampleApp({
           </label>
           <button
             onClick={async () => {
-              if (!excalidrawAPI) {
+              if (!studyboardAPI) {
                 return;
               }
               const svg = await exportScene({
                 type: "svg",
                 data: {
-                  elements: excalidrawAPI.getSceneElements(),
+                  elements: studyboardAPI.getSceneElements(),
                   appState: initialData.appState,
-                  files: excalidrawAPI.getFiles(),
+                  files: studyboardAPI.getFiles(),
                 },
                 config: { ...exportConfig, embedScene: exportEmbedScene },
               });
@@ -911,15 +911,15 @@ export default function ExampleApp({
 
           <button
             onClick={async () => {
-              if (!excalidrawAPI) {
+              if (!studyboardAPI) {
                 return;
               }
               const blob = await exportScene({
                 type: "png",
                 data: {
-                  elements: excalidrawAPI.getSceneElements(),
+                  elements: studyboardAPI.getSceneElements(),
                   appState: initialData.appState,
-                  files: excalidrawAPI.getFiles(),
+                  files: studyboardAPI.getFiles(),
                 },
                 config: { ...exportConfig, embedScene: exportEmbedScene },
               });
@@ -933,15 +933,15 @@ export default function ExampleApp({
           </div>
           <button
             onClick={async () => {
-              if (!excalidrawAPI) {
+              if (!studyboardAPI) {
                 return;
               }
               const canvas = await exportScene({
                 type: "canvas",
                 data: {
-                  elements: excalidrawAPI.getSceneElements(),
+                  elements: studyboardAPI.getSceneElements(),
                   appState: initialData.appState,
-                  files: excalidrawAPI.getFiles(),
+                  files: studyboardAPI.getFiles(),
                 },
                 config: exportConfig,
               });
@@ -955,15 +955,15 @@ export default function ExampleApp({
           </button>
           <button
             onClick={async () => {
-              if (!excalidrawAPI) {
+              if (!studyboardAPI) {
                 return;
               }
               const canvas = await exportScene({
                 type: "canvas",
                 data: {
-                  elements: excalidrawAPI.getSceneElements(),
+                  elements: studyboardAPI.getSceneElements(),
                   appState: initialData.appState,
-                  files: excalidrawAPI.getFiles(),
+                  files: studyboardAPI.getFiles(),
                 },
                 config: exportConfig,
               });
@@ -978,12 +978,12 @@ export default function ExampleApp({
           <button
             type="button"
             onClick={() => {
-              if (!excalidrawAPI) {
+              if (!studyboardAPI) {
                 return;
               }
 
-              const elements = excalidrawAPI.getSceneElements();
-              excalidrawAPI.setViewport({
+              const elements = studyboardAPI.getSceneElements();
+              studyboardAPI.setViewport({
                 target: elements[0],
                 fit: "contain",
               });
@@ -994,12 +994,12 @@ export default function ExampleApp({
           <button
             type="button"
             onClick={() => {
-              if (!excalidrawAPI) {
+              if (!studyboardAPI) {
                 return;
               }
 
-              const elements = excalidrawAPI.getSceneElements();
-              excalidrawAPI.setViewport({
+              const elements = studyboardAPI.getSceneElements();
+              studyboardAPI.setViewport({
                 target: elements[0],
                 fit: "scale-down",
               });
