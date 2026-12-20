@@ -13,6 +13,16 @@ import { MERMAID_CHUNKS_LIST_NAME } from "./data/cacheMermaidChunks";
 
 import type { Plugin, Rollup } from "vite";
 
+const normalizeBase = (rawBase?: string) => {
+  if (!rawBase || rawBase === "/") {
+    return "/";
+  }
+  return `/${rawBase.replace(/^\/+|\/+$/g, "")}/`;
+};
+
+const escapeRegExp = (value: string) =>
+  value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
 /**
  * Collects into `lazyChunkFileNames` the chunks reachable only via a dynamic
  * import of a module matching `moduleRegex`, so we can exclude them from the
@@ -138,12 +148,23 @@ const lazyChunksPlugin = (
 export default defineConfig(({ mode }) => {
   // To load .env variables
   const envVars = loadEnv(mode, `../`);
+  // Project subpath for hosts like GitHub Pages (e.g. "/studyboard/").
+  // Defaults to "/" so local development and root deployments stay unchanged.
+  const base = normalizeBase(
+    process.env.VITE_APP_BASE_PATH || envVars.VITE_APP_BASE_PATH,
+  );
+  const baseRoutePrefix = base.replace(/\/$/, "");
+  const appRoutePaths = [
+    base,
+    ...Object.values(APP_ROUTES).map((route) => `${baseRoutePrefix}${route}`),
+  ];
   // mermaid (+ its many deps & per-diagram chunks) is lazy-loaded and large,
   // so we don't precache it (the app caches it once the TTD dialog is opened,
   // see `cacheMermaidChunks`). Populated at build time by `lazyChunksPlugin`.
   const mermaidChunkFileNames = new Set<string>();
   // https://vitejs.dev/config/
   return {
+    base,
     css: {
       preprocessorOptions: {
         scss: {
@@ -214,7 +235,7 @@ export default defineConfig(({ mode }) => {
       assetsInlineLimit: 0,
     },
     plugins: [
-      woff2BrowserPlugin(),
+      woff2BrowserPlugin({ assetPath: base }),
       lazyChunksPlugin(
         /[\\/]node_modules[\\/]@excalidraw[\\/]mermaid-to-excalidraw[\\/]/,
         mermaidChunkFileNames,
@@ -246,12 +267,9 @@ export default defineConfig(({ mode }) => {
           // (matched against pathname + search). Anything else goes to the
           // network, so that unknown paths get the server's 404.
           // To add a path, add it to APP_ROUTES.
-          navigateFallbackAllowlist: [
-            /^\/(\?|$)/,
-            ...Object.values(APP_ROUTES).map(
-              (route) => new RegExp(`^${route}(\\?|$)`),
-            ),
-          ],
+          navigateFallbackAllowlist: appRoutePaths.map(
+            (route) => new RegExp(`^${escapeRegExp(route)}(\\?|$)`),
+          ),
           // don't precache fonts, locales and separate chunks
           globIgnores: [
             "404.html",
@@ -393,14 +411,14 @@ export default defineConfig(({ mode }) => {
               type: "image/png",
             },
           ],
-          start_url: "/",
+          start_url: base,
           id: "studyboard",
           display: "standalone",
           theme_color: "#121212",
           background_color: "#ffffff",
           file_handlers: [
             {
-              action: "/",
+              action: base,
               accept: {
                 "application/vnd.studyboard+json": [".studyboard"],
               },

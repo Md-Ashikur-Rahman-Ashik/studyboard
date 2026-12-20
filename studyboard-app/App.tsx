@@ -314,10 +314,14 @@ const initializeScene = async (opts: {
       }
       scene.scrollToContent = true;
       if (!roomLinkData) {
-        window.history.replaceState({}, APP_NAME, window.location.origin);
+        window.history.replaceState(
+          {},
+          APP_NAME,
+          `${window.location.origin}${import.meta.env.BASE_URL}`,
+        );
       }
     } else {
-      // 
+      //
       if (document.hidden) {
         return new Promise((resolve, reject) => {
           window.addEventListener(
@@ -331,10 +335,18 @@ const initializeScene = async (opts: {
       }
 
       roomLinkData = null;
-      window.history.replaceState({}, APP_NAME, window.location.origin);
+      window.history.replaceState(
+        {},
+        APP_NAME,
+        `${window.location.origin}${import.meta.env.BASE_URL}`,
+      );
     }
   } else if (externalUrlMatch) {
-    window.history.replaceState({}, APP_NAME, window.location.origin);
+    window.history.replaceState(
+      {},
+      APP_NAME,
+      `${window.location.origin}${import.meta.env.BASE_URL}`,
+    );
 
     const url = externalUrlMatch[1];
     try {
@@ -1065,22 +1077,22 @@ const StudyBoardWrapper = () => {
         )}
 
         {isCollabAvailable && (
-        <ShareDialog
-          collabAPI={collabAPI}
-          onExportToBackend={async () => {
-            if (studyboardAPI) {
-              try {
-                await onExportToBackend(
-                  studyboardAPI.getSceneElements(),
-                  studyboardAPI.getAppState(),
-                  studyboardAPI.getFiles(),
-                );
-              } catch (error: any) {
-                setErrorMessage(error.message);
+          <ShareDialog
+            collabAPI={collabAPI}
+            onExportToBackend={async () => {
+              if (studyboardAPI) {
+                try {
+                  await onExportToBackend(
+                    studyboardAPI.getSceneElements(),
+                    studyboardAPI.getAppState(),
+                    studyboardAPI.getFiles(),
+                  );
+                } catch (error: any) {
+                  setErrorMessage(error.message);
+                }
               }
-            }
-          }}
-        />
+            }}
+          />
         )}
 
         {studyboardAPI && (

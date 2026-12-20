@@ -245,14 +245,31 @@ export class StudyBoardFontFace {
     const assetPath =
       typeof window !== "undefined" ? window.STUDYBOARD_ASSET_PATH : undefined;
 
-    if (typeof assetPath === "string") {
-      const normalizedBaseUrl = this.normalizeBaseUrl(assetPath);
+    const resolveAgainstAssetPath = (path: string) => {
+      const normalizedBaseUrl = this.normalizeBaseUrl(path);
 
-      urls.push(new URL(assetUrl, normalizedBaseUrl));
+      // Vite prefixes imported font files with the app base path. When that
+      // path is the same as the asset path (for example `/studyboard/`),
+      // resolve the root-relative URL against the origin instead of appending
+      // the base path a second time.
+      if (uri.startsWith("/") && typeof window !== "undefined") {
+        const baseUrl = new URL(normalizedBaseUrl);
+        if (
+          baseUrl.origin === window.location.origin &&
+          uri.startsWith(baseUrl.pathname)
+        ) {
+          return new URL(uri, window.location.origin);
+        }
+      }
+
+      return new URL(assetUrl, normalizedBaseUrl);
+    };
+
+    if (typeof assetPath === "string") {
+      urls.push(resolveAgainstAssetPath(assetPath));
     } else if (Array.isArray(assetPath)) {
       assetPath.forEach((path) => {
-        const normalizedBaseUrl = this.normalizeBaseUrl(path);
-        urls.push(new URL(assetUrl, normalizedBaseUrl));
+        urls.push(resolveAgainstAssetPath(path));
       });
     }
 

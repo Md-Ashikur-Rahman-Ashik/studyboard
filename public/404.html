@@ -6,8 +6,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
     <meta name="color-scheme" content="light dark" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="/favicon-32x32.png"
+      data-app-path="favicon-32x32.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="/favicon-16x16.png"
+      data-app-path="favicon-16x16.png"
+    />
     <style>
       :root {
         --background: #ffffff;
@@ -317,7 +329,22 @@
         </svg>
       </h1>
       <p>There is nothing at this address.</p>
-      <a class="button" href="/">Open StudyBoard</a>
+      <a class="button" href="/" data-app-path="">Open StudyBoard</a>
     </main>
+    <script>
+      (function () {
+        var base =
+          window.location.pathname.indexOf("/studyboard/") === 0
+            ? "/studyboard/"
+            : "/";
+        var links = document.querySelectorAll("[data-app-path]");
+        for (var i = 0; i < links.length; i++) {
+          links[i].setAttribute(
+            "href",
+            base + links[i].getAttribute("data-app-path"),
+          );
+        }
+      })();
+    </script>
   </body>
 </html>
