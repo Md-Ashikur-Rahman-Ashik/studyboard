@@ -1,4 +1,4 @@
-import { exportScene } from "@studyboard/studyboard";
+import { THEME, exportScene } from "@studyboard/studyboard";
 import { cleanAppStateForExport } from "@studyboard/studyboard/appState";
 import { getNonDeletedElements } from "@studyboard/element";
 
@@ -26,8 +26,8 @@ export type PdfSceneSource = {
 
 /**
  * Exports a scene as a PDF with one A4 page per page frame, in page order.
- * The export is rendered in light theme on white paper, like the default
- * StudyBoard image export.
+ * Each page is rendered with the scene's current theme and canvas background,
+ * so the PDF matches what is shown in the editor.
  */
 export const exportSceneToPdfBlob = async ({
   name,
@@ -48,6 +48,17 @@ export const exportSceneToPdfBlob = async ({
 
   const exportElements = getNonDeletedElements(elements);
   const exportAppState = cleanAppStateForExport(appState || {});
+  // `cleanAppStateForExport` drops editor state such as `theme`, so read it
+  // from the live app state. Colors are stored in light-theme terms and the
+  // renderer converts them when the theme is dark.
+  const theme = appState?.theme ?? THEME.LIGHT;
+  const viewBackgroundColor = appState?.viewBackgroundColor;
+  // JPEG has no transparency, so a transparent canvas falls back to white.
+  const canvasBackgroundColor =
+    typeof viewBackgroundColor === "string" &&
+    viewBackgroundColor !== "transparent"
+      ? viewBackgroundColor
+      : "#ffffff";
 
   const pdfPages: PdfJpegPage[] = [];
   for (const page of pages) {
@@ -61,8 +72,8 @@ export const exportSceneToPdfBlob = async ({
       config: {
         exportingFrame: page,
         scale: PDF_EXPORT_SCALE,
-        theme: "light",
-        canvasBackgroundColor: "#ffffff",
+        theme,
+        canvasBackgroundColor,
         padding: 0,
       },
     });
