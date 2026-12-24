@@ -10,34 +10,14 @@ exports[`Test MobileMenu > should initialize with welcome screen and hide once u
     <div
       class="StudyBoardLogo is-small"
     >
-      <svg
+      <img
+        alt=""
         class="StudyBoardLogo-icon"
-        fill="none"
-        viewBox="0 0 40 40"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <rect
-          height="34"
-          rx="9"
-          stroke="currentColor"
-          stroke-width="2.5"
-          width="34"
-          x="3"
-          y="3"
-        />
-        <path
-          d="M20 13.5c-2.5-1.6-5.2-2.2-8-2.2v14.4c2.8 0 5.5.6 8 2.2 2.5-1.6 5.2-2.2 8-2.2V11.3c-2.8 0-5.5.6-8 2.2Z"
-          stroke="currentColor"
-          stroke-linejoin="round"
-          stroke-width="2.2"
-        />
-        <path
-          d="M20 13.5v14.4"
-          stroke="currentColor"
-          stroke-linecap="round"
-          stroke-width="2.2"
-        />
-      </svg>
+        draggable="false"
+        height="1024"
+        src="/studyboard.png"
+        width="1024"
+      />
       <svg
         class="StudyBoardLogo-text"
         viewBox="0 0 230 44"

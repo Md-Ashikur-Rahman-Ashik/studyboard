@@ -1,34 +1,32 @@
 import "./StudyBoardLogo.scss";
 
-const LogoIcon = () => (
-  <svg
-    viewBox="0 0 40 40"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
+const LOGO_FILE_NAME = "studyboard.png";
+
+const getLogoUrl = () => {
+  const baseUrl =
+    import.meta.env.BASE_URL ||
+    (typeof window !== "undefined"
+      ? Array.isArray(window.STUDYBOARD_ASSET_PATH)
+        ? window.STUDYBOARD_ASSET_PATH[0]
+        : window.STUDYBOARD_ASSET_PATH
+      : undefined);
+
+  if (!baseUrl) {
+    return LOGO_FILE_NAME;
+  }
+
+  return `${baseUrl.replace(/\/+$/, "")}/${LOGO_FILE_NAME}`;
+};
+
+const LogoIcon = ({ alt }: { alt: string }) => (
+  <img
+    src={getLogoUrl()}
+    alt={alt}
+    width={1024}
+    height={1024}
+    draggable={false}
     className="StudyBoardLogo-icon"
-  >
-    <rect
-      x="3"
-      y="3"
-      width="34"
-      height="34"
-      rx="9"
-      stroke="currentColor"
-      strokeWidth="2.5"
-    />
-    <path
-      d="M20 13.5c-2.5-1.6-5.2-2.2-8-2.2v14.4c2.8 0 5.5.6 8 2.2 2.5-1.6 5.2-2.2 8-2.2V11.3c-2.8 0-5.5.6-8 2.2Z"
-      stroke="currentColor"
-      strokeWidth="2.2"
-      strokeLinejoin="round"
-    />
-    <path
-      d="M20 13.5v14.4"
-      stroke="currentColor"
-      strokeWidth="2.2"
-      strokeLinecap="round"
-    />
-  </svg>
+  />
 );
 
 const LogoText = () => (
@@ -72,7 +70,7 @@ export const StudyBoardLogo = ({
 }: LogoProps) => {
   return (
     <div className={`StudyBoardLogo is-${size}`} style={style}>
-      <LogoIcon />
+      <LogoIcon alt={withText ? "" : "StudyBoard"} />
       {withText && <LogoText />}
     </div>
   );
